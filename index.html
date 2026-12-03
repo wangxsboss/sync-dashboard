@@ -4,829 +4,355 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="googlebot" content="noindex, nofollow">
 <meta name="color-scheme" content="light">
 <title>同步看板 · Sync Dashboard</title>
 <style>
   :root{
-    --bg:#eff2f7;
-    --card:#ffffff;
-    --line:#dde4ee;
-    --ink:#101419;
-    --ink-2:#3f4855;
-    --ink-3:#5c6675;
-    --ink-4:#838c9b;
-    --blue:#0a4fc4;
-    --blue-bg:#dde9fb;
-    --green:#077a55;
-    --green-bg:#d9f2e7;
-    --orange:#b25c05;
-    --orange-bg:#fcead2;
-    --red:#b62f27;
-    --red-bg:#fadfdc;
-    --gray-bg:#eef1f7;
-    --sans:"PingFang SC","Microsoft YaHei",-apple-system,"Segoe UI",sans-serif;
-    --mono:ui-monospace,"IBM Plex Mono",Menlo,Consolas,monospace;
+    --bg:#eef1f6; --card:#fff; --line:#e2e7ef; --ink:#111721; --ink2:#414b5a;
+    --ink3:#6a7686; --blue:#1257c9; --blue-bg:#e4edfb; --green:#0f7b4a;
+    --green-bg:#e3f5ea; --amber:#8a5a00; --amber-bg:#fdf1da; --gray-bg:#eef0f4;
   }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  body{
-    background:var(--bg);
-    background-image:linear-gradient(180deg,#e8edf5 0%,#f3f6fa 360px,#f8fafc 100%);
-    background-attachment:fixed;
-    color:var(--ink);
-    font-family:var(--sans);font-size:14px;line-height:1.6;
-    padding:12px 18px 48px;-webkit-font-smoothing:antialiased;
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:14px/1.6 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:1040px;margin:0 auto;padding:32px 20px 56px}
+  header.top{margin-bottom:22px}
+  h1{margin:0 0 6px;font-size:24px;letter-spacing:.3px}
+  .sub{margin:0;color:var(--ink3);font-size:13px}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:8px 14px;font-size:13px;color:var(--ink2)}
+  .stat b{color:var(--ink);font-size:16px;margin-right:4px}
+  h2{font-size:15px;margin:34px 0 12px;color:var(--ink2);font-weight:600;
+    display:flex;align-items:center;gap:8px}
+  h2:after{content:"";flex:1;height:1px;background:var(--line)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+  .svc,.srv{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .svc{display:flex;flex-direction:column}
+  .svc-hd,.srv-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .svc h3,.srv h3{margin:0;font-size:15px}
+  .svc-desc{margin:6px 0 10px;color:var(--ink3);font-size:12.5px;min-height:34px}
+  .svc-ft{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+  .svc-ft code{font-size:12px;color:var(--ink3);background:var(--gray-bg);
+    border-radius:6px;padding:2px 7px}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;
+    padding:3px 9px;border-radius:999px;background:var(--green-bg);color:var(--green);white-space:nowrap}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
+  .dot.wait{background:#d99100}
+  .dot.off{background:#98a2b3}
+  .open{font-size:12.5px;color:var(--blue);text-decoration:none;background:var(--blue-bg);
+    padding:5px 13px;border-radius:8px;white-space:nowrap}
+  .open:hover{background:#d3e2fb}
+  .open.disabled{color:var(--ink3);background:var(--gray-bg)}
+  .srv-ip{margin:8px 0 2px;font-size:13px;color:var(--ink2);font-family:ui-monospace,Consolas,monospace}
+  .srv-spec,.srv-role{margin:0;color:var(--ink3);font-size:12.5px}
+  .repos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .repo-box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 16px 12px}
+  .repo-box h4{margin:10px 0 6px;font-size:13px;color:var(--ink3);font-weight:600;
+    display:flex;justify-content:space-between}
+  .repo-box h4 span{font-weight:400;color:#98a2b3}
+  ul.repo-list{list-style:none;margin:0;padding:0}
+  ul.repo-list li{display:flex;align-items:center;justify-content:space-between;
+    gap:10px;padding:7px 0;border-bottom:1px dashed #eef1f6}
+  ul.repo-list li:last-child{border-bottom:0}
+  ul.repo-list a{text-decoration:none;color:var(--ink);display:flex;flex-direction:column;min-width:0}
+  ul.repo-list a b{font-size:13px;font-weight:600}
+  ul.repo-list a span{font-size:12px;color:var(--ink3);overflow:hidden;
+    text-overflow:ellipsis;white-space:nowrap;max-width:300px}
+  ul.repo-list a:hover b{color:var(--blue)}
+  .vis{font-style:normal;font-size:11.5px;padding:2px 8px;border-radius:999px;white-space:nowrap}
+  .vis.priv{background:var(--gray-bg);color:var(--ink3)}
+  .vis.pub{background:var(--amber-bg);color:var(--amber)}
+  .repo-note{margin:12px 0 2px;padding-top:12px;border-top:1px dashed #eef1f6;
+    font-size:12.5px;color:var(--ink3)}
+  .repo-note a{color:var(--blue);text-decoration:none}
+  .repo-note a:hover{text-decoration:underline}
+  details.archive{margin-top:34px;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:0 16px}
+  details.archive summary{cursor:pointer;padding:14px 0;font-size:13.5px;color:var(--ink2);font-weight:600}
+  details.archive ul{list-style:none;margin:0;padding:0 0 12px}
+  details.archive li{display:flex;gap:12px;padding:6px 0;font-size:12.5px;color:var(--ink3);
+    border-top:1px dashed #eef1f6}
+  details.archive li b{color:var(--ink2);font-weight:600;min-width:210px}
+  footer{margin-top:28px;color:#8b95a4;font-size:12px;line-height:1.8}
+  footer code{background:#e7ebf2;border-radius:5px;padding:1px 6px;color:var(--ink2)}
+  @media(max-width:760px){
+    .repos{grid-template-columns:1fr}
+    .wrap{padding:22px 14px 40px}
+    ul.repo-list a span{max-width:200px}
   }
-  .page{max-width:800px;margin:0 auto;}
-
-  /* 顶栏：标签 + 时间 */
-  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;
-       flex-wrap:wrap;margin-bottom:10px;}
-  .stamp{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);text-align:right;line-height:1.7;}
-  .stamp b{color:var(--ink-2);font-weight:600;}
-
-  /* 标签 */
-  .tabs{display:inline-flex;background:#dce2eb;border-radius:12px;padding:4px;gap:4px;
-        box-shadow:inset 0 1px 2px rgba(16,24,40,.05);}
-  .tabs button{
-    appearance:none;border:0;background:transparent;font-family:inherit;
-    font-size:13px;font-weight:500;color:var(--ink-3);padding:7px 18px;border-radius:9px;
-    cursor:pointer;transition:background .15s,color .15s;
-  }
-  .tabs button:hover{color:var(--ink-2);}
-  .tabs button.on{background:#fff;color:var(--blue);font-weight:600;box-shadow:0 1px 3px rgba(16,24,40,.14);}
-  .tabs button u{text-decoration:none;font-family:var(--mono);font-size:11px;
-                 color:var(--ink-4);margin-left:6px;font-weight:500;}
-  .tabs button.on u{color:var(--blue);opacity:.85;}
-  .tabs a{text-decoration:none;font-size:13px;font-weight:500;color:var(--ink-3);
-          padding:7px 18px;border-radius:9px;transition:background .15s,color .15s;
-          display:inline-flex;align-items:center;gap:5px;}
-  .tabs a:hover{color:var(--blue);background:rgba(255,255,255,.65);}
-  .tabs a b{font-weight:600;}
-  .tabs a.on{background:#fff;color:var(--blue);font-weight:600;box-shadow:0 1px 3px rgba(16,24,40,.14);}
-  .tabs a u{text-decoration:none;font-family:var(--mono);font-size:11px;color:var(--ink-4);
-            margin-left:6px;font-weight:500;}
-  .tabs a.on u{color:var(--blue);opacity:.85;}
-  .hint{margin:0 0 16px 6px;font-size:12px;color:var(--ink-4);}
-  .gh-note{margin:0 0 16px;padding:10px 14px;background:#fdf3e3;border:1px solid #f0dfc0;
-           border-radius:10px;font-size:12.5px;color:#7a5a1e;line-height:1.6;}
-
-  /* 面板 */
-  .panel{display:none;}
-  .panel.on{display:block;}
-
-  /* 分组标题 */
-  .block{margin-bottom:38px;}
-  .block:last-child{margin-bottom:0;}
-  .ghead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:0 6px;margin-bottom:15px;}
-  .ghead h2{font-size:15px;font-weight:600;}
-  .ghead code{font-family:var(--mono);font-size:12.5px;color:var(--ink-2);}
-  .ghead .spec{font-size:12px;color:var(--ink-3);}
-  .ghead .cnt{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--ink-4);}
-  /* 折叠 */
-  .ghead{cursor:pointer;user-select:none;}
-  .ghead h2::before{content:"\25BE";display:inline-block;margin-right:8px;font-size:13px;
-                    line-height:1;color:var(--ink-3);transform-origin:50% 45%;transition:transform .18s;}
-  .ghead:hover h2::before{color:var(--blue);}
-  .block.collapsed .ghead h2::before{transform:rotate(-90deg);}
-  .block.collapsed > *:not(.ghead){display:none!important;}
-  .block.collapsed{margin-bottom:14px;}
-  #panel-servers .block.collapsed{display:none;}
-  .gright{margin-left:auto;display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
-  .gright .cnt{margin-left:0;}
-  /* 到期徽标 */
-  .exp{font-family:var(--mono);font-size:11.5px;padding:2px 9px;border-radius:999px;
-       white-space:nowrap;background:var(--gray-bg);color:var(--ink-3);}
-  .exp.exp-orange{background:var(--orange-bg);color:var(--orange);}
-  .exp.exp-red{background:var(--red-bg);color:var(--red);}
-  /* 分组概览网格卡（深色多色） */
-  .ovgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:0 0 28px;}
-  .ovcard{position:relative;display:flex;flex-direction:column;border-radius:16px;padding:17px 20px 15px;color:#fff;cursor:pointer;overflow:hidden;
-          background:linear-gradient(135deg,var(--ov1),var(--ov2));
-          box-shadow:0 2px 10px rgba(16,24,40,.22);transition:transform .15s,box-shadow .15s,filter .15s;}
-  .ovcard:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(16,24,40,.30);filter:brightness(1.06);}
-  .ovcard .ovname{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15.5px;font-weight:600;letter-spacing:.3px;}
-  .ovcard .ovip{font-family:var(--mono);font-size:11.5px;opacity:.9;margin-top:7px;letter-spacing:.2px;}
-  .ovcard .ovrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:13px;}
-  .ovcard .ovcnt{font-family:var(--mono);font-size:11px;opacity:.85;}
-  .ovcard .ovgo{font-size:11.5px;font-weight:500;background:rgba(255,255,255,.18);padding:3px 12px;border-radius:999px;transition:background .15s;}
-  .ovcard:hover .ovgo{background:rgba(255,255,255,.32);}
-  .ovcard.open .ovgo{background:rgba(255,255,255,.34);}
-  .ovcard .ovexp{font-family:var(--mono);font-size:10.5px;font-weight:500;padding:2px 9px;border-radius:999px;
-                 background:rgba(255,255,255,.20);white-space:nowrap;}
-  .ovcard .ovexp.w-orange{background:#f97316;}
-  .ovcard .ovexp.w-red{background:#ef4444;}
-  .ovcard.open::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:3px;
-                      background:#fff;border-radius:3px 3px 0 0;opacity:.95;}
-
-  /* 卡片 */
-  .card{
-    display:flex;align-items:center;gap:22px;
-    background:var(--card);border:1px solid var(--line);border-radius:16px;
-    padding:22px 26px;margin-bottom:16px;
-    box-shadow:0 1px 2px rgba(16,24,40,.05);
-    transition:border-color .15s,box-shadow .15s,transform .15s;
-  }
-  .card:last-child{margin-bottom:0;}
-  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch;}
-  .cards .card{margin-bottom:0;height:100%;min-width:0;
-               flex-direction:column;align-items:stretch;gap:10px;}
-  .cards .act{flex-direction:row;align-items:center;justify-content:flex-end;
-              max-width:100%;width:100%;}
-  .cards .url{text-align:left;max-width:100%;}
-  .cards .act.repo{flex-direction:column;justify-content:flex-end;align-items:stretch;gap:9px;}
-  .cards .act.split{justify-content:space-between;align-items:flex-end;gap:14px;}
-  .cards .act.split .url{flex:1 1 auto;min-width:0;text-align:left;word-break:normal;
-                         font-size:12.5px;line-height:1.5;color:var(--ink-3);}
-  .cards .act.repo .url{width:100%;text-align:left;word-break:normal;overflow-wrap:break-word;
-                        font-size:11.5px;line-height:1.55;}
-  .cards .act.repo .btn{align-self:flex-end;}
-  .srvline{font-size:12px;color:var(--ink-4);margin:0 0 11px 6px;letter-spacing:.2px;}
-  .cards .card .meta{white-space:normal;overflow:visible;}
-  .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px;justify-content:flex-end;}
-  .btn.ghost{background:#fff;color:var(--ink-2);border-color:var(--line);}
-  .btn.ghost:hover{background:var(--gray-bg);color:var(--ink);border-color:#c2ccda;}
-  .cards .card.wide{grid-column:1/-1;}
-  pre.log{display:none;margin:10px 0 0;padding:10px 12px;background:#0f172a;color:#cbd5e1;
-          border-radius:8px;font-size:11px;line-height:1.55;max-height:240px;overflow:auto;
-          font-family:var(--mono);white-space:pre-wrap;}
-  pre.log.show{display:block;}
-  button.btn{font-family:inherit;cursor:pointer;}
-  #srvlink{display:none;}
-  .card:hover{border-color:#c2ccda;box-shadow:0 4px 16px rgba(16,24,40,.09);}
-  .left{flex:1;min-width:0;}
-
-  .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
-  .hd h3{font-size:16px;font-weight:600;letter-spacing:.1px;}
-
-  .pill{font-size:11.5px;font-weight:500;padding:2px 10px;border-radius:999px;white-space:nowrap;}
-  .pill.blue{color:var(--blue);background:var(--blue-bg);}
-  .pill.green{color:var(--green);background:var(--green-bg);}
-  .pill.orange{color:var(--orange);background:var(--orange-bg);}
-  .pill.red{color:var(--red);background:var(--red-bg);}
-  .pill.gray{color:var(--ink-3);background:var(--gray-bg);}
-  .pill::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;
-                background:currentColor;margin-right:5px;vertical-align:1.5px;opacity:.9;}
-
-  .desc{margin-top:9px;font-size:13.5px;color:var(--ink-3);line-height:1.65;}
-  .rn{font-family:var(--mono);font-weight:600;font-size:12.5px;color:var(--ink-2);
-      letter-spacing:-.1px;}
-  .meta{margin-top:7px;font-size:12px;color:var(--ink-4);font-family:var(--mono);
-        white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .meta i{font-style:normal;font-size:10.5px;margin-left:2px;}
-
-  .act{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:8px;
-       max-width:330px;}
-  .url{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);line-height:1.5;
-       text-align:right;word-break:normal;overflow-wrap:break-word;max-width:330px;letter-spacing:0;}
-
-  .btn{
-    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
-    min-width:66px;height:30px;padding:0 14px;border-radius:9px;
-    background:var(--blue-bg);color:var(--blue);font-size:12.5px;font-weight:500;
-    text-decoration:none;border:1px solid #c6d8f6;
-    transition:background .15s,color .15s,border-color .15s;
-  }
-  .btn:hover{background:var(--blue);color:#fff;border-color:var(--blue);}
-  .btn.off{background:var(--gray-bg);color:var(--ink-4);cursor:default;border-color:#dbe1ea;}
-  .btn.off:hover{background:var(--gray-bg);color:var(--ink-4);border-color:#dbe1ea;}
-
-  footer{margin-top:26px;padding:0 6px;display:flex;justify-content:space-between;gap:12px;
-         flex-wrap:wrap;font-size:11.5px;color:var(--ink-4);font-family:var(--mono);}
-
-  @media (max-width:700px){
-    body{padding:20px 12px 40px;}
-    .card{flex-direction:column;align-items:stretch;gap:12px;padding:17px;border-radius:14px;}
-    .cards{grid-template-columns:1fr;}
-    .act{max-width:100%;align-items:flex-start;}
-    .url{text-align:left;max-width:100%;}
-    .meta{white-space:normal;}
-    .top h1{font-size:19px;}
-  }
-  /* ===== 账号密码版新增 ===== */
-  .lockbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;
-           border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:18px;
-           box-shadow:0 1px 2px rgba(16,24,40,.05);}
-  .lk-ico{font-size:14px;}
-  .lk-txt{font-size:12.5px;color:var(--ink-3);}
-  .lk-txt.ok{color:var(--green);}
-  #lkIn{flex:1;min-width:140px;max-width:220px;height:31px;padding:0 11px;border-radius:9px;
-        border:1px solid var(--line);background:#f7f9fc;font-family:var(--mono);font-size:12.5px;
-        color:var(--ink);outline:none;}
-  #lkIn:focus{border-color:var(--blue);background:#fff;}
-  .lk-btn{height:31px;padding:0 14px;border-radius:9px;border:1px solid #c6d8f6;
-          background:var(--blue-bg);color:var(--blue);font-size:12.5px;font-weight:500;
-          font-family:inherit;cursor:pointer;}
-  .lk-btn:hover{background:var(--blue);color:#fff;border-color:var(--blue);}
-  .lk-btn.ghost{background:#fff;color:var(--ink-3);border-color:var(--line);}
-  .lk-btn.ghost:hover{background:var(--gray-bg);color:var(--ink-2);border-color:#c2ccda;}
-  .lk-msg{font-size:12px;color:var(--red);}
-
-  .ssh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;
-       border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin-bottom:16px;
-       font-size:12.5px;color:var(--ink-2);box-shadow:0 1px 2px rgba(16,24,40,.04);}
-  .ssh b{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.4px;
-         color:var(--ink-4);text-transform:uppercase;}
-  .ssh code{font-family:var(--mono);font-size:12px;background:var(--gray-bg);
-            padding:1px 7px;border-radius:5px;color:var(--ink-2);}
-  .ssh a{color:var(--blue);text-decoration:none;}
-  .ssh a:hover{text-decoration:underline;}
-  .ssh .sep{color:#c9d3e2;}
-
-  .auth{margin-top:8px;font-size:12.5px;color:var(--ink-2);display:flex;
-        align-items:center;gap:7px;flex-wrap:wrap;line-height:1.9;}
-  .pw{font-family:var(--mono);font-size:12px;background:#f4f6fa;border:1px dashed #c9d3e2;
-      border-radius:5px;padding:0 8px;cursor:pointer;color:var(--ink-2);
-      user-select:all;transition:all .12s;letter-spacing:.5px;}
-  .pw:hover{border-color:var(--blue);color:var(--blue);background:#fff;}
-  .pw.on{background:#fff8e6;border-style:solid;border-color:#e8c26a;color:#7a5a1e;letter-spacing:0;}
-
-  @media (max-width:700px){
-    .lockbar{gap:8px;padding:11px 13px;}
-    .lockbar .lk-txt{width:100%;}
-    .lockbar #lkIn{flex:1 1 100%;max-width:none;min-width:0;height:33px;}
-    .lockbar .lk-btn{flex:0 0 auto;}
-    .ovgrid{grid-template-columns:1fr;}
-  }
-
-
 </style>
 </head>
 <body>
-<div class="page">
-
-  <div class="top">
-    <div class="tabs">
-      <a id="tab-servers" class="on" href="?tab=servers">服务器<u>4</u></a>
-      <a id="tab-gitcode" href="?tab=gitcode">GitCode<u>10</u></a>
-      <a href="https://wangxsboss.github.io/sync-dashboard/" target="_blank" rel="noopener" title="GitHub 网页版看板">GitHub看板</a>
-      <a id="srvlink" href="http://120.220.73.186:28098/autopanel/?tab=servers" title="回到服务器上的看板">服务器版 ›</a>
+<div class="wrap">
+  <header class="top">
+    <h1>同步看板</h1>
+    <p class="sub">服务器 · 站点 · 代码仓库 · 最后检查 2026-12-03 12:47</p>
+    <div class="stats">
+      <span class="stat"><b>8</b>在线服务</span>
+      <span class="stat"><b>3</b>台服务器</span>
+      <span class="stat"><b>16</b>个仓库</span>
+      <span class="stat"><b>1</b>项待确认</span>
     </div>
-    <div class="stamp">更新 <b>2026-11-03 14:59</b> · 每 10 分钟刷新</div>
+  </header>
+
+  <h2>在线服务</h2>
+  <div class="grid">
+
+      <article class="svc">
+        <div class="svc-hd">
+          <h3>全知资源管理系统</h3>
+          <span class="badge"><i class="dot on"></i>在线</span>
+        </div>
+        <p class="svc-desc">网盘聚合 · 百度/夸克/115/123 · 在线播放</p>
+        <div class="svc-ft">
+          <code>A:28180</code>
+          <a class="open" href="http://120.220.73.186:28180" target="_blank" rel="noopener">打开</a>
+        </div>
+      </article>
+
+      <article class="svc">
+        <div class="svc-hd">
+          <h3>素材台 · 全网素材</h3>
+          <span class="badge"><i class="dot on"></i>在线</span>
+        </div>
+        <p class="svc-desc">多平台采集 · 关键词抓取 · 数据落库</p>
+        <div class="svc-ft">
+          <code>A:28081</code>
+          <a class="open" href="http://120.220.73.186:28081" target="_blank" rel="noopener">打开</a>
+        </div>
+      </article>
+
+      <article class="svc">
+        <div class="svc-hd">
+          <h3>AIWriteX 智能创作</h3>
+          <span class="badge"><i class="dot on"></i>在线</span>
+        </div>
+        <p class="svc-desc">选题 → 成稿 → 去 AI 味 → 发布流水线</p>
+        <div class="svc-ft">
+          <code>A:28097</code>
+          <a class="open" href="http://120.220.73.186:28097" target="_blank" rel="noopener">打开</a>
+        </div>
+      </article>
+
+      <article class="svc">
+        <div class="svc-hd">
+          <h3>WorkBuddy2API</h3>
+          <span class="badge"><i class="dot on"></i>在线</span>
+        </div>
+        <p class="svc-desc">账号池调度 · OpenAI 兼容网关 · 用量统计</p>
+        <div class="svc-ft">
+          <code>A:28098</code>
+          <a class="open" href="http://120.220.73.186:28098" target="_blank" rel="noopener">打开</a>
+        </div>
+      </article>
+
+      <article class="svc">
+        <div class="svc-hd">
+          <h3>WorkBuddy 账号切换</h3>
+          <span class="badge"><i class="dot on"></i>在线</span>
+        </div>
+        <p class="svc-desc">多账号登录态切换 · Cookie 维护</p>
+        <div class="svc-ft">
+          <code>A:28095</code>
+          <a class="open" href="http://120.220.73.186:28095" target="_blank" rel="noopener">打开</a>
+        </div>
+      </article>
+
+      <article class="svc">
+        <div class="svc-hd">
+          <h3>闲鱼自动回复系统</h3>
+          <span class="badge"><i class="dot on"></i>在线</span>
+        </div>
+        <p class="svc-desc">订单中枢 · 自动回复 · 商品管理</p>
+        <div class="svc-ft">
+          <code>A:28099</code>
+          <a class="open" href="http://120.220.73.186:28099" target="_blank" rel="noopener">打开</a>
+        </div>
+      </article>
+
+      <article class="svc">
+        <div class="svc-hd">
+          <h3>节点分流域面板</h3>
+          <span class="badge"><i class="dot wait"></i>待确认</span>
+        </div>
+        <p class="svc-desc">20 个子节点 · 流量/来源 IP 统计</p>
+        <div class="svc-ft">
+          <code>A:8787 · 内网</code>
+          <span class="open disabled">待确认</span>
+        </div>
+      </article>
+
+      <article class="svc">
+        <div class="svc-hd">
+          <h3>0168 站点</h3>
+          <span class="badge"><i class="dot on"></i>在线</span>
+        </div>
+        <p class="svc-desc">香港机 · Cloudflare 代理回源</p>
+        <div class="svc-ft">
+          <code>C:443</code>
+          <a class="open" href="https://www.0168.cn" target="_blank" rel="noopener">打开</a>
+        </div>
+      </article>
+
+      <article class="svc">
+        <div class="svc-hd">
+          <h3>梦奈主站</h3>
+          <span class="badge"><i class="dot on"></i>在线</span>
+        </div>
+        <p class="svc-desc">虚拟主机 · JustNews 主题</p>
+        <div class="svc-ft">
+          <code>D:80</code>
+          <a class="open" href="http://hk.pk526.com" target="_blank" rel="noopener">打开</a>
+        </div>
+      </article>
   </div>
-  <p class="hint">服务器 = 站点运行情况 · GitCode = 10 个源码仓库备份</p>
 
-  <main>
-    <span id="servers"></span><section id="panel-servers" class="panel on">
+  <h2>服务器</h2>
+  <div class="grid">
 
-      <div class="lockbar">
-        <span class="lk-ico">&#128274;</span>
-        <span class="lk-txt" id="lkTxt">密码已隐藏</span>
-        <input id="lkIn" type="password" placeholder="输入口令解锁" autocomplete="off"
-               onkeydown="if(event.key==='Enter')unlock()">
-        <button class="lk-btn" onclick="unlock()">解锁</button>
-        <button class="lk-btn ghost" onclick="lockAll()">重新隐藏</button>
-        <span class="lk-msg" id="lkMsg"></span>
-      </div>
+      <article class="srv">
+        <div class="srv-hd"><h3>服务器 A</h3><span class="badge"><i class="dot on"></i>运行中</span></div>
+        <p class="srv-ip">120.220.73.186</p>
+        <p class="srv-spec">2 核 2G · 幻话云 NAT</p>
+        <p class="srv-role">主力：6 个 Web 服务 + 节点面板</p>
+      </article>
 
-      <div class="ovgrid" id="ovgrid"></div>
+      <article class="srv">
+        <div class="srv-hd"><h3>服务器 C</h3><span class="badge"><i class="dot on"></i>运行中</span></div>
+        <p class="srv-ip">185.242.234.53</p>
+        <p class="srv-spec">2 核 2G · 香港将军澳</p>
+        <p class="srv-role">0168.cn 站点（Cloudflare 回源 8080）</p>
+      </article>
 
-      <section class="block">
-        <div class="ghead">
-          <h2>服务器 A</h2>
-          <code>120.220.73.186</code>
-          <span class="spec">2核2G · 幻话云 NAT</span>
-          <span class="gright"><span class="exp" data-exp="2026-11-27T19:42:00+08:00"></span><span class="cnt">8 个项目</span></span>
-        </div>
-        <div class="ssh"><b>SSH</b> root / <span class="pw" data-b="">••••••</span> &nbsp;·&nbsp; 端口 <code>10092</code> &nbsp;·&nbsp; 内网机，端口需在云控制台加转发</div>
-        <div class="ssh"><b>后台</b> <a href="https://hhy.huanyicloud.com/login" target="_blank" rel="noopener">hhy.huanyicloud.com</a> <span class="sep">·</span> 951966031@qq.com / <span class="pw" data-b="">••••••</span> <span class="sep">·</span> 续费改 NAT 转发都在这里</div>
-      <article class="card">
-        <div class="left">
-          <div class="hd"><h3>总控台</h3><span class="pill green">运行中</span></div>
-          <p class="desc">12 张卡片 · 编辑模式 · 折叠分组 · 站点状态</p>
-          <p class="auth">免密登录 · 编辑口令 <span class="pw" data-b="">••••••</span></p>
-        </div>
-        <div class="act"><a class="btn" href="http://120.220.73.186:28097" target="_blank" rel="noopener">打开</a><span class="url">http://120.220.73.186:28097</span></div>
+      <article class="srv">
+        <div class="srv-hd"><h3>服务器 D</h3><span class="badge"><i class="dot on"></i>运行中</span></div>
+        <p class="srv-ip">hk.pk526.com</p>
+        <p class="srv-spec">虚拟主机 · 100 MB</p>
+        <p class="srv-role">梦奈主站 · JustNews</p>
       </article>
-      <article class="card">
-        <div class="left">
-          <div class="hd"><h3>闲鱼工作台</h3><span class="pill green">运行中</span></div>
-          <p class="desc">商品抓取 · 自动上下架 · 批量改价 · 订单同步</p>
-          <p class="auth">页面免密 · 接口 token <span class="pw" data-b="">••••••</span></p>
-        </div>
-        <div class="act"><a class="btn" href="http://120.220.73.186:20789" target="_blank" rel="noopener">打开</a><span class="url">http://120.220.73.186:20789</span></div>
-      </article>
-      <article class="card">
-        <div class="left">
-          <div class="hd"><h3>闲鱼后台 xianyu-admin</h3><span class="pill green">运行中</span></div>
-          <p class="desc">自动回复 · 账号管理 · 规则配置</p>
-          <p class="auth">页面免密 · 直接打开</p>
-        </div>
-        <div class="act"><a class="btn" href="http://120.220.73.186:28099/dashboard" target="_blank" rel="noopener">打开</a><span class="url">http://120.220.73.186:28099/dashboard</span></div>
-      </article>
-      <article class="card">
-        <div class="left">
-          <div class="hd"><h3>账号切换台</h3><span class="pill green">运行中</span></div>
-          <p class="desc">多账号切换 · 登录态维护 · Cookie 管理</p>
-          <p class="auth">免密直接打开</p>
-        </div>
-        <div class="act"><a class="btn" href="http://120.220.73.186:28095" target="_blank" rel="noopener">打开</a><span class="url">http://120.220.73.186:28095</span></div>
-      </article>
-      <article class="card">
-        <div class="left">
-          <div class="hd"><h3>模型接口站 wb2api</h3><span class="pill green">运行中</span></div>
-          <p class="desc">账号池调度 · OpenAI 兼容网关 · 用量统计</p>
-          <p class="auth">控制台免密 · 接口密钥 <span class="pw" data-b="">••••••</span></p>
-        </div>
-        <div class="act"><a class="btn" href="http://120.220.73.186:28098" target="_blank" rel="noopener">打开</a><span class="url">http://120.220.73.186:28098</span></div>
-      </article>
-      <article class="card">
-        <div class="left">
-          <div class="hd"><h3>采集中心 MediaCrawler</h3><span class="pill green">运行中</span></div>
-          <p class="desc">多平台抓取 · 关键词采集 · 数据落库</p>
-          <p class="auth">免密直接打开</p>
-        </div>
-        <div class="act"><a class="btn" href="http://120.220.73.186:28081" target="_blank" rel="noopener">打开</a><span class="url">http://120.220.73.186:28081</span></div>
-      </article>
-      <article class="card">
-        <div class="left">
-          <div class="hd"><h3>OpenList 网盘聚合</h3><span class="pill green">运行中</span></div>
-          <p class="desc">68 个挂载 · 百度/夸克/115/123 聚合</p>
-          <p class="auth">admin / <span class="pw" data-b="">••••••</span></p>
-        </div>
-        <div class="act"><a class="btn" href="http://120.220.73.186:28180" target="_blank" rel="noopener">打开</a><span class="url">http://120.220.73.186:28180</span></div>
-      </article>
-      <article class="card">
-        <div class="left">
-          <div class="hd"><h3>石头岛自动下注</h3><span class="pill green">运行中</span></div>
-          <p class="desc">定时下注 · 赔率统计 · 状态轮询</p>
-          <p class="auth">免密直接打开</p>
-        </div>
-        <div class="act"><a class="btn" href="http://120.220.73.186:28098/bot/" target="_blank" rel="noopener">打开</a><span class="url">http://120.220.73.186:28098/bot/</span></div>
-      </article>
-      </section>
-      <section class="block">
-        <div class="ghead">
-          <h2>服务器 B</h2>
-          <code>183.146.215.78</code>
-          <span class="spec">1核1G · 便宜云 CentOS 7</span>
-          <span class="gright"><span class="exp" data-exp="2026-11-17T18:04:00+08:00"></span><span class="cnt">2 个项目</span></span>
-        </div>
-        <div class="ssh"><b>SSH</b> root / <span class="pw" data-b="">••••••</span> &nbsp;·&nbsp; 端口 <code>40267</code></div>
-        <div class="ssh"><b>后台</b> <a href="https://cheapyun.com/#/login" target="_blank" rel="noopener">cheapyun.com</a> <span class="sep">·</span> chaochao / <span class="pw" data-b="">••••••</span> <span class="sep">·</span> 主机 VM012590342 · 中国浙江 · 内网 192.168.2.208 · 未开自动续费</div>
-      <article class="card">
-        <div class="left">
-          <div class="hd"><h3>宝塔面板</h3><span class="pill green">运行中</span></div>
-          <p class="desc">nginx 1.26.3 · MySQL 5.7 · PHP 7.4.33 · Node 16</p>
-          <p class="auth">账号 6kgpijub / 密码待补（用 bt 命令重置）</p>
-        </div>
-        <div class="act"><a class="btn" href="http://183.146.215.78:27976/5f6413e9" target="_blank" rel="noopener">打开</a><span class="url">http://183.146.215.78:27976/5f6413e9</span></div>
-      </article>
-      <article class="card">
-        <div class="left">
-          <div class="hd"><h3>WordPress 站</h3><span class="pill green">运行中</span></div>
-          <p class="desc">WordPress 6.x 中文版 · 目录 /www/wwwroot/wordpress · 后台 /wp-admin（写文章/装插件/换主题）· MySQL 库 wpdb（仅本机 3306）</p>
-          <p class="auth">admin / <span class="pw" data-b="">••••••</span> <span class="sep">·</span> MySQL root / <span class="pw" data-b="">••••••</span></p>
-        </div>
-        <div class="act"><a class="btn" href="http://183.146.215.78:38162" target="_blank" rel="noopener">打开</a><span class="url">http://183.146.215.78:38162</span></div>
-      </article>
-      </section>
-      <section class="block">
-        <div class="ghead">
-          <h2>服务器 C</h2>
-          <code>185.242.234.53</code>
-          <span class="spec">2核2G · 香港将军澳 · 0168.cn 会员 ID 13793</span>
-          <span class="gright"><span class="exp" data-exp="2026-12-07T22:48:00+08:00"></span><span class="cnt">1 个项目</span></span>
-        </div>
-        <div class="ssh"><b>SSH</b> root / <span class="pw" data-b="">••••••</span> &nbsp;·&nbsp; 端口 <code>5464</code> &nbsp;·&nbsp; 80/443 国内被 RST，走 Cloudflare 代理回源 8080</div>
-        <div class="ssh"><b>后台</b> <a href="https://www.0168.cn/account.htm" target="_blank" rel="noopener">www.0168.cn</a> <span class="sep">·</span> 18682945372 / <span class="pw" data-b="">••••••</span> <span class="sep">·</span> 产品 ins-CDPoMPGkFjrU · 续费 ￥32/月 <span class="sep">·</span> 开关机 / VNC / 重置密码 / 救援模式 / 安全组 / 快照</div>
-      <article class="card">
-        <div class="left">
-          <div class="hd"><h3>资源站 WordPress</h3><span class="pill green">运行中</span></div>
-          <p class="desc">WordPress 4.7.29 · Zibll 主题 · 3 万+ 篇文章 · Cloudflare 代理 · 源站 8080 回源 · 后台 /wp-admin</p>
-          <p class="auth">admin / 密码待补（库里是 MD5，可重置）</p>
-        </div>
-        <div class="act"><a class="btn" href="https://endns.cn" target="_blank" rel="noopener">打开</a><span class="url">https://endns.cn</span></div>
-      </article>
-      </section>
-      <section class="block">
-        <div class="ghead">
-          <h2>服务器 D</h2>
-          <code>hk.pk526.com</code>
-          <span class="spec">虚拟主机 · 100MB 配额 · PHP 7.4</span>
-          <span class="gright"><span class="exp" data-exp="2027-11-06T23:59:00+08:00"></span><span class="cnt">2 个项目</span></span>
-        </div>
-        <div class="ssh"><b>后台</b> <a href="https://hk.pk526.com/user/index.php" target="_blank" rel="noopener">hk.pk526.com/user</a> <span class="sep">·</span> qun894dy8f / <span class="pw" data-b="">••••••</span> <span class="sep">·</span> 域名绑定 / 数据库 / 伪静态</div>
-      <article class="card">
-        <div class="left">
-          <div class="hd"><h3>梦奈宝塔用户面板</h3><span class="pill green">运行中</span></div>
-          <p class="desc">域名绑定 · 文件管理 · 数据库 · 伪静态</p>
-          <p class="auth">qun894dy8f / <span class="pw" data-b="">••••••</span></p>
-        </div>
-        <div class="act"><a class="btn" href="https://hk.pk526.com/user/index.php" target="_blank" rel="noopener">打开</a><span class="url">https://hk.pk526.com/user/index.php</span></div>
-      </article>
-      <article class="card">
-        <div class="left">
-          <div class="hd"><h3>JustNews WordPress</h3><span class="pill green">运行中</span></div>
-          <p class="desc">JustNews 6.16.7 · 占用 64.5MB / 100MB</p>
-          <p class="auth">admin / <span class="pw" data-b="">••••••</span></p>
-        </div>
-        <div class="act"><a class="btn" href="http://e.new.meiti.cfd" target="_blank" rel="noopener">打开</a><span class="url">http://e.new.meiti.cfd</span></div>
-      </article>
-      </section>
-      <section class="block">
-        <div class="ghead">
-          <h2>域名与代码托管</h2>
-          <code>外部服务</code>
-          <span class="cnt">5 项</span>
-        </div>
-      <article class="card">
-        <div class="left">
-          <div class="hd"><h3>GitHub</h3><span class="pill green">运行中</span></div>
-          <p class="desc">代码托管 · 归档仓库 · Pages 看板</p>
-          <p class="auth">wangxsboss / 281820690@qq.com</p>
-        </div>
-        <div class="act"><a class="btn" href="https://github.com/wangxsboss" target="_blank" rel="noopener">打开</a><span class="url">https://github.com/wangxsboss</span></div>
-      </article>
-      <article class="card">
-        <div class="left">
-          <div class="hd"><h3>GitCode</h3><span class="pill green">运行中</span></div>
-          <p class="desc">国内镜像 · 笔记备份</p>
-          <p class="auth">chaoshen59 · 微信扫码登录</p>
-        </div>
-        <div class="act"><a class="btn" href="https://gitcode.com/chaoshen59" target="_blank" rel="noopener">打开</a><span class="url">https://gitcode.com/chaoshen59</span></div>
-      </article>
-      <article class="card">
-        <div class="left">
-          <div class="hd"><h3>Gitee</h3><span class="pill green">运行中</span></div>
-          <p class="desc">备用（单库 500MB 限制）</p>
-          <p class="auth">wangxsboss</p>
-        </div>
-        <div class="act"><a class="btn" href="https://gitee.com/wangxsboss" target="_blank" rel="noopener">打开</a><span class="url">https://gitee.com/wangxsboss</span></div>
-      </article>
-      <article class="card">
-        <div class="left">
-          <div class="hd"><h3>淘米族（域名）</h3><span class="pill green">运行中</span></div>
-          <p class="desc">endns.cn 管理 · 到期 2027-10-15</p>
-          <p class="auth">951966031@qq.com / <span class="pw" data-b="">••••••</span></p>
-        </div>
-        <div class="act"><a class="btn" href="https://www.taomizu.com/" target="_blank" rel="noopener">打开</a><span class="url">https://www.taomizu.com/</span></div>
-      </article>
-      <article class="card">
-        <div class="left">
-          <div class="hd"><h3>西部数码（域名）</h3><span class="pill green">运行中</span></div>
-          <p class="desc">addmb.me（已过期 2026-01-04）</p>
-          <p class="auth">wangxins / <span class="pw" data-b="">••••••</span></p>
-        </div>
-        <div class="act"><a class="btn" href="https://sy.west.cn/manager/domain/" target="_blank" rel="noopener">打开</a><span class="url">https://sy.west.cn/manager/domain/</span></div>
-      </article>
-      </section>
+  </div>
 
-    </section>
+  <h2>代码仓库</h2>
+  <div class="repos">
+    <div class="repo-box">
+      <h4>GitCode<span>14 个 · 全部私有</span></h4>
+      <ul class="repo-list">
 
-    <section id="panel-gitcode" class="panel">
+        <li>
+          <a href="https://gitcode.com/chaoshen59/workbuddy-archive" target="_blank" rel="noopener"><b>对话归档</b><span>WorkBuddy 全部历史对话</span></a>
+          <em class="vis priv">私有</em>
+        </li>
 
-      <section class="block">
-        <div class="ghead">
-          <h2>网站</h2>
-          <span class="spec">有网页访问入口的站点</span>
-          <span class="cnt">6 个</span>
-        </div>
-        <div class="cards">
-      <article class="card">
-        <div class="left">
-          <div class="hd">
-            <h3>闲鱼自动回复系统</h3>
-            <span class="pill blue">GitCode</span>
-          </div>
-          <p class="desc"><b class="rn">xianyu-system</b> · 订单中枢 + 闲鱼管家 · 73 张表数据库</p>
-          <p class="meta">提交 241 | 文件 2199 | 体积 65.8<i>MB</i> | 最后同步 11-03 14:50</p>
-        </div>
-        <div class="act repo"><span class="url">https://gitcode.com/chaoshen59/xianyu-system</span><a class="btn" href="https://gitcode.com/chaoshen59/xianyu-system" target="_blank" rel="noopener">打开仓库</a></div>
-      </article>
-      <article class="card">
-        <div class="left">
-          <div class="hd">
-            <h3>采集中心</h3>
-            <span class="pill blue">GitCode</span>
-          </div>
-          <p class="desc"><b class="rn">mediacrawler</b> · 多平台内容采集 + WebUI</p>
-          <p class="meta">提交 3 | 文件 288 | 体积 5.0<i>MB</i> | 最后同步 11-01 15:40</p>
-        </div>
-        <div class="act repo"><span class="url">https://gitcode.com/chaoshen59/mediacrawler</span><a class="btn" href="https://gitcode.com/chaoshen59/mediacrawler" target="_blank" rel="noopener">打开仓库</a></div>
-      </article>
-      <article class="card">
-        <div class="left">
-          <div class="hd">
-            <h3>模型接口站</h3>
-            <span class="pill blue">GitCode</span>
-          </div>
-          <p class="desc"><b class="rn">wb2api</b> · 账号池调度 + OpenAI 兼容网关</p>
-          <p class="meta">提交 119 | 文件 29 | 体积 11.2<i>MB</i> | 最后同步 11-03 14:50</p>
-        </div>
-        <div class="act repo"><span class="url">https://gitcode.com/chaoshen59/wb2api</span><a class="btn" href="https://gitcode.com/chaoshen59/wb2api" target="_blank" rel="noopener">打开仓库</a></div>
-      </article>
-      <article class="card">
-        <div class="left">
-          <div class="hd">
-            <h3>网络文件柜</h3>
-            <span class="pill blue">GitCode</span>
-          </div>
-          <p class="desc"><b class="rn">openlist</b> · 配置 + SQLite 数据</p>
-          <p class="meta">提交 57 | 文件 13 | 体积 17.5<i>MB</i> | 最后同步 11-03 14:50</p>
-        </div>
-        <div class="act repo"><span class="url">https://gitcode.com/chaoshen59/openlist</span><a class="btn" href="https://gitcode.com/chaoshen59/openlist" target="_blank" rel="noopener">打开仓库</a></div>
-      </article>
-      <article class="card">
-        <div class="left">
-          <div class="hd">
-            <h3>账号切换台</h3>
-            <span class="pill blue">GitCode</span>
-          </div>
-          <p class="desc"><b class="rn">wb-switch</b> · 多账号切换 WebUI</p>
-          <p class="meta">提交 12 | 文件 10 | 体积 470.6<i>KB</i> | 最后同步 11-03 11:30</p>
-        </div>
-        <div class="act repo"><span class="url">https://gitcode.com/chaoshen59/wb-switch</span><a class="btn" href="https://gitcode.com/chaoshen59/wb-switch" target="_blank" rel="noopener">打开仓库</a></div>
-      </article>
-      <article class="card">
-        <div class="left">
-          <div class="hd">
-            <h3>免费模型网关</h3>
-            <span class="pill blue">GitCode</span>
-          </div>
-          <p class="desc"><b class="rn">dsh-our-free-model</b> · 模型聚合与请求转发</p>
-          <p class="meta">提交 4 | 文件 628 | 体积 28.2<i>MB</i> | 最后同步 11-01 23:40</p>
-        </div>
-        <div class="act repo"><span class="url">https://gitcode.com/chaoshen59/dsh-our-free-model</span><a class="btn" href="https://gitcode.com/chaoshen59/dsh-our-free-model" target="_blank" rel="noopener">打开仓库</a></div>
-      </article></div>
-      </section>
+        <li>
+          <a href="https://gitcode.com/chaoshen59/obsidian-notes" target="_blank" rel="noopener"><b>笔记镜像</b><span>Obsidian 核心笔记备份</span></a>
+          <em class="vis priv">私有</em>
+        </li>
 
-      <section class="block">
-        <div class="ghead">
-          <h2>其他</h2>
-          <span class="spec">后台脚本 · 总控工具 · 备份仓库</span>
-          <span class="cnt">4 个</span>
-        </div>
-        <div class="cards">
-      <article class="card">
-        <div class="left">
-          <div class="hd">
-            <h3>一键部署总控</h3>
-            <span class="pill blue">GitCode</span>
-          </div>
-          <p class="desc"><b class="rn">server-deploy</b> · 一条命令拉起全部 8 个站点</p>
-          <p class="meta">提交 1 | 文件 4 | 体积 8.2<i>KB</i> | 最后同步 11-01 23:05</p>
-        </div>
-        <div class="act repo"><span class="url">https://gitcode.com/chaoshen59/server-deploy</span><a class="btn" href="https://gitcode.com/chaoshen59/server-deploy" target="_blank" rel="noopener">打开仓库</a></div>
-      </article>
-      <article class="card">
-        <div class="left">
-          <div class="hd">
-            <h3>自动下注器</h3>
-            <span class="pill blue">GitCode</span>
-          </div>
-          <p class="desc"><b class="rn">shitou-bot</b> · 石头岛下注脚本 · 无网页</p>
-          <p class="meta">提交 2 | 文件 8 | 体积 43.2<i>KB</i> | 最后同步 11-01 23:37</p>
-        </div>
-        <div class="act repo"><span class="url">https://gitcode.com/chaoshen59/shitou-bot</span><a class="btn" href="https://gitcode.com/chaoshen59/shitou-bot" target="_blank" rel="noopener">打开仓库</a></div>
-      </article>
-      <article class="card">
-        <div class="left">
-          <div class="hd">
-            <h3>赔率统计</h3>
-            <span class="pill blue">GitCode</span>
-          </div>
-          <p class="desc"><b class="rn">odds</b> · 文件误删后从进程内存完整还原</p>
-          <p class="meta">提交 1 | 文件 4 | 体积 4.2<i>KB</i> | 最后同步 11-01 23:04</p>
-        </div>
-        <div class="act repo"><span class="url">https://gitcode.com/chaoshen59/odds</span><a class="btn" href="https://gitcode.com/chaoshen59/odds" target="_blank" rel="noopener">打开仓库</a></div>
-      </article>
-      <article class="card">
-        <div class="left">
-          <div class="hd">
-            <h3>看板源码</h3>
-            <span class="pill blue">GitCode</span>
-          </div>
-          <p class="desc"><b class="rn">sync-dashboard</b> · 本页面自身的源码</p>
-          <p class="meta">提交 309 | 文件 7 | 体积 55.3<i>KB</i> | 最后同步 11-03 14:50</p>
-        </div>
-        <div class="act repo"><span class="url">https://gitcode.com/chaoshen59/sync-dashboard</span><a class="btn" href="https://gitcode.com/chaoshen59/sync-dashboard" target="_blank" rel="noopener">打开仓库</a></div>
-      </article></div>
-      </section>
-    </section>
-  </main>
+        <li>
+          <a href="https://gitcode.com/chaoshen59/sync-dashboard" target="_blank" rel="noopener"><b>看板源码</b><span>本页面自身的源码</span></a>
+          <em class="vis priv">私有</em>
+        </li>
+
+        <li>
+          <a href="https://gitcode.com/chaoshen59/server-deploy" target="_blank" rel="noopener"><b>一键部署总控</b><span>一条命令拉起全部站点</span></a>
+          <em class="vis priv">私有</em>
+        </li>
+
+        <li>
+          <a href="https://gitcode.com/chaoshen59/xianyu-system" target="_blank" rel="noopener"><b>闲鱼自动回复系统</b><span>订单中枢 + 管家 · 73 张表</span></a>
+          <em class="vis priv">私有</em>
+        </li>
+
+        <li>
+          <a href="https://gitcode.com/chaoshen59/mediacrawler" target="_blank" rel="noopener"><b>采集中心</b><span>多平台内容采集 + WebUI</span></a>
+          <em class="vis priv">私有</em>
+        </li>
+
+        <li>
+          <a href="https://gitcode.com/chaoshen59/wb2api" target="_blank" rel="noopener"><b>模型接口站</b><span>账号池调度 + OpenAI 兼容网关</span></a>
+          <em class="vis priv">私有</em>
+        </li>
+
+        <li>
+          <a href="https://gitcode.com/chaoshen59/openlist" target="_blank" rel="noopener"><b>网络文件柜</b><span>配置 + SQLite 数据</span></a>
+          <em class="vis priv">私有</em>
+        </li>
+
+        <li>
+          <a href="https://gitcode.com/chaoshen59/wb-switch" target="_blank" rel="noopener"><b>账号切换台</b><span>多账号切换 WebUI</span></a>
+          <em class="vis priv">私有</em>
+        </li>
+
+        <li>
+          <a href="https://gitcode.com/chaoshen59/dsh-our-free-model" target="_blank" rel="noopener"><b>免费模型网关</b><span>模型聚合与请求转发</span></a>
+          <em class="vis priv">私有</em>
+        </li>
+
+        <li>
+          <a href="https://gitcode.com/chaoshen59/shitou-bot" target="_blank" rel="noopener"><b>自动下注器</b><span>石头岛下注脚本 · 无网页</span></a>
+          <em class="vis priv">私有</em>
+        </li>
+
+        <li>
+          <a href="https://gitcode.com/chaoshen59/odds" target="_blank" rel="noopener"><b>赔率统计</b><span>从进程内存完整还原</span></a>
+          <em class="vis priv">私有</em>
+        </li>
+
+        <li>
+          <a href="https://gitcode.com/chaoshen59/server-a-code" target="_blank" rel="noopener"><b>A 机整体备份</b><span>旧版：服务器 A 全站打包</span></a>
+          <em class="vis priv">私有</em>
+        </li>
+
+        <li>
+          <a href="https://gitcode.com/chaoshen59/server-b-code" target="_blank" rel="noopener"><b>B 机整体备份</b><span>旧版：服务器 B 全站打包</span></a>
+          <em class="vis priv">私有</em>
+        </li>
+      </ul>
+    </div>
+    <div class="repo-box">
+      <h4>GitHub<span>2 个</span></h4>
+      <ul class="repo-list">
+
+        <li>
+          <a href="https://github.com/wangxsboss/sync-dashboard" target="_blank" rel="noopener"><b>看板源码</b><span>本页面的 GitHub Pages 源</span></a>
+          <em class="vis pub">公开</em>
+        </li>
+
+        <li>
+          <a href="https://github.com/wangxsboss/workbuddy-archive" target="_blank" rel="noopener"><b>对话归档</b><span>WorkBuddy 全部历史对话</span></a>
+          <em class="vis priv">私有</em>
+        </li>
+      </ul>
+      <p class="repo-note">Pages 站点：
+        <a href="https://wangxsboss.github.io/sync-dashboard/" target="_blank" rel="noopener">
+          wangxsboss.github.io/sync-dashboard</a></p>
+    </div>
+  </div>
+
+  <details class="archive">
+    <summary>已下线 / 已过期（6 项）</summary>
+    <ul>
+
+        <li><b>服务器 B 183.146.215.78</b><span>便宜云 1核1G · 2026-11-17 到期，已下线；站点已迁至 A 机</span></li>
+
+        <li><b>免费模型网关 18901</b><span>服务已删除，端口不再监听</span></li>
+
+        <li><b>石头岛自动下注 /bot/</b><span>进程已停，入口 404</span></li>
+
+        <li><b>闲鱼工作台 20789</b><span>端口无监听，功能并入 28099</span></li>
+
+        <li><b>addmb.me 域名</b><span>2026-01-04 已过期</span></li>
+
+        <li><b>B 机宝塔 / 面板入口</b><span>随主机下线一并作废</span></li>
+    </ul>
+  </details>
 
   <footer>
-    <span>GitCode 同步</span>
-    <span>数据采集于 2026-11-03 14:59</span>
+    本页面为静态公开页，<b>不含任何账号、口令或 token</b>。凭据保存在本机
+    <code>D:\AccountVault\</code>，不入库、不上传。<br>
+    2026-12-03 已移除历史版本中内嵌的全部凭据并重写提交历史；如发现异常入口请以本页为准。
   </footer>
-
 </div>
-
-<script>
-/* 导航：真实链接跳转，URL 带 ?tab=xxx，按钮全部常驻 */
-var TABS = ['servers','gitcode'];
-/* 在 GitHub Pages 上给出返回服务器版的入口 */
-if (location.hostname.indexOf('github.io') >= 0) {
-  var sl = document.getElementById('srvlink');
-  if (sl) sl.style.display = 'inline-flex';
-}
-(function(){
-  var p = '';
-  try { p = new URLSearchParams(location.search).get('tab') || ''; } catch(e) {}
-  if (TABS.indexOf(p) < 0) p = 'servers';
-  for (var i = 0; i < TABS.length; i++){
-    var k = TABS[i], on = (k === p);
-    var sec = document.getElementById('panel-' + k), tab = document.getElementById('tab-' + k);
-    if (sec) sec.classList.toggle('on', on);
-    if (tab) tab.classList.toggle('on', on);
-  }
-  /* 每 5 分钟自动刷新，保留当前标签页 */
-  setTimeout(function(){
-    location.replace(location.pathname + '?tab=' + p + '&v=' + Date.now());
-  }, 5 * 60 * 1000);
-})();
-
-/* ================= 自动化任务 ================= */
-var TASK_API = 'api/tasks';
-function tp(t){
-  if (t.running) return '<span class="pill blue">运行中</span>';
-  if (t.rc === 0) return '<span class="pill green">成功</span>';
-  if (t.rc === null || t.rc === undefined || t.rc === '') return '<span class="pill gray">未运行</span>';
-  return '<span class="pill red">失败</span>';
-}
-function tcard(t){
-  var when = t.finished || t.started || '—';
-  var dur = t.duration ? t.duration + ' 秒' : '—';
-  return '<article class="card" data-id="' + t.id + '">' +
-    '<div class="hd"><h3>' + t.name + '</h3>' + tp(t) +
-    '<span class="pill gray">' + t.cron + '</span></div>' +
-    '<p class="desc">' + t.desc + '</p>' +
-    '<p class="meta">上次运行 <b>' + when + '</b> · 耗时 <b>' + dur + '</b> · ID <b>' + t.id + '</b></p>' +
-    '<div class="row"><button class="btn" onclick="runTask(\'' + t.id + '\')"' +
-    (t.running ? ' disabled' : '') + '>' + (t.running ? '运行中…' : '立即运行') + '</button>' +
-    '<button class="btn ghost" onclick="tlog(\'' + t.id + '\')">查看日志</button></div>' +
-    '<pre class="log" id="log-' + t.id + '"></pre></article>';
-}
-async function loadTasks(){
-  var box = document.getElementById('taskcards');
-  if (!box) return;
-  try {
-    var r = await fetch(TASK_API + '?t=' + Date.now());
-    if (!r.ok) return;
-    var arr = await r.json();
-    box.innerHTML = arr.map(tcard).join('');
-  } catch (e) {}
-}
-async function runTask(id){
-  try {
-    var r = await fetch('api/run?id=' + id, {method: 'POST'});
-    var j = await r.json();
-    if (!j.ok) alert(j.msg);
-  } catch (e) { alert('触发失败：' + e); }
-  setTimeout(loadTasks, 800);
-}
-async function tlog(id){
-  var pre = document.getElementById('log-' + id);
-  if (!pre) return;
-  var card = pre.closest('.card');
-  if (pre.classList.contains('show')) {
-    pre.classList.remove('show');
-    card.classList.remove('wide');
-    return;
-  }
-  card.classList.add('wide');
-  pre.textContent = '加载中…';
-  pre.classList.add('show');
-  try {
-    var r = await fetch('api/log?id=' + id + '&lines=60&t=' + Date.now());
-    pre.textContent = await r.text();
-  } catch (e) { pre.textContent = '加载失败：' + e; }
-}
-loadTasks();
-setInterval(loadTasks, 60000);
-/* ===== 密码解锁 ===== */
-var LOCK_B64 = "";
-function b64d(s){ try { return decodeURIComponent(escape(atob(s))); } catch(e){ return atob(s); } }
-function unlock(){
-  var el = document.getElementById('lkIn');
-  var v = el.value.trim();
-  if(!v){ document.getElementById('lkMsg').textContent='请输入口令'; return; }
-  if(false){
-    localStorage.setItem('sb_unlock','1');
-    el.value='';
-    revealAll();
-  } else {
-    document.getElementById('lkMsg').textContent='口令不对';
-  }
-}
-function revealAll(){
-  var tags = document.querySelectorAll('.pw');
-  for(var i=0;i<tags.length;i++){
-    var b = tags[i].getAttribute('data-b');
-    if(b) tags[i].textContent = b64d(b);
-    tags[i].classList.add('on');
-  }
-  var t = document.getElementById('lkTxt');
-  if(t){ t.textContent='密码已显示'; t.classList.add('ok'); }
-  var ic = document.querySelector('.lk-ico'); if(ic) ic.textContent='\uD83D\uDD13';
-  var m = document.getElementById('lkMsg'); if(m) m.textContent='';
-}
-function lockAll(){
-  localStorage.removeItem('sb_unlock');
-  var tags = document.querySelectorAll('.pw');
-  for(var i=0;i<tags.length;i++){
-    if(tags[i].getAttribute('data-b')) tags[i].textContent='••••••';
-    tags[i].classList.remove('on');
-  }
-  var t = document.getElementById('lkTxt');
-  if(t){ t.textContent='密码已隐藏'; t.classList.remove('ok'); }
-  var ic = document.querySelector('.lk-ico'); if(ic) ic.textContent='\uD83D\uDD12';
-}
-(function(){
-  if(localStorage.getItem('sb_unlock')==='1'){ setTimeout(revealAll, 60); }
-  document.addEventListener('click', function(e){
-    var t = e.target;
-    if(t && t.classList && t.classList.contains('pw') && t.getAttribute('data-b')){
-      if(t.textContent.indexOf('•') > -1){
-        t.textContent = b64d(t.getAttribute('data-b')); t.classList.add('on');
-      } else {
-        t.textContent='••••••'; t.classList.remove('on');
-      }
-    }
-  });
-})();
-
-/* ===== 分组折叠（点击分组标题切换，状态记忆） ===== */
-(function(){
-  var KEY='sb_col', st={};
-  try{ st=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ st={}; }
-  var blocks=document.querySelectorAll('.block');
-  for(var i=0;i<blocks.length;i++){
-    (function(b){
-      var h=b.querySelector('.ghead'); if(!h) return;
-      var h2=b.querySelector('h2');
-      var key=(h2?h2.textContent:h.innerHTML).replace(/\s+/g,'');
-      var v=st[key];
-      if(v===undefined) v=!!b.closest('#panel-servers');
-      if(v) b.classList.add('collapsed');
-      h.title='点击折叠 / 展开';
-      h.addEventListener('click',function(e){
-        if(e.target.closest('a,button,input,select,.pw')) return;
-        b.classList.toggle('collapsed');
-        st[key]=b.classList.contains('collapsed');
-        try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(err){}
-      });
-    })(blocks[i]);
-  }
-})();
-
-/* ===== 到期倒计时（读取 data-exp） ===== */
-(function(){
-  var list=document.querySelectorAll('.exp[data-exp]');
-  for(var i=0;i<list.length;i++){
-    var el=list[i], raw=el.getAttribute('data-exp');
-    if(!raw) continue;
-    var t=Date.parse(raw);
-    if(isNaN(t)) continue;
-    var d=Math.ceil((t-Date.now())/86400000);
-    el.className = (d<=30) ? (d<=10?'exp exp-red':'exp exp-orange') : 'exp';
-    el.textContent='到期 '+raw.slice(0,10)+(d>0?' · 剩 '+d+' 天':' · 已过期');
-  }
-})();
-
-/* ===== 分组概览网格卡（点击展开/收起对应分组） ===== */
-(function(){
-  var grid=document.getElementById('ovgrid'); if(!grid) return;
-  var themes=[['#1e40af','#3b82f6'],['#0f766e','#14b8a6'],['#6d28d9','#a78bfa'],
-              ['#b45309','#f59e0b'],['#334155','#94a3b8'],['#15803d','#4ade80'],['#9d174d','#f472b6']];
-  var blocks=document.querySelectorAll('#panel-servers .block');
-  var t=0;
-  for(var i=0;i<blocks.length;i++){
-    (function(b){
-      var g=b.querySelector('.ghead'); if(!g) return;
-      var h2=g.querySelector('h2');
-      var name=h2?h2.textContent.trim():'';
-      var ip=g.querySelector('code'), spec=g.querySelector('.spec'),
-          cnt=g.querySelector('.cnt'), exp=g.querySelector('.exp');
-      var key=name.replace(/\s+/g,'');
-      var th=themes[t%themes.length]; t++;
-      var c=document.createElement('div');
-      c.className='ovcard'+(b.classList.contains('collapsed')?'':' open');
-      c.style.setProperty('--ov1',th[0]); c.style.setProperty('--ov2',th[1]);
-      var expHtml='';
-      if(exp){
-        var wc=exp.classList.contains('exp-red')?' w-red':(exp.classList.contains('exp-orange')?' w-orange':'');
-        expHtml='<span class="ovexp'+wc+'">'+exp.textContent+'</span>';
-      }
-      c.innerHTML='<div class="ovname">'+name+expHtml+'</div>'
-        +'<div class="ovip">'+(ip?ip.textContent:'')+(spec?' · '+spec.textContent:'')+'</div>'
-        +'<div class="ovrow"><span class="ovcnt">'+(cnt?cnt.textContent:'')+'</span>'
-        +'<span class="ovgo">'+(b.classList.contains('collapsed')?'展开 ›':'收起 ‹')+'</span></div>';
-      c.addEventListener('click',function(){
-        var col=b.classList.toggle('collapsed');
-        c.classList.toggle('open',!col);
-        c.querySelector('.ovgo').textContent=col?'展开 ›':'收起 ‹';
-        var st={}; try{st=JSON.parse(localStorage.getItem('sb_col')||'{}');}catch(e){}
-        st[key]=col;
-        try{localStorage.setItem('sb_col',JSON.stringify(st));}catch(e){}
-      });
-      grid.appendChild(c);
-    })(blocks[i]);
-  }
-})();
-
-
-</script>
 </body>
 </html>
