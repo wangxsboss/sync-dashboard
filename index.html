@@ -27,6 +27,7 @@
     display:flex;align-items:center;gap:8px}
   h2:after{content:"";flex:1;height:1px;background:var(--line)}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+  .grid-end{display:flex;justify-content:flex-end}.grid-end .srv{width:360px;max-width:100%}
   .svc,.srv{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
   .svc{display:flex;flex-direction:column}
   .svc-hd,.srv-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
@@ -93,7 +94,7 @@
     <p class="sub">服务器 · 站点 · 代码仓库 · 最后检查 2026-12-13 16:30</p>
     <div class="stats">
       <span class="stat"><b>3</b>在线服务</span>
-      <span class="stat"><b>3</b>台服务器</span>
+      <span class="stat"><b>1</b>台服务器</span>
       <span class="stat"><b>16</b>个仓库</span>
       <span class="stat"><b>0</b>项待确认</span>
     </div>
@@ -140,7 +141,7 @@
   </div>
 
   <h2>服务器</h2>
-  <div class="grid">
+  <div class="grid grid-end">
 
       <article class="srv">
         <div class="srv-hd"><h3>服务器 S</h3><span class="badge"><i class="dot on"></i>运行中</span></div>
@@ -149,20 +150,7 @@
         <p class="srv-role">全知资源库 OpenList · 客户端下载镜像</p>
       </article>
 
-<article class="srv">
-        <div class="srv-hd"><h3>服务器 C</h3><span class="badge"><i class="dot on"></i>运行中</span></div>
-        <p class="srv-ip">185.242.234.53</p>
-        <p class="srv-spec">2 核 2G · 香港将军澳</p>
-        <p class="srv-role">0168.cn 站点（Cloudflare 回源 8080）</p>
-      </article>
-
-      <article class="srv">
-        <div class="srv-hd"><h3>服务器 D</h3><span class="badge"><i class="dot on"></i>运行中</span></div>
-        <p class="srv-ip">hk.pk526.com</p>
-        <p class="srv-spec">虚拟主机 · 100 MB</p>
-        <p class="srv-role">梦奈主站 · JustNews</p>
-      </article>
-  </div>
+</div>
 
   <h2>代码仓库</h2>
   <div class="repos">

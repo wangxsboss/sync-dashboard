@@ -29,10 +29,6 @@ SERVICES = [
 SERVERS = [
     {"name": "服务器 S", "ip": "39.106.132.161", "spec": "2 核 1.6G · Ubuntu 24.04 · 40G",
      "role": "全知资源库 OpenList · 客户端下载镜像", "state": "on"},
-    {"name": "服务器 C", "ip": "185.242.234.53", "spec": "2 核 2G · 香港将军澳",
-     "role": "0168.cn 站点（Cloudflare 回源 8080）", "state": "on"},
-    {"name": "服务器 D", "ip": "hk.pk526.com", "spec": "虚拟主机 · 100 MB",
-     "role": "梦奈主站 · JustNews", "state": "on"},
 ]
 
 REPOS_GITCODE = [
@@ -155,6 +151,7 @@ CSS = """
     display:flex;align-items:center;gap:8px}
   h2:after{content:"";flex:1;height:1px;background:var(--line)}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+  .grid-end{display:flex;justify-content:flex-end}.grid-end .srv{width:360px;max-width:100%}
   .svc,.srv{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
   .svc{display:flex;flex-direction:column}
   .svc-hd,.srv-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
@@ -250,7 +247,7 @@ def main():
   </div>
 
   <h2>服务器</h2>
-  <div class="grid">
+  <div class="grid grid-end">
 %(servers)s
   </div>
 
