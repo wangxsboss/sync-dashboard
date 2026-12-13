@@ -71,10 +71,8 @@ STATS = {
 
 # ---------------------------------------------------------------- 渲染
 
-
 def esc(s):
     return (s or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-
 
 def service_card(s):
     label = {"on": "在线", "check": "待确认", "off": "已下线"}[s["state"]]
@@ -99,7 +97,6 @@ def service_card(s):
         </div>
       </article>""" % (esc(s["name"]), dot, label, esc(s["desc"]), esc(s["host"]), esc(s["port"]), link)
 
-
 def server_card(s):
     return """
       <article class="srv">
@@ -108,7 +105,6 @@ def server_card(s):
         <p class="srv-spec">%s</p>
         <p class="srv-role">%s</p>
       </article>""" % (esc(s["name"]), esc(s["ip"]), esc(s["spec"]), esc(s["role"]))
-
 
 def repo_list(items, platform):
     base = "https://gitcode.com/chaoshen59/" if platform == "gitcode" else "https://github.com/wangxsboss/"
@@ -124,11 +120,9 @@ def repo_list(items, platform):
                     "pub" if vis == "公开" else "priv", vis))
     return "\n".join(rows)
 
-
 def archived_row(title, note):
     return """
         <li><b>%s</b><span>%s</span></li>""" % (esc(title), esc(note))
-
 
 CSS = """
   :root{
@@ -140,7 +134,10 @@ CSS = """
   body{margin:0;background:var(--bg);color:var(--ink);
     font:14px/1.6 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
   .wrap{max-width:1040px;margin:0 auto;padding:32px 20px 56px}
-  header.top{margin-bottom:22px}
+  header.top{margin-bottom:22px;display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+  header.top .top-main{min-width:0}
+  header.top .top-srv{flex:0 0 340px;max-width:100%}
+  @media (max-width:820px){header.top{display:block}header.top .top-srv{margin-top:16px}}
   h1{margin:0 0 6px;font-size:24px;letter-spacing:.3px}
   .sub{margin:0;color:var(--ink3);font-size:13px}
   .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
@@ -211,7 +208,6 @@ CSS = """
   }
 """
 
-
 def main():
     now = datetime.now().strftime("%Y-%m-%d %H:%M")
     services = "\n".join(service_card(s) for s in SERVICES)
@@ -231,6 +227,7 @@ def main():
 <body>
 <div class="wrap">
   <header class="top">
+    <div class="top-main">
     <h1>同步看板</h1>
     <p class="sub">服务器 · 站点 · 代码仓库 · 最后检查 %(now)s</p>
     <div class="stats">
@@ -239,6 +236,10 @@ def main():
       <span class="stat"><b>%(repos)d</b>个仓库</span>
       <span class="stat"><b>%(check)d</b>项待确认</span>
     </div>
+      </div>
+    <div class="top-srv">
+      %(servers)s
+    </div>
   </header>
 
   <h2>在线服务</h2>
@@ -246,12 +247,7 @@ def main():
 %(services)s
   </div>
 
-  <h2>服务器</h2>
-  <div class="grid grid-end">
-%(servers)s
-  </div>
-
-  <h2>代码仓库</h2>
+<h2>代码仓库</h2>
   <div class="repos">
     <div class="repo-box">
       <h4>GitCode<span>%(gc)d 个 · 全部私有</span></h4>
@@ -305,7 +301,6 @@ def main():
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         f.write(html)
     print("written %s (%d bytes)" % (OUT, len(html.encode("utf-8"))))
-
 
 if __name__ == "__main__":
     main()
