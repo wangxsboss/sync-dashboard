@@ -20,6 +20,16 @@ SERVICES = [
     {"name": "全知资源库 · 客户端下载", "desc": "Windows x64 · 解压即用 · 105.7 MB · 20261213 版",
      "port": "5244", "url": "http://39.106.132.161:5244/shelf/dl/", "state": "on",
      "host": "S", "extra": ("直链下载", "http://39.106.132.161:5244/shelf/dl/quanzhi-ziku-20261213.zip")},
+    {"name": "全知资源管理系统", "desc": "网盘聚合 · 百度/夸克/115/123 · 在线播放",
+     "port": "28180", "url": "http://39.106.132.161:28180", "state": "on", "host": "S"},
+    {"name": "易撰 · 公众号内容库", "desc": "公众号月库 · 资源页 · 全文检索",
+     "port": "80", "url": "http://39.106.132.161/", "state": "on", "host": "S"},
+    {"name": "闲鱼自动回复 · 后台", "desc": "订单中枢 · 自动回复 · 商品管理",
+     "port": "20790", "url": "http://39.106.132.161:20790", "state": "on", "host": "S"},
+    {"name": "AIWriteX 智能创作", "desc": "选题 → 成稿 → 去 AI 味 → 发布流水线",
+     "port": "28097", "url": "http://39.106.132.161:28097", "state": "on", "host": "S"},
+    {"name": "WorkBuddy2API", "desc": "账号池调度 · OpenAI 兼容网关 · 用量统计",
+     "port": "28098", "url": "http://39.106.132.161:28098", "state": "on", "host": "S"},
     {"name": "0168 站点", "desc": "香港机 · Cloudflare 代理回源",
      "port": "443", "url": "https://www.0168.cn", "state": "on", "host": "C"},
     {"name": "梦奈主站", "desc": "虚拟主机 · JustNews 主题",
@@ -28,7 +38,7 @@ SERVICES = [
 
 SERVERS = [
     {"name": "服务器 S", "ip": "39.106.132.161", "spec": "2 核 1.6G · Ubuntu 24.04 · 40G",
-     "role": "全知资源库 OpenList · 客户端下载镜像", "state": "on"},
+     "role": "OpenList · 客户端镜像 · 多站点托管", "state": "on"},
 ]
 
 REPOS_GITCODE = [
