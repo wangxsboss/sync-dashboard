@@ -11,11 +11,15 @@ from datetime import datetime
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-OUT = r"D:\SyncDashboard\index.html"
+# 默认输出到看板仓库目录；传参可覆盖（python build.py <out.html>）
+OUT = sys.argv[1] if len(sys.argv) > 1 else r"D:\SyncDashboard\index.html"
 
 # ---------------------------------------------------------------- 数据
 
 SERVICES = [
+    {"name": "全知资源库 · 客户端下载", "desc": "Windows x64 · 解压即用 · 105.7 MB · 20261213 版",
+     "port": "5244", "url": "http://39.106.132.161:5244/shelf/dl/", "state": "on",
+     "host": "S", "extra": ("直链下载", "http://39.106.132.161:5244/shelf/dl/quanzhi-ziku-20261213.zip")},
     {"name": "全知资源管理系统", "desc": "网盘聚合 · 百度/夸克/115/123 · 在线播放",
      "port": "28180", "url": "http://120.220.73.186:28180", "state": "on", "host": "A"},
     {"name": "素材台 · 全网素材", "desc": "多平台采集 · 关键词抓取 · 数据落库",
@@ -37,6 +41,8 @@ SERVICES = [
 ]
 
 SERVERS = [
+    {"name": "服务器 S", "ip": "39.106.132.161", "spec": "2 核 1.6G · Ubuntu 24.04 · 40G",
+     "role": "全知资源库 OpenList · 客户端下载镜像", "state": "on"},
     {"name": "服务器 A", "ip": "120.220.73.186", "spec": "2 核 2G · 幻话云 NAT",
      "role": "主力：6 个 Web 服务 + 节点面板", "state": "on"},
     {"name": "服务器 C", "ip": "185.242.234.53", "spec": "2 核 2G · 香港将军澳",
@@ -93,10 +99,13 @@ def esc(s):
 def service_card(s):
     label = {"on": "在线", "check": "待确认", "off": "已下线"}[s["state"]]
     dot = {"on": "dot on", "check": "dot wait", "off": "dot off"}[s["state"]]
-    link = (
-        '<a class="open" href="%s" target="_blank" rel="noopener">打开</a>' % esc(s["url"])
-        if s["state"] == "on" else '<span class="open disabled">%s</span>' % label
-    )
+    if s["state"] == "on":
+        link = '<a class="open" href="%s" target="_blank" rel="noopener">打开</a>' % esc(s["url"])
+        if s.get("extra"):  # 可选第二入口：直链下载
+            link = ('<span class="acts">%s<a class="open alt" href="%s" target="_blank" '
+                    'rel="noopener">%s</a></span>') % (link, esc(s["extra"][1]), esc(s["extra"][0]))
+    else:
+        link = '<span class="open disabled">%s</span>' % label
     return """
       <article class="svc">
         <div class="svc-hd">
@@ -179,6 +188,9 @@ CSS = """
     padding:5px 13px;border-radius:8px;white-space:nowrap}
   .open:hover{background:#d3e2fb}
   .open.disabled{color:var(--ink3);background:var(--gray-bg)}
+  .acts{display:flex;align-items:center;gap:6px}
+  .open.alt{background:var(--gray-bg);color:var(--ink2)}
+  .open.alt:hover{background:#e3e7ee}
   .srv-ip{margin:8px 0 2px;font-size:13px;color:var(--ink2);font-family:ui-monospace,Consolas,monospace}
   .srv-spec,.srv-role{margin:0;color:var(--ink3);font-size:12.5px}
   .repos{display:grid;grid-template-columns:1fr 1fr;gap:14px}

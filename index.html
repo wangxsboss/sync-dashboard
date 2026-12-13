@@ -44,6 +44,9 @@
     padding:5px 13px;border-radius:8px;white-space:nowrap}
   .open:hover{background:#d3e2fb}
   .open.disabled{color:var(--ink3);background:var(--gray-bg)}
+  .acts{display:flex;align-items:center;gap:6px}
+  .open.alt{background:var(--gray-bg);color:var(--ink2)}
+  .open.alt:hover{background:#e3e7ee}
   .srv-ip{margin:8px 0 2px;font-size:13px;color:var(--ink2);font-family:ui-monospace,Consolas,monospace}
   .srv-spec,.srv-role{margin:0;color:var(--ink3);font-size:12.5px}
   .repos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -87,10 +90,10 @@
 <div class="wrap">
   <header class="top">
     <h1>同步看板</h1>
-    <p class="sub">服务器 · 站点 · 代码仓库 · 最后检查 2026-12-03 12:47</p>
+    <p class="sub">服务器 · 站点 · 代码仓库 · 最后检查 2026-12-13 16:30</p>
     <div class="stats">
-      <span class="stat"><b>8</b>在线服务</span>
-      <span class="stat"><b>3</b>台服务器</span>
+      <span class="stat"><b>9</b>在线服务</span>
+      <span class="stat"><b>4</b>台服务器</span>
       <span class="stat"><b>16</b>个仓库</span>
       <span class="stat"><b>1</b>项待确认</span>
     </div>
@@ -98,6 +101,18 @@
 
   <h2>在线服务</h2>
   <div class="grid">
+
+      <article class="svc">
+        <div class="svc-hd">
+          <h3>全知资源库 · 客户端下载</h3>
+          <span class="badge"><i class="dot on"></i>在线</span>
+        </div>
+        <p class="svc-desc">Windows x64 · 解压即用 · 105.7 MB · 20261213 版</p>
+        <div class="svc-ft">
+          <code>S:5244</code>
+          <span class="acts"><a class="open" href="http://39.106.132.161:5244/shelf/dl/" target="_blank" rel="noopener">打开</a><a class="open alt" href="http://39.106.132.161:5244/shelf/dl/quanzhi-ziku-20261213.zip" target="_blank" rel="noopener">直链下载</a></span>
+        </div>
+      </article>
 
       <article class="svc">
         <div class="svc-hd">
@@ -210,6 +225,13 @@
 
   <h2>服务器</h2>
   <div class="grid">
+
+      <article class="srv">
+        <div class="srv-hd"><h3>服务器 S</h3><span class="badge"><i class="dot on"></i>运行中</span></div>
+        <p class="srv-ip">39.106.132.161</p>
+        <p class="srv-spec">2 核 1.6G · Ubuntu 24.04 · 40G</p>
+        <p class="srv-role">全知资源库 OpenList · 客户端下载镜像</p>
+      </article>
 
       <article class="srv">
         <div class="srv-hd"><h3>服务器 A</h3><span class="badge"><i class="dot on"></i>运行中</span></div>
