@@ -115,6 +115,16 @@
   .tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
   .tab.active b{color:#cfe0fb}
   section.sec{display:block}
+  .note-card{display:flex;flex-direction:column;gap:8px;background:var(--card);
+    border:1px solid var(--line);border-radius:12px;padding:14px 16px;
+    text-decoration:none;color:inherit;transition:border-color .12s,box-shadow .12s}
+  .note-card:hover{border-color:#bcd0ee;box-shadow:0 2px 10px rgba(18,87,201,.08)}
+  .note-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .note-hd h3{margin:0;font-size:15px;color:var(--ink)}
+  .note-card:hover .note-hd h3{color:var(--blue)}
+  .note-desc{margin:0;color:var(--ink3);font-size:12.5px;min-height:34px}
+  .note-ft{display:flex;align-items:center;gap:6px;margin-top:auto}
+  .note-go{margin-left:auto;font-size:12.5px;color:var(--blue)}
 
 </style>
 </head>
@@ -145,7 +155,7 @@
     <button class="tab active" data-top="all">全部</button>
     <button class="tab" data-top="svc">在线服务 <b>8</b></button>
     <button class="tab" data-top="repo">代码仓库 <b>17</b></button>
-    <button class="tab" data-top="doc">文档 <b>1</b></button>
+    <button class="tab" data-top="notes">经验 <b>1</b></button>
   </div>
 
 
@@ -375,23 +385,26 @@
 
 </section>
 
-<section class="sec" id="sec-doc">
-<h2>文档</h2>
+<section class="sec" id="sec-notes">
+<h2>经验</h2>
+  <p class="secnote">踩过的坑、验证过的方法 · 点卡片直接打开</p>
   <div class="grid">
-    <article class="svc">
-      <div class="svc-hd">
-        <h3>Codex 官方汉化 · 完整原理</h3>
+
+    <a class="note-card" href="codex-zh.html">
+      <div class="note-hd">
+        <h3>Codex 官方汉化 · 一行配置</h3>
         <span class="badge"><i class="dot on"></i>已核对</span>
       </div>
-      <p class="svc-desc">一行 localeOverride 搞定官方中文 · 版本/文件对照表 · 判定逻辑原文</p>
-      <div class="svc-ft">
-        <code>26.1209.5187.0</code>
-        <a class="open" href="codex-zh.html">查看</a>
+      <p class="note-desc">26.1209.5187.0 · localeOverride 判定逻辑 · 版本/文件对照 · 三种失效自查</p>
+      <div class="note-ft">
+        <span class="chip">汉化</span>
+        <span class="chip">2026-12-14</span>
+        <span class="note-go">打开 →</span>
       </div>
-    </article>
-  </div>
+    </a>
 
-  </section>
+  </div>
+</section>
 
 <footer>
     本页面为静态公开页，<b>不含任何账号、口令或 token</b>。凭据保存在本机
@@ -402,7 +415,7 @@
 <script>
 (function () {
   var topBtns = [].slice.call(document.querySelectorAll('#topTabs .tab'));
-  var ids = { all: null, svc: 'sec-svc', repo: 'sec-repo', doc: 'sec-doc' };
+  var ids = { all: null, svc: 'sec-svc', repo: 'sec-repo', notes: 'sec-notes' };
   topBtns.forEach(function (b) {
     b.addEventListener('click', function () {
       var k = b.getAttribute('data-top');
