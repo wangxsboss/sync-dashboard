@@ -156,6 +156,7 @@
     <button class="tab" data-top="svc">在线服务 <b>8</b></button>
     <button class="tab" data-top="repo">代码仓库 <b>17</b></button>
     <button class="tab" data-top="notes">经验 <b>1</b></button>
+    <button class="tab" data-top="acc">账号 <b>2</b></button>
   </div>
 
 
@@ -406,6 +407,27 @@
   </div>
 </section>
 
+<section class="sec" id="sec-acc">
+<h2>账号</h2>
+  <p class="secnote">推送 / 接口账号集中记录 · 点卡片查看</p>
+  <div class="grid">
+
+    <a class="note-card" href="accounts.html">
+      <div class="note-hd">
+        <h3>账号备份 · GitHub / GitCode</h3>
+        <span class="badge"><i class="dot on"></i>已核对</span>
+      </div>
+      <p class="note-desc">推送账号 wangxsboss · 权限、状态、存放位置 · 完整 token 不入库</p>
+      <div class="note-ft">
+        <span class="chip">账号</span>
+        <span class="chip">2026-12-14</span>
+        <span class="note-go">打开 →</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
 <footer>
     本页面为静态公开页，<b>不含任何账号、口令或 token</b>。凭据保存在本机
     <code>D:\AccountVault\</code>，不入库、不上传。<br>
@@ -415,7 +437,7 @@
 <script>
 (function () {
   var topBtns = [].slice.call(document.querySelectorAll('#topTabs .tab'));
-  var ids = { all: null, svc: 'sec-svc', repo: 'sec-repo', notes: 'sec-notes' };
+  var ids = { all: null, svc: 'sec-svc', repo: 'sec-repo', notes: 'sec-notes', acc: 'sec-acc' };
   topBtns.forEach(function (b) {
     b.addEventListener('click', function () {
       var k = b.getAttribute('data-top');
