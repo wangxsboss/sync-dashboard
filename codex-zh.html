@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="color-scheme" content="light">
+<title>Codex 官方汉化 · 完整原理</title>
+<style>
+  :root{
+    --bg:#eef1f6; --card:#fff; --line:#e2e7ef; --ink:#111721; --ink2:#414b5a;
+    --ink3:#6a7686; --blue:#1257c9; --blue-bg:#e4edfb; --green:#0f7b4a;
+    --green-bg:#e3f5ea; --amber:#8a5a00; --amber-bg:#fdf1da; --gray-bg:#eef0f4;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:14px/1.7 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:1040px;margin:0 auto;padding:32px 20px 56px}
+  header.top{margin-bottom:22px}
+  h1{margin:0 0 6px;font-size:24px;letter-spacing:.3px}
+  .sub{margin:0;color:var(--ink3);font-size:13px}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:8px 14px;font-size:13px;color:var(--ink2)}
+  .stat b{color:var(--ink);font-size:16px;margin-right:4px}
+  h2{font-size:15px;margin:34px 0 12px;color:var(--ink2);font-weight:600;
+    display:flex;align-items:center;gap:8px}
+  h2:after{content:"";flex:1;height:1px;background:var(--line)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+  .callout{background:var(--green-bg);border:1px solid #cfe9d9;border-radius:12px;
+    padding:16px 20px;color:#0b5c38}
+  .callout b{font-size:15px}
+  .callout p{margin:8px 0 0;color:#14694a;font-size:13.5px}
+  ol.steps{margin:0;padding-left:20px}
+  ol.steps li{margin:10px 0}
+  ol.steps li b{color:var(--ink)}
+  code{font-family:ui-monospace,Consolas,"Cascadia Mono",monospace;font-size:12.5px;
+    background:var(--gray-bg);border-radius:5px;padding:1px 6px;color:var(--ink2)}
+  pre{margin:10px 0 0;background:#0f1520;color:#d8e2f0;border-radius:10px;
+    padding:14px 16px;overflow:auto;font:12.5px/1.65 ui-monospace,Consolas,monospace}
+  pre .c{color:#7f8ea6}
+  pre .k{color:#7fb3ff}
+  pre .s{color:#8ed08e}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--ink3);font-weight:600;font-size:12.5px;background:#f7f9fc}
+  tr:last-child td{border-bottom:0}
+  td.mono,th.mono{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--ink2)}
+  .tag{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;
+    background:var(--blue-bg);color:var(--blue)}
+  .tag.warn{background:var(--amber-bg);color:var(--amber)}
+  .tag.ok{background:var(--green-bg);color:var(--green)}
+  .note{color:var(--ink3);font-size:12.5px;margin:10px 0 0}
+  footer{margin-top:28px;color:#8b95a4;font-size:12px;line-height:1.8}
+  footer code{background:#e7ebf2;border-radius:5px;padding:1px 6px;color:var(--ink2)}
+  .back{display:inline-block;margin-bottom:14px;font-size:12.5px;color:var(--blue);
+    text-decoration:none;background:var(--blue-bg);padding:4px 12px;border-radius:8px}
+  .back:hover{background:#d3e2fb}
+  @media(max-width:760px){ .wrap{padding:22px 14px 40px} table{font-size:12.5px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← 返回同步看板</a>
+  <header class="top">
+    <h1>Codex 官方汉化 · 完整原理</h1>
+    <p class="sub">版本 26.1209.5187.0 · 一行配置 · 不用脚本 / 插件 / 副本 / 代理 · 核对 2026-12-14</p>
+    <div class="stats">
+      <span class="stat"><b>1</b>行配置生效</span>
+      <span class="stat"><b>3</b>层语言包</span>
+      <span class="stat"><b>0</b>个第三方插件</span>
+      <span class="stat"><b>30</b>秒可复现</span>
+    </div>
+  </header>
+
+  <div class="callout">
+    <b>结论：官方版本本身自带简体中文，只差一个开关。</b>
+    <p>在 <code>%USERPROFILE%\.codex\config.toml</code> 顶层加一行 <code>localeOverride = "zh-CN"</code>，重启 Codex，
+    界面就是简体中文。不需要汉化包、不需要把安装包做成副本、不需要代理、不需要改 asar。</p>
+  </div>
+
+  <h2>一、三步落地</h2>
+  <div class="card">
+    <ol class="steps">
+      <li><b>装官方 MSIX。</b>应用商店 / 官方安装包均可，当前核对版本 <code>26.1209.5187.0</code>，
+      包名 <code>OpenAI.Codex_26.1209.5187.0_x64__2p2nqsd0c76g0</code>，签名 <code>CN="OpenAI OpCo, LLC"</code>，状态 Valid。</li>
+      <li><b>写一行配置。</b>打开 <code>%USERPROFILE%\.codex\config.toml</code>，在最后一个 <code>[分区]</code> 之前
+      （也就是文件顶层键区）加一行：
+<pre><span class="c"># 127 行附近，与其它顶层键同级</span>
+<span class="k">localeOverride</span> = <span class="s">"zh-CN"</span></pre></li>
+      <li><b>重启 Codex。</b>彻底退出托盘再启动。界面、侧栏、按钮、原生菜单、右键菜单全部简体中文。</li>
+    </ol>
+    <p class="note">成功后新版启动时会自己补写 <code>enable_i18n = true</code> 与 <code>locale_source = "IDE"</code>，
+    这两行是结果不是前提，不用手写。</p>
+  </div>
+
+  <h2>二、版本与文件对照表（本机实测）</h2>
+  <div class="card">
+    <table>
+      <tr><th>层</th><th>文件（绝对路径）</th><th class="mono">大小</th><th>作用</th></tr>
+      <tr>
+        <td>包根</td>
+        <td class="mono">C:\Program Files\WindowsApps\OpenAI.Codex_26.1209.5187.0_x64__2p2nqsd0c76g0\app</td>
+        <td class="mono">—</td>
+        <td>MSIX 只读目录，220 个语言 pak 全在里面，官方自带</td>
+      </tr>
+      <tr>
+        <td>Chromium 语言包</td>
+        <td class="mono">app\locales\zh-CN.pak</td>
+        <td class="mono">543,686 B</td>
+        <td>右键菜单、对话框、DevTools 等 Chromium 自带界面</td>
+      </tr>
+      <tr>
+        <td>原生菜单</td>
+        <td class="mono">app\resources\app.asar → native-menu-locales\zh-CN.json</td>
+        <td class="mono">18,893 B</td>
+        <td>窗口菜单、更新弹窗、系统托盘菜单</td>
+      </tr>
+      <tr>
+        <td>前端 UI</td>
+        <td class="mono">app\resources\webview.asar → webview\assets\locales\zh-CN.keys.b37e71ccc17e4b44.8e7a5dbe763daefe.json.codex-gzip</td>
+        <td class="mono">595,126 B</td>
+        <td>侧栏、按钮、提示、设置页所有词条（gzip 打包在 asar 内）</td>
+      </tr>
+      <tr>
+        <td>用户配置</td>
+        <td class="mono">C:\Users\Administrator\.codex\config.toml 第 127 行</td>
+        <td class="mono">—</td>
+        <td><b>localeOverride = "zh-CN"</b> ← 唯一开关</td>
+      </tr>
+      <tr>
+        <td>Chromium 偏好</td>
+        <td class="mono">%APPDATA%\Codex\web\Codex\Default\Preferences</td>
+        <td class="mono">—</td>
+        <td><code>intl.selected_languages = "zh-CN,zh"</code>（附带项，不是必需）</td>
+      </tr>
+    </table>
+    <p class="note">三层语言包都在签名包内，任何一处都不是"汉化补丁"，改配置只是告诉程序"用哪一份"。</p>
+  </div>
+
+  <h2>三、判定逻辑（从两个 asar 里抽的原码）</h2>
+  <div class="card">
+    <p><b>主进程 app.asar</b>：设置项定义 + 最终取值</p>
+<pre><span class="c">// 设置项定义（可写、默认 null）</span>
+<span class="k">localeOverride</span>: { agentAccess:<span class="s">"read-write"</span>, default:<span class="s">null</span>,
+  description:<span class="s">"Explicit locale override"</span>, key:<span class="s">"localeOverride"</span> }
+
+<span class="c">// 最终语言 = 配置值 ?? 系统语言 ?? "en"</span>
+let n = op(settings.getEffective(<span class="k">localeOverride</span>.key)) ?? op(systemLocale) ?? <span class="s">"en"</span>;</pre>
+    <p style="margin-top:16px"><b>webview.asar（前端）</b>：命中即短路，直接赢过灰度开关</p>
+<pre><span class="c">// 72216192 = Statsig 远程灰度实验</span>
+M = statsig.gate(<span class="s">"72216192"</span>);
+t = M?.get(<span class="s">"enable_i18n"</span>, <span class="s">false</span>);      <span class="c">// 灰度开关</span>
+U = M?.get(<span class="s">"locale_source"</span>, <span class="s">"IDE"</span>); <span class="c">// 语言来源</span>
+N = normalize(localeOverride);              <span class="c">// 本地配置</span>
+
+e: {
+  if (N) { n = N; break e }                  <span class="c">// ① 配置非空 → 直接胜出</span>
+  if (U === <span class="s">"SYSTEM"</span>) { n = systemLocale; break e }
+  if (U === <span class="s">"FIRST_AVAILABLE"</span>) { ... }
+}</pre>
+    <p class="note">关键点：<b>localeOverride 在灰度判断之前就 break 了</b>。所以本地写死 zh-CN 时，
+    服务器下发的灰度开关无论开还是关，都不影响结果。这也解释了"不开代理照样中文"。</p>
+  </div>
+
+  <h2>四、为什么以前改十几遍没用，现在一行就好</h2>
+  <div class="card">
+    <table>
+      <tr><th>时间</th><th>事件</th><th>结果</th></tr>
+      <tr>
+        <td class="mono">2026-12-12 12:15</td>
+        <td>当时版本不支持该键，配置里本来就只有 127 行一条 <code>localeOverride</code></td>
+        <td><span class="tag warn">无效</span> 旧版根本不读这个键</td>
+      </tr>
+      <tr>
+        <td class="mono">2026-12-13 16:49</td>
+        <td>装上新 MSIX <code>26.1209.5187.0</code>，这个版本才实现 localeOverride 分支</td>
+        <td><span class="tag ok">生效</span> 旧键被新版本读到</td>
+      </tr>
+      <tr>
+        <td class="mono">2026-12-14 09:56</td>
+        <td>首次启动读到 127 行旧键，直接中文；同时补写 128/129 行</td>
+        <td><span class="tag ok">稳定</span> 无代理、无插件也是中文</td>
+      </tr>
+    </table>
+    <p class="note">以前的失败不是"方法不对"，是"版本没有这条代码路径"。
+    开代理改的是网络出口，改变不了客户端有没有这个分支——这就是为什么开代理也救不回来。</p>
+  </div>
+
+  <h2>五、三种失效情况与自查命令</h2>
+  <div class="card">
+    <table>
+      <tr><th>现象</th><th>原因</th><th>处置</th></tr>
+      <tr>
+        <td>加了配置还是英文</td>
+        <td>版本太老，asar 里没有 localeOverride 分支</td>
+        <td>查命中数，0 就升级到 26.1209 以上</td>
+      </tr>
+      <tr>
+        <td>升级后某天又变英文</td>
+        <td>官方改名（例如改成 uiLocale）或配置被重置</td>
+        <td>重新搜键名，或把这一行写回 config.toml</td>
+      </tr>
+      <tr>
+        <td>清了 <code>~\.codex</code> 之后变英文</td>
+        <td>配置被一起删掉</td>
+        <td>重新加回 <code>localeOverride = "zh-CN"</code></td>
+      </tr>
+    </table>
+    <p style="margin-top:14px"><b>自查 1 · 版本是否支持：</b></p>
+<pre>rg -a -c <span class="s">'localeOverride'</span> <span class="s">"C:\Program Files\WindowsApps\OpenAI.Codex_*\app\resources\app.asar"</span>
+<span class="c"># 返回 0 = 这版没有该分支，必须升级；返回 12 左右 = 支持</span></pre>
+    <p style="margin-top:12px"><b>自查 2 · 前端是否也会短路：</b></p>
+<pre>rg -a -c <span class="s">'enable_i18n'</span>   <span class="s">"...\app\resources\webview.asar"</span>   <span class="c"># 4</span>
+rg -a -c <span class="s">'locale_source'</span> <span class="s">"...\app\resources\webview.asar"</span>   <span class="c"># 1</span></pre>
+    <p style="margin-top:12px"><b>自查 3 · 配置是否在：</b></p>
+<pre>Select-String -Path <span class="s">"$env:USERPROFILE\.codex\config.toml"</span> -Pattern <span class="s">'localeOverride'</span></pre>
+  </div>
+
+  <h2>六、系统层事实（排除干扰项）</h2>
+  <div class="card">
+    <table>
+      <tr><th>检查项</th><th>实测值</th></tr>
+      <tr><td>Get-Culture / Get-UICulture / Get-WinSystemLocale</td><td class="mono">zh-CN / zh-CN / zh-CN（LCID 2052）</td></tr>
+      <tr><td>ChatGPT.exe 子进程命令行</td><td class="mono">均带 --lang=zh-CN</td></tr>
+      <tr><td>主进程启动方式</td><td>纯双击，命令行无参数</td></tr>
+      <tr><td>计划任务 / 注入脚本</td><td>无</td></tr>
+      <tr><td>旧汉化目录 D:\CodexZh</td><td>已删除（D 盘当前不存在）</td></tr>
+    </table>
+    <p class="note">换句话说：现在的中文不来自任何外部脚本、环境变量或系统区域设置，只来自配置文件那一行。</p>
+  </div>
+
+  <h2>七、换机 / 重装的最小流程</h2>
+  <div class="card">
+<pre><span class="c"># 1) 装官方新版 MSIX（26.1209 及以上）</span>
+<span class="c"># 2) 写配置</span>
+Add-Content -Path <span class="s">"$env:USERPROFILE\.codex\config.toml"</span> -Value <span class="s">'localeOverride = "zh-CN"'</span> -Encoding utf8
+<span class="c"># 3) 重启 Codex，完成</span></pre>
+    <p class="note">注意：<code>Add-Content</code> 会把行加在文件末尾；如果末尾正好在某个 <code>[分区]</code> 内，
+    请手动把这一行挪到分区之前，保持它在顶层键区。整行只允许小写键名 + 双引号值。</p>
+  </div>
+
+  <footer>
+    本页为静态公开页，<b>不含任何账号、口令或 token</b>。<br>
+    数据来源：本机 <code>C:\Program Files\WindowsApps\OpenAI.Codex_26.1209.5187.0_x64__2p2nqsd0c76g0</code>
+    的 asar 原文与 <code>%USERPROFILE%\.codex\config.toml</code> 实测，核对时间 2026-12-14。
+  </footer>
+</div>
+</body>
+</html>
