@@ -88,6 +88,25 @@
     .wrap{padding:22px 14px 40px}
     ul.repo-list a span{max-width:200px}
   }
+  .secnote{margin:-4px 0 12px;color:var(--ink3);font-size:12.5px}
+  .repos-grid{grid-template-columns:repeat(auto-fill,minmax(248px,1fr))}
+  .repo{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:13px 15px;display:flex;flex-direction:column;gap:7px}
+  .repo-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .repo h3{margin:0;font-size:14.5px}
+  .repo h3 a{color:inherit;text-decoration:none}
+  .repo h3 a:hover{color:var(--blue)}
+  .repo-desc{margin:0;color:var(--ink3);font-size:12.5px;min-height:32px}
+  .repo-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+  .chip{font-size:11.5px;padding:2px 8px;border-radius:6px;background:var(--gray-bg);
+    color:var(--ink2);font-family:ui-monospace,Consolas,monospace;white-space:nowrap}
+  .chip.plat{background:var(--blue-bg);color:var(--blue)}
+  .chip.plat.gh{background:var(--amber-bg);color:var(--amber)}
+  .repo-note{margin:14px 0 0;padding-top:12px;border-top:1px dashed #eef1f6;
+    font-size:12.5px;color:var(--ink3)}
+  .repo-note a{color:var(--blue);text-decoration:none}
+  .repo-note a:hover{text-decoration:underline}
+
 </style>
 </head>
 <body>
@@ -213,121 +232,120 @@
       </article>
   </div>
 
-<h2>代码仓库</h2>
-  <div class="repos">
-    <div class="repo-box">
-      <h4>GitCode<span>14 个 · 全部私有</span></h4>
-      <ul class="repo-list">
+  <h2>代码仓库</h2>
+  <p class="secnote">GitCode 15 个 · GitHub 2 个 · 推送时间与仓库大小为 2026-12-14 12:50 实测</p>
+  <div class="grid repos-grid">
 
-        <li>
-          <a href="https://gitcode.com/chaoshen59/workbuddy-archive" target="_blank" rel="noopener"><b>对话归档</b><span>WorkBuddy 全部历史对话</span></a>
-          <em class="vis priv">私有</em>
-        </li>
+    <article class="repo">
+      <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/workbuddy-archiveworkbuddy-archive" target="_blank" rel="noopener">对话归档</a></h3><em class="vis priv">私有</em></div>
+      <p class="repo-desc">WorkBuddy 全部历史对话</p>
+      <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">11-01 22:56</span><span class="chip">76.2 MB</span></div>
+    </article>
 
-        <li>
-          <a href="https://gitcode.com/chaoshen59/obsidian-notes" target="_blank" rel="noopener"><b>笔记镜像</b><span>Obsidian 核心笔记备份</span></a>
-          <em class="vis priv">私有</em>
-        </li>
+    <article class="repo">
+      <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/obsidian-notes" target="_blank" rel="noopener">笔记镜像</a></h3><em class="vis priv">私有</em></div>
+      <p class="repo-desc">Obsidian 核心笔记备份</p>
+      <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">11-03 19:04</span><span class="chip">5.4 MB</span></div>
+    </article>
 
-        <li>
-          <a href="https://gitcode.com/chaoshen59/sync-dashboard" target="_blank" rel="noopener"><b>看板源码</b><span>本页面自身的源码</span></a>
-          <em class="vis priv">私有</em>
-        </li>
+    <article class="repo">
+      <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/sync-dashboard" target="_blank" rel="noopener">看板源码</a></h3><em class="vis priv">私有</em></div>
+      <p class="repo-desc">本页面自身的源码</p>
+      <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">12-08 12:50</span><span class="chip">12.7 MB</span></div>
+    </article>
 
-        <li>
-          <a href="https://gitcode.com/chaoshen59/server-deploy" target="_blank" rel="noopener"><b>一键部署总控</b><span>一条命令拉起全部站点</span></a>
-          <em class="vis priv">私有</em>
-        </li>
+    <article class="repo">
+      <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/server-deploy" target="_blank" rel="noopener">一键部署总控</a></h3><em class="vis priv">私有</em></div>
+      <p class="repo-desc">一条命令拉起全部站点</p>
+      <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">11-01 23:05</span><span class="chip">33 KB</span></div>
+    </article>
 
-        <li>
-          <a href="https://gitcode.com/chaoshen59/xianyu-system" target="_blank" rel="noopener"><b>闲鱼自动回复系统</b><span>订单中枢 + 管家 · 73 张表</span></a>
-          <em class="vis priv">私有</em>
-        </li>
+    <article class="repo">
+      <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/xianyu-system" target="_blank" rel="noopener">闲鱼自动回复系统</a></h3><em class="vis priv">私有</em></div>
+      <p class="repo-desc">订单中枢 + 管家 · 73 张表</p>
+      <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">12-08 12:50</span><span class="chip">2.31 GB</span></div>
+    </article>
 
-        <li>
-          <a href="https://gitcode.com/chaoshen59/mediacrawler" target="_blank" rel="noopener"><b>采集中心</b><span>多平台内容采集 + WebUI</span></a>
-          <em class="vis priv">私有</em>
-        </li>
+    <article class="repo">
+      <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/mediacrawler" target="_blank" rel="noopener">采集中心</a></h3><em class="vis priv">私有</em></div>
+      <p class="repo-desc">多平台内容采集 + WebUI</p>
+      <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">11-21 16:40</span><span class="chip">1.2 MB</span></div>
+    </article>
 
-        <li>
-          <a href="https://gitcode.com/chaoshen59/wb2api" target="_blank" rel="noopener"><b>模型接口站</b><span>账号池调度 + OpenAI 兼容网关</span></a>
-          <em class="vis priv">私有</em>
-        </li>
+    <article class="repo">
+      <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/wb2api" target="_blank" rel="noopener">模型接口站</a></h3><em class="vis priv">私有</em></div>
+      <p class="repo-desc">账号池调度 + OpenAI 兼容网关</p>
+      <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">12-12 22:43</span><span class="chip">78.9 MB</span></div>
+    </article>
 
-        <li>
-          <a href="https://gitcode.com/chaoshen59/openlist" target="_blank" rel="noopener"><b>网络文件柜</b><span>配置 + SQLite 数据</span></a>
-          <em class="vis priv">私有</em>
-        </li>
+    <article class="repo">
+      <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/openlist" target="_blank" rel="noopener">网络文件柜</a></h3><em class="vis priv">私有</em></div>
+      <p class="repo-desc">配置 + SQLite 数据</p>
+      <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">12-08 12:50</span><span class="chip">62.6 MB</span></div>
+    </article>
 
-        <li>
-          <a href="https://gitcode.com/chaoshen59/wb-switch" target="_blank" rel="noopener"><b>账号切换台</b><span>多账号切换 WebUI</span></a>
-          <em class="vis priv">私有</em>
-        </li>
+    <article class="repo">
+      <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/wb-switch" target="_blank" rel="noopener">账号切换台</a></h3><em class="vis priv">私有</em></div>
+      <p class="repo-desc">多账号切换 WebUI</p>
+      <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">12-06 16:30</span><span class="chip">156 KB</span></div>
+    </article>
 
-        <li>
-          <a href="https://gitcode.com/chaoshen59/dsh-our-free-model" target="_blank" rel="noopener"><b>免费模型网关</b><span>模型聚合与请求转发</span></a>
-          <em class="vis priv">私有</em>
-        </li>
+    <article class="repo">
+      <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/dsh-our-free-model" target="_blank" rel="noopener">免费模型网关</a></h3><em class="vis priv">私有</em></div>
+      <p class="repo-desc">模型聚合与请求转发</p>
+      <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">11-01 23:37</span><span class="chip">12.5 MB</span></div>
+    </article>
 
-        <li>
-          <a href="https://gitcode.com/chaoshen59/shitou-bot" target="_blank" rel="noopener"><b>自动下注器</b><span>石头岛下注脚本 · 无网页</span></a>
-          <em class="vis priv">私有</em>
-        </li>
+    <article class="repo">
+      <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/shitou-bot" target="_blank" rel="noopener">自动下注器</a></h3><em class="vis priv">私有</em></div>
+      <p class="repo-desc">石头岛下注脚本 · 无网页</p>
+      <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">11-01 23:37</span><span class="chip">46 KB</span></div>
+    </article>
 
-        <li>
-          <a href="https://gitcode.com/chaoshen59/odds" target="_blank" rel="noopener"><b>赔率统计</b><span>从进程内存完整还原</span></a>
-          <em class="vis priv">私有</em>
-        </li>
+    <article class="repo">
+      <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/odds" target="_blank" rel="noopener">赔率统计</a></h3><em class="vis priv">私有</em></div>
+      <p class="repo-desc">从进程内存完整还原</p>
+      <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">11-01 23:04</span><span class="chip">31 KB</span></div>
+    </article>
 
-        <li>
-          <a href="https://gitcode.com/chaoshen59/server-a-code" target="_blank" rel="noopener"><b>A 机整体备份</b><span>旧版：服务器 A 全站打包</span></a>
-          <em class="vis priv">私有</em>
-        </li>
+    <article class="repo">
+      <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/server-a-code" target="_blank" rel="noopener">A 机整体备份</a></h3><em class="vis priv">私有</em></div>
+      <p class="repo-desc">旧版：服务器 A 全站打包</p>
+      <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">11-03 12:30</span><span class="chip">24.0 MB</span></div>
+    </article>
 
-        <li>
-          <a href="https://gitcode.com/chaoshen59/server-b-code" target="_blank" rel="noopener"><b>B 机整体备份</b><span>旧版：服务器 B 全站打包</span></a>
-          <em class="vis priv">私有</em>
-        </li>
-      </ul>
-    </div>
-    <div class="repo-box">
-      <h4>GitHub<span>2 个</span></h4>
-      <ul class="repo-list">
+    <article class="repo">
+      <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/server-b-code" target="_blank" rel="noopener">B 机整体备份</a></h3><em class="vis priv">私有</em></div>
+      <p class="repo-desc">旧版：服务器 B 全站打包</p>
+      <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">11-01 20:43</span><span class="chip">12.4 MB</span></div>
+    </article>
 
-        <li>
-          <a href="https://github.com/wangxsboss/sync-dashboard" target="_blank" rel="noopener"><b>看板源码</b><span>本页面的 GitHub Pages 源</span></a>
-          <em class="vis pub">公开</em>
-        </li>
+    <article class="repo">
+      <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/qwq-skills" target="_blank" rel="noopener">技能库镜像</a></h3><em class="vis priv">私有</em></div>
+      <p class="repo-desc">1163 个技能目录 · 1203 个 SKILL.md</p>
+      <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">12-10 12:31</span><span class="chip">55.6 MB</span></div>
+    </article>
 
-        <li>
-          <a href="https://github.com/wangxsboss/workbuddy-archive" target="_blank" rel="noopener"><b>对话归档</b><span>WorkBuddy 全部历史对话</span></a>
-          <em class="vis priv">私有</em>
-        </li>
-      </ul>
-      <p class="repo-note">Pages 站点：
-        <a href="https://wangxsboss.github.io/sync-dashboard/" target="_blank" rel="noopener">
-          wangxsboss.github.io/sync-dashboard</a></p>
-    </div>
+    <article class="repo">
+      <div class="repo-hd"><h3><a href="https://github.com/wangxsboss/sync-dashboard" target="_blank" rel="noopener">看板源码</a></h3><em class="vis pub">公开</em></div>
+      <p class="repo-desc">本页面的 GitHub Pages 源</p>
+      <div class="repo-meta"><span class="chip plat gh">GitHub</span><span class="chip">12-14 12:49</span><span class="chip">227 KB</span></div>
+    </article>
+
+    <article class="repo">
+      <div class="repo-hd"><h3><a href="https://github.com/wangxsboss/workbuddy-archive" target="_blank" rel="noopener">对话归档</a></h3><em class="vis priv">私有</em></div>
+      <p class="repo-desc">WorkBuddy 全部历史对话</p>
+      <div class="repo-meta"><span class="chip plat gh">GitHub</span><span class="chip">11-27 16:02</span><span class="chip">54.5 MB</span></div>
+    </article>
+
   </div>
 
-  <details class="archive">
-    <summary>已下线 / 已过期（6 项）</summary>
-    <ul>
+  <p class="repo-note">Pages 站点：
+    <a href="https://wangxsboss.github.io/sync-dashboard/" target="_blank" rel="noopener">
+      wangxsboss.github.io/sync-dashboard</a>
+  </p>
 
-        <li><b>服务器 B 183.146.215.78</b><span>便宜云 1核1G · 2026-11-17 到期，已下线；站点已迁至 A 机</span></li>
-
-        <li><b>免费模型网关 18901</b><span>服务已删除，端口不再监听</span></li>
-
-        <li><b>石头岛自动下注 /bot/</b><span>进程已停，入口 404</span></li>
-
-        <li><b>闲鱼工作台 20789</b><span>端口无监听，功能并入 28099</span></li>
-
-        <li><b>addmb.me 域名</b><span>2026-01-04 已过期</span></li>
-
-        <li><b>B 机宝塔 / 面板入口</b><span>随主机下线一并作废</span></li>
-    </ul>
-  </details>
-  <h2>文档</h2>
+<h2>文档</h2>
   <div class="grid">
     <article class="svc">
       <div class="svc-hd">
