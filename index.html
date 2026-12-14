@@ -16,10 +16,7 @@
   body{margin:0;background:var(--bg);color:var(--ink);
     font:14px/1.6 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
   .wrap{max-width:1040px;margin:0 auto;padding:32px 20px 56px}
-  header.top{margin-bottom:22px;display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
-  header.top .top-main{min-width:0}
-  header.top .top-srv{flex:0 0 340px;max-width:100%}
-  @media (max-width:820px){header.top{display:block}header.top .top-srv{margin-top:16px}}
+  header.top{margin-bottom:22px}
   h1{margin:0 0 6px;font-size:24px;letter-spacing:.3px}
   .sub{margin:0;color:var(--ink3);font-size:13px}
   .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
@@ -30,7 +27,6 @@
     display:flex;align-items:center;gap:8px}
   h2:after{content:"";flex:1;height:1px;background:var(--line)}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
-  .grid-end{display:flex;justify-content:flex-end}.grid-end .srv{width:360px;max-width:100%}
   .svc,.srv{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
   .svc{display:flex;flex-direction:column}
   .svc-hd,.srv-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
@@ -48,9 +44,6 @@
     padding:5px 13px;border-radius:8px;white-space:nowrap}
   .open:hover{background:#d3e2fb}
   .open.disabled{color:var(--ink3);background:var(--gray-bg)}
-  .acts{display:flex;align-items:center;gap:6px}
-  .open.alt{background:var(--gray-bg);color:var(--ink2)}
-  .open.alt:hover{background:#e3e7ee}
   .srv-ip{margin:8px 0 2px;font-size:13px;color:var(--ink2);font-family:ui-monospace,Consolas,monospace}
   .srv-spec,.srv-role{margin:0;color:var(--ink3);font-size:12.5px}
   .repos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -93,23 +86,12 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="top-main">
     <h1>同步看板</h1>
-    <p class="sub">服务器 · 站点 · 代码仓库 · 最后检查 2026-12-13 16:30</p>
+    <p class="sub">服务器 · 站点 · 代码仓库 · 最后检查 2026-12-13 16:45</p>
     <div class="stats">
-      <span class="stat"><b>8</b>在线服务</span>
+      <span class="stat"><b>1</b>在线服务</span>
       <span class="stat"><b>1</b>台服务器</span>
       <span class="stat"><b>16</b>个仓库</span>
-      <span class="stat"><b>0</b>项待确认</span>
-    </div>
-      </div>
-    <div class="top-srv">
-      <article class="srv">
-              <div class="srv-hd"><h3>服务器 S</h3><span class="badge"><i class="dot on"></i>运行中</span></div>
-              <p class="srv-ip">39.106.132.161</p>
-              <p class="srv-spec">2 核 1.6G · Ubuntu 24.04 · 40G</p>
-              <p class="srv-role">OpenList · 客户端镜像 · 多站点托管</p>
-            </article>
     </div>
   </header>
 
@@ -118,102 +100,29 @@
 
       <article class="svc">
         <div class="svc-hd">
-          <h3>全知资源库 · 客户端下载</h3>
-          <span class="badge"><i class="dot on"></i>在线</span>
-        </div>
-        <p class="svc-desc">Windows x64 · 解压即用 · 105.7 MB · 20261213 版</p>
-        <div class="svc-ft">
-          <code>S:5244</code>
-          <span class="acts"><a class="open" href="http://39.106.132.161:5244/shelf/dl/" target="_blank" rel="noopener">打开</a><a class="open alt" href="http://39.106.132.161:5244/shelf/dl/quanzhi-ziku-20261213.zip" target="_blank" rel="noopener">直链下载</a></span>
-        </div>
-      </article>
-
-<article class="svc">
-        <div class="svc-hd">
           <h3>全知资源管理系统</h3>
           <span class="badge"><i class="dot on"></i>在线</span>
         </div>
-        <p class="svc-desc">网盘聚合 · 百度/夸克/115/123 · 在线播放</p>
+        <p class="svc-desc">OpenList v4.2.10（构建 2026-11-19）· 网盘聚合 · 在线播放</p>
         <div class="svc-ft">
-          <code>S:28180</code>
-          <a class="open" href="http://39.106.132.161:28180" target="_blank" rel="noopener">打开</a>
-        </div>
-      </article>
-
-<article class="svc">
-        <div class="svc-hd">
-          <h3>易撰 · 公众号内容库</h3>
-          <span class="badge"><i class="dot on"></i>在线</span>
-        </div>
-        <p class="svc-desc">公众号月库 · 资源页 · 全文检索</p>
-        <div class="svc-ft">
-          <code>S:80</code>
-          <a class="open" href="http://39.106.132.161/" target="_blank" rel="noopener">打开</a>
-        </div>
-      </article>
-
-<article class="svc">
-        <div class="svc-hd">
-          <h3>闲鱼自动回复 · 后台</h3>
-          <span class="badge"><i class="dot on"></i>在线</span>
-        </div>
-        <p class="svc-desc">订单中枢 · 自动回复 · 商品管理</p>
-        <div class="svc-ft">
-          <code>S:20790</code>
-          <a class="open" href="http://39.106.132.161:20790" target="_blank" rel="noopener">打开</a>
-        </div>
-      </article>
-
-<article class="svc">
-        <div class="svc-hd">
-          <h3>AIWriteX 智能创作</h3>
-          <span class="badge"><i class="dot on"></i>在线</span>
-        </div>
-        <p class="svc-desc">选题 → 成稿 → 去 AI 味 → 发布流水线</p>
-        <div class="svc-ft">
-          <code>S:28097</code>
-          <a class="open" href="http://39.106.132.161:28097" target="_blank" rel="noopener">打开</a>
-        </div>
-      </article>
-
-<article class="svc">
-        <div class="svc-hd">
-          <h3>WorkBuddy2API</h3>
-          <span class="badge"><i class="dot on"></i>在线</span>
-        </div>
-        <p class="svc-desc">账号池调度 · OpenAI 兼容网关 · 用量统计</p>
-        <div class="svc-ft">
-          <code>S:28098</code>
-          <a class="open" href="http://39.106.132.161:28098" target="_blank" rel="noopener">打开</a>
-        </div>
-      </article>
-
-<article class="svc">
-        <div class="svc-hd">
-          <h3>0168 站点</h3>
-          <span class="badge"><i class="dot on"></i>在线</span>
-        </div>
-        <p class="svc-desc">香港机 · Cloudflare 代理回源</p>
-        <div class="svc-ft">
-          <code>C:443</code>
-          <a class="open" href="https://www.0168.cn" target="_blank" rel="noopener">打开</a>
-        </div>
-      </article>
-
-      <article class="svc">
-        <div class="svc-hd">
-          <h3>梦奈主站</h3>
-          <span class="badge"><i class="dot on"></i>在线</span>
-        </div>
-        <p class="svc-desc">虚拟主机 · JustNews 主题</p>
-        <div class="svc-ft">
-          <code>D:80</code>
-          <a class="open" href="http://hk.pk526.com" target="_blank" rel="noopener">打开</a>
+          <code>39.106.132.161:5244</code>
+          <a class="open" href="http://39.106.132.161:5244" target="_blank" rel="noopener">打开</a>
         </div>
       </article>
   </div>
 
-<h2>代码仓库</h2>
+  <h2>服务器</h2>
+  <div class="grid">
+
+      <article class="srv">
+        <div class="srv-hd"><h3>阿里云</h3><span class="badge"><i class="dot on"></i>运行中</span></div>
+        <p class="srv-ip">39.106.132.161</p>
+        <p class="srv-spec">OpenList v4.2.10 · 站点「全知资源管理系统」</p>
+        <p class="srv-role">端口 5244 / 5245 / 28180 均在监听</p>
+      </article>
+  </div>
+
+  <h2>代码仓库</h2>
   <div class="repos">
     <div class="repo-box">
       <h4>GitCode<span>14 个 · 全部私有</span></h4>
@@ -310,28 +219,26 @@
     </div>
   </div>
 
-  <details class="archive">
-    <summary>已下线 / 已过期（6 项）</summary>
-    <ul>
+  
 
-        <li><b>服务器 B 183.146.215.78</b><span>便宜云 1核1G · 2026-11-17 到期，已下线；站点已迁至 A 机</span></li>
-
-        <li><b>免费模型网关 18901</b><span>服务已删除，端口不再监听</span></li>
-
-        <li><b>石头岛自动下注 /bot/</b><span>进程已停，入口 404</span></li>
-
-        <li><b>闲鱼工作台 20789</b><span>端口无监听，功能并入 28099</span></li>
-
-        <li><b>addmb.me 域名</b><span>2026-01-04 已过期</span></li>
-
-        <li><b>B 机宝塔 / 面板入口</b><span>随主机下线一并作废</span></li>
-    </ul>
-  </details>
+  <h2>文档</h2>
+  <div class="grid">
+    <article class="svc">
+      <div class="svc-hd">
+        <h3>Codex 官方汉化 · 完整原理</h3>
+        <span class="badge"><i class="dot on"></i>已核对</span>
+      </div>
+      <p class="svc-desc">一行 localeOverride 搞定官方中文 · 版本/文件对照表 · 判定逻辑原文</p>
+      <div class="svc-ft">
+        <code>26.1209.5187.0</code>
+        <a class="open" href="codex-zh.html">查看</a>
+      </div>
+    </article>
+  </div>
 
   <footer>
-    本页面为静态公开页，<b>不含任何账号、口令或 token</b>。凭据保存在本机
-    <code>D:\AccountVault\</code>，不入库、不上传。<br>
-    2026-12-03 已移除历史版本中内嵌的全部凭据并重写提交历史；如发现异常入口请以本页为准。
+    本页面为静态公开页，<b>不含任何账号、口令或 token</b>。<br>
+    2026-12-13 16:45 核对：仅阿里云 39.106.132.161 在线，其余主机已不可达并从本页移除。
   </footer>
 </div>
 </body>
