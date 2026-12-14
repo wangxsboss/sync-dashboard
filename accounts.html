@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="color-scheme" content="light">
+<title>账号备份 · Accounts</title>
+<style>
+  :root{
+    --bg:#eef1f6; --card:#fff; --line:#e2e7ef; --ink:#111721; --ink2:#414b5a;
+    --ink3:#6a7686; --blue:#1257c9; --blue-bg:#e4edfb; --green:#0f7b4a;
+    --green-bg:#e3f5ea; --amber:#8a5a00; --amber-bg:#fdf1da; --gray-bg:#eef0f4;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:14px/1.7 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:1040px;margin:0 auto;padding:32px 20px 56px}
+  .back{display:inline-block;margin-bottom:14px;font-size:12.5px;color:var(--blue);
+    text-decoration:none;background:var(--blue-bg);padding:4px 12px;border-radius:8px}
+  .back:hover{background:#d3e2fb}
+  h1{margin:0 0 6px;font-size:24px;letter-spacing:.3px}
+  .sub{margin:0;color:var(--ink3);font-size:13px}
+  h2{font-size:15px;margin:32px 0 12px;color:var(--ink2);font-weight:600;
+    display:flex;align-items:center;gap:8px}
+  h2:after{content:"";flex:1;height:1px;background:var(--line)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+  .acct{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+  .logo{width:44px;height:44px;border-radius:12px;background:#0f1520;color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;flex:none}
+  .acct-main{flex:1;min-width:280px}
+  .acct-main h3{margin:0 0 4px;font-size:16px}
+  .acct-main p{margin:0;color:var(--ink3);font-size:12.5px}
+  .kv{display:grid;grid-template-columns:120px 1fr;gap:10px 14px;margin-top:16px;font-size:13px}
+  .kv dt{color:var(--ink3);font-size:12.5px}
+  .kv dd{margin:0;color:var(--ink2);word-break:break-all}
+  code{font-family:ui-monospace,Consolas,"Cascadia Mono",monospace;font-size:12.5px;
+    background:var(--gray-bg);border-radius:5px;padding:1px 6px;color:var(--ink2)}
+  .mask{letter-spacing:1px}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;
+    padding:3px 9px;border-radius:999px;background:var(--green-bg);color:var(--green);white-space:nowrap}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
+  .warn{background:var(--amber-bg);border:1px solid #f0dfb8;border-radius:10px;
+    padding:12px 16px;color:#7a5100;font-size:12.5px;margin-top:14px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--ink3);font-weight:600;font-size:12.5px;background:#f7f9fc}
+  tr:last-child td{border-bottom:0}
+  .mono{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+  footer{margin-top:28px;color:#8b95a4;font-size:12px;line-height:1.8}
+  @media(max-width:760px){ .wrap{padding:22px 14px 40px} .kv{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← 返回同步看板</a>
+  <h1>账号备份</h1>
+  <p class="sub">所有用于部署 / 推送 / 接口的账号集中记录 · 最后核对 2026-12-14</p>
+
+  <h2>GitHub · 推送账号</h2>
+  <div class="card">
+    <div class="acct">
+      <div class="logo">G</div>
+      <div class="acct-main">
+        <h3>wangxsboss</h3>
+        <p>本看板 sync-dashboard 的推送账号 · API 方式上传 contents</p>
+      </div>
+      <span class="badge"><i class="dot"></i>有效</span>
+    </div>
+
+    <dl class="kv">
+      <dt>平台</dt><dd>GitHub（github.com）</dd>
+      <dt>账号</dt><dd>wangxsboss · UID <code>20500745</code></dd>
+      <dt>凭据类型</dt><dd>Personal Access Token（classic）</dd>
+      <dt>令牌</dt><dd class="mask"><code>gho_••••••••••••••••••••••••••••••••KJdS</code> <span style="color:var(--ink3);font-size:12px">（仅显示首尾，完整值不入库）</span></dd>
+      <dt>权限范围</dt><dd><code>repo</code> —— 全部仓库读写，含私有仓库 workbuddy-archive</dd>
+      <dt>状态</dt><dd>有效 · 2026-12-14 12:47 实测 <code>GET /user</code> 返回 200</dd>
+      <dt>用途</dt><dd>往 <code>wangxsboss/sync-dashboard</code> 推 <code>index.html</code> / <code>codex-zh.html</code> / <code>accounts.html</code></dd>
+      <dt>本机位置</dt><dd><code>C:\Users\Administrator\Desktop\github_token.txt</code></dd>
+      <dt>首次启用</dt><dd>2026-12-14 · 实测提交 <code>f7195fa2</code>（test 仓库）与 <code>98ca8b5a</code>（git push）</dd>
+    </dl>
+
+    <div class="warn">
+      完整 token 不写进这个页面。本页面是 GitHub Pages 公开页，任何贴上去的明文 token 会被
+      GitHub Secret Scanning 在几分钟内识别并自动吊销，推送链路会直接断掉。
+      需要取用时从上面那个本机路径读，或用 <code>gho_…</code> 首尾核对。
+    </div>
+  </div>
+
+  <h2>全部账号</h2>
+  <div class="card">
+    <table>
+      <tr><th>平台</th><th>账号</th><th>用途</th><th>权限</th><th>状态</th><th>位置</th></tr>
+      <tr>
+        <td>GitHub</td>
+        <td>wangxsboss</td>
+        <td>看板推送</td>
+        <td class="mono">repo</td>
+        <td>有效</td>
+        <td class="mono">Desktop\github_token.txt</td>
+      </tr>
+      <tr>
+        <td>GitCode</td>
+        <td>chaoshen59</td>
+        <td>本页仓库卡片数据（pushed_at）</td>
+        <td class="mono">PRIVATE-TOKEN · 读</td>
+        <td>有效</td>
+        <td class="mono">Windows 凭据管理器 · git:https://gitcode.com</td>
+      </tr>
+    </table>
+    <p style="margin:12px 0 0;color:var(--ink3);font-size:12.5px">
+      以后每新增一个账号，就在上表加一行，并在上面按同样格式加一张卡片（平台 / 账号 / 类型 / 权限 / 状态 / 位置）。
+    </p>
+  </div>
+
+  <footer>
+    本页为静态公开页，<b>不含任何完整口令或 token</b>。凭据只在本机保存：
+    token 文件、Windows 凭据管理器、<code>D:\AccountVault\</code>（如存在）。
+  </footer>
+</div>
+</body>
+</html>
