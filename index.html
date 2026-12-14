@@ -106,6 +106,15 @@
     font-size:12.5px;color:var(--ink3)}
   .repo-note a{color:var(--blue);text-decoration:none}
   .repo-note a:hover{text-decoration:underline}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+  .tab{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink2);
+    border-radius:10px;padding:8px 14px;font-size:13px;cursor:pointer;line-height:1.2;
+    font-family:inherit;transition:background .12s,border-color .12s,color .12s}
+  .tab b{font-weight:600;color:var(--ink3);margin-left:2px}
+  .tab:hover{border-color:#c9d4e6}
+  .tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+  .tab.active b{color:#cfe0fb}
+  section.sec{display:block}
 
 </style>
 </head>
@@ -132,7 +141,16 @@
     </div>
   </header>
 
-  <h2>在线服务</h2>
+    <div class="tabs" id="topTabs">
+    <button class="tab active" data-top="all">全部</button>
+    <button class="tab" data-top="svc">在线服务 <b>8</b></button>
+    <button class="tab" data-top="repo">代码仓库 <b>17</b></button>
+    <button class="tab" data-top="doc">文档 <b>1</b></button>
+  </div>
+
+
+<section class="sec" id="sec-svc">
+<h2>在线服务</h2>
   <div class="grid">
 
       <article class="svc">
@@ -232,107 +250,117 @@
       </article>
   </div>
 
+  </section>
+
+<section class="sec" id="sec-repo">
   <h2>代码仓库</h2>
   <p class="secnote">GitCode 15 个 · GitHub 2 个 · 推送时间与仓库大小为 2026-12-14 12:50 实测</p>
+  <div class="tabs" id="repoTabs">
+    <button class="tab active" data-cat="all">全部 <b>17</b></button>
+    <button class="tab" data-cat="server">服务端 <b>7</b></button>
+    <button class="tab" data-cat="data">数据与备份 <b>5</b></button>
+    <button class="tab" data-cat="tool">工具脚本 <b>2</b></button>
+    <button class="tab" data-cat="code">源码与文档 <b>3</b></button>
+  </div>
   <div class="grid repos-grid">
 
-    <article class="repo">
+    <article class="repo" data-cat="data">
       <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/workbuddy-archiveworkbuddy-archive" target="_blank" rel="noopener">对话归档</a></h3><em class="vis priv">私有</em></div>
       <p class="repo-desc">WorkBuddy 全部历史对话</p>
       <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">11-01 22:56</span><span class="chip">76.2 MB</span></div>
     </article>
 
-    <article class="repo">
+    <article class="repo" data-cat="data">
       <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/obsidian-notes" target="_blank" rel="noopener">笔记镜像</a></h3><em class="vis priv">私有</em></div>
       <p class="repo-desc">Obsidian 核心笔记备份</p>
       <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">11-03 19:04</span><span class="chip">5.4 MB</span></div>
     </article>
 
-    <article class="repo">
+    <article class="repo" data-cat="code">
       <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/sync-dashboard" target="_blank" rel="noopener">看板源码</a></h3><em class="vis priv">私有</em></div>
       <p class="repo-desc">本页面自身的源码</p>
       <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">12-08 12:50</span><span class="chip">12.7 MB</span></div>
     </article>
 
-    <article class="repo">
+    <article class="repo" data-cat="server">
       <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/server-deploy" target="_blank" rel="noopener">一键部署总控</a></h3><em class="vis priv">私有</em></div>
       <p class="repo-desc">一条命令拉起全部站点</p>
       <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">11-01 23:05</span><span class="chip">33 KB</span></div>
     </article>
 
-    <article class="repo">
+    <article class="repo" data-cat="server">
       <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/xianyu-system" target="_blank" rel="noopener">闲鱼自动回复系统</a></h3><em class="vis priv">私有</em></div>
       <p class="repo-desc">订单中枢 + 管家 · 73 张表</p>
       <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">12-08 12:50</span><span class="chip">2.31 GB</span></div>
     </article>
 
-    <article class="repo">
+    <article class="repo" data-cat="server">
       <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/mediacrawler" target="_blank" rel="noopener">采集中心</a></h3><em class="vis priv">私有</em></div>
       <p class="repo-desc">多平台内容采集 + WebUI</p>
       <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">11-21 16:40</span><span class="chip">1.2 MB</span></div>
     </article>
 
-    <article class="repo">
+    <article class="repo" data-cat="server">
       <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/wb2api" target="_blank" rel="noopener">模型接口站</a></h3><em class="vis priv">私有</em></div>
       <p class="repo-desc">账号池调度 + OpenAI 兼容网关</p>
       <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">12-12 22:43</span><span class="chip">78.9 MB</span></div>
     </article>
 
-    <article class="repo">
+    <article class="repo" data-cat="server">
       <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/openlist" target="_blank" rel="noopener">网络文件柜</a></h3><em class="vis priv">私有</em></div>
       <p class="repo-desc">配置 + SQLite 数据</p>
       <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">12-08 12:50</span><span class="chip">62.6 MB</span></div>
     </article>
 
-    <article class="repo">
+    <article class="repo" data-cat="server">
       <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/wb-switch" target="_blank" rel="noopener">账号切换台</a></h3><em class="vis priv">私有</em></div>
       <p class="repo-desc">多账号切换 WebUI</p>
       <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">12-06 16:30</span><span class="chip">156 KB</span></div>
     </article>
 
-    <article class="repo">
+    <article class="repo" data-cat="server">
       <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/dsh-our-free-model" target="_blank" rel="noopener">免费模型网关</a></h3><em class="vis priv">私有</em></div>
       <p class="repo-desc">模型聚合与请求转发</p>
       <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">11-01 23:37</span><span class="chip">12.5 MB</span></div>
     </article>
 
-    <article class="repo">
+    <article class="repo" data-cat="tool">
       <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/shitou-bot" target="_blank" rel="noopener">自动下注器</a></h3><em class="vis priv">私有</em></div>
       <p class="repo-desc">石头岛下注脚本 · 无网页</p>
       <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">11-01 23:37</span><span class="chip">46 KB</span></div>
     </article>
 
-    <article class="repo">
+    <article class="repo" data-cat="tool">
       <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/odds" target="_blank" rel="noopener">赔率统计</a></h3><em class="vis priv">私有</em></div>
       <p class="repo-desc">从进程内存完整还原</p>
       <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">11-01 23:04</span><span class="chip">31 KB</span></div>
     </article>
 
-    <article class="repo">
+    <article class="repo" data-cat="data">
       <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/server-a-code" target="_blank" rel="noopener">A 机整体备份</a></h3><em class="vis priv">私有</em></div>
       <p class="repo-desc">旧版：服务器 A 全站打包</p>
       <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">11-03 12:30</span><span class="chip">24.0 MB</span></div>
     </article>
 
-    <article class="repo">
+    <article class="repo" data-cat="data">
       <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/server-b-code" target="_blank" rel="noopener">B 机整体备份</a></h3><em class="vis priv">私有</em></div>
       <p class="repo-desc">旧版：服务器 B 全站打包</p>
       <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">11-01 20:43</span><span class="chip">12.4 MB</span></div>
     </article>
 
-    <article class="repo">
+    <article class="repo" data-cat="code">
       <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/qwq-skills" target="_blank" rel="noopener">技能库镜像</a></h3><em class="vis priv">私有</em></div>
       <p class="repo-desc">1163 个技能目录 · 1203 个 SKILL.md</p>
       <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">12-10 12:31</span><span class="chip">55.6 MB</span></div>
     </article>
 
-    <article class="repo">
+    <article class="repo" data-cat="code">
       <div class="repo-hd"><h3><a href="https://github.com/wangxsboss/sync-dashboard" target="_blank" rel="noopener">看板源码</a></h3><em class="vis pub">公开</em></div>
       <p class="repo-desc">本页面的 GitHub Pages 源</p>
       <div class="repo-meta"><span class="chip plat gh">GitHub</span><span class="chip">12-14 12:49</span><span class="chip">227 KB</span></div>
     </article>
 
-    <article class="repo">
+    <article class="repo" data-cat="data">
       <div class="repo-hd"><h3><a href="https://github.com/wangxsboss/workbuddy-archive" target="_blank" rel="noopener">对话归档</a></h3><em class="vis priv">私有</em></div>
       <p class="repo-desc">WorkBuddy 全部历史对话</p>
       <div class="repo-meta"><span class="chip plat gh">GitHub</span><span class="chip">11-27 16:02</span><span class="chip">54.5 MB</span></div>
@@ -345,6 +373,9 @@
       wangxsboss.github.io/sync-dashboard</a>
   </p>
 
+</section>
+
+<section class="sec" id="sec-doc">
 <h2>文档</h2>
   <div class="grid">
     <article class="svc">
@@ -360,11 +391,45 @@
     </article>
   </div>
 
-  <footer>
+  </section>
+
+<footer>
     本页面为静态公开页，<b>不含任何账号、口令或 token</b>。凭据保存在本机
     <code>D:\AccountVault\</code>，不入库、不上传。<br>
     2026-12-03 已移除历史版本中内嵌的全部凭据并重写提交历史；如发现异常入口请以本页为准。
   </footer>
 </div>
+<script>
+(function () {
+  var topBtns = [].slice.call(document.querySelectorAll('#topTabs .tab'));
+  var ids = { all: null, svc: 'sec-svc', repo: 'sec-repo', doc: 'sec-doc' };
+  topBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var k = b.getAttribute('data-top');
+      topBtns.forEach(function (x) { x.classList.toggle('active', x === b); });
+      Object.keys(ids).forEach(function (key) {
+        var id = ids[key];
+        if (!id) return;
+        var el = document.getElementById(id);
+        if (el) el.style.display = (k === 'all' || k === key) ? '' : 'none';
+      });
+    });
+  });
+
+  var catBtns = [].slice.call(document.querySelectorAll('#repoTabs .tab'));
+  var cards = [].slice.call(document.querySelectorAll('article.repo'));
+  catBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var c = b.getAttribute('data-cat');
+      catBtns.forEach(function (x) { x.classList.toggle('active', x === b); });
+      cards.forEach(function (el) {
+        var ok = (c === 'all' || el.getAttribute('data-cat') === c);
+        el.style.display = ok ? '' : 'none';
+      });
+    });
+  });
+})();
+
+</script>
 </body>
 </html>
