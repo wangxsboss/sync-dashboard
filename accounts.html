@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="color-scheme" content="light">
-<title>账号备份 · Accounts</title>
+<title>账号备份 · Accounts · 登录</title>
 <style>
   :root{
     --bg:#eef1f6; --card:#fff; --line:#e2e7ef; --ink:#111721; --ink2:#414b5a;
@@ -49,74 +49,90 @@
   .mono{font-family:ui-monospace,Consolas,monospace;font-size:12px}
   footer{margin-top:28px;color:#8b95a4;font-size:12px;line-height:1.8}
   @media(max-width:760px){ .wrap{padding:22px 14px 40px} .kv{grid-template-columns:1fr} }
+
+  .gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+  .gate-card{background:#fff;border:1px solid #e2e7ef;border-radius:14px;padding:28px 30px;
+    width:min(400px,100%);box-shadow:0 10px 30px rgba(15,23,42,.06)}
+  .gate-card h1{margin:0 0 4px;font-size:21px}
+  .gate-sub{margin:0 0 18px;color:#6a7686;font-size:12.5px}
+  .gate-card input{width:100%;border:1px solid #e2e7ef;border-radius:8px;padding:10px 12px;
+    font:inherit;font-size:14px;outline:none;box-sizing:border-box}
+  .gate-card input:focus{border-color:#9bbcf0;box-shadow:0 0 0 3px rgba(18,87,201,.12)}
+  .gate-btn{appearance:none;border:0;background:#1257c9;color:#fff;border-radius:8px;
+    padding:10px 18px;font:inherit;font-size:14px;cursor:pointer;margin-top:12px;width:100%}
+  .gate-btn:hover{background:#0f4bb0}
+  .gate-btn:disabled{opacity:.6;cursor:default}
+  .gate-msg{min-height:18px;font-size:12.5px;color:#b42318;margin-top:10px}
+  .hidden{display:none!important}
+
 </style>
 </head>
 <body>
-<div class="wrap">
-  <a class="back" href="./">← 返回同步看板</a>
-  <h1>账号备份</h1>
-  <p class="sub">所有用于部署 / 推送 / 接口的账号集中记录 · 最后核对 2026-12-14</p>
-
-  <h2>GitHub · 推送账号</h2>
-  <div class="card">
-    <div class="acct">
-      <div class="logo">G</div>
-      <div class="acct-main">
-        <h3>wangxsboss</h3>
-        <p>本看板 sync-dashboard 的推送账号 · API 方式上传 contents</p>
-      </div>
-      <span class="badge"><i class="dot"></i>有效</span>
-    </div>
-
-    <dl class="kv">
-      <dt>平台</dt><dd>GitHub（github.com）</dd>
-      <dt>账号</dt><dd>wangxsboss · UID <code>20500745</code></dd>
-      <dt>凭据类型</dt><dd>Personal Access Token（classic）</dd>
-      <dt>令牌</dt><dd class="mask"><code>gho_••••••••••••••••••••••••••••••••KJdS</code> <span style="color:var(--ink3);font-size:12px">（仅显示首尾，完整值不入库）</span></dd>
-      <dt>权限范围</dt><dd><code>repo</code> —— 全部仓库读写，含私有仓库 workbuddy-archive</dd>
-      <dt>状态</dt><dd>有效 · 2026-12-14 12:47 实测 <code>GET /user</code> 返回 200</dd>
-      <dt>用途</dt><dd>往 <code>wangxsboss/sync-dashboard</code> 推 <code>index.html</code> / <code>codex-zh.html</code> / <code>accounts.html</code></dd>
-      <dt>本机位置</dt><dd><code>C:\Users\Administrator\Desktop\github_token.txt</code></dd>
-      <dt>首次启用</dt><dd>2026-12-14 · 实测提交 <code>f7195fa2</code>（test 仓库）与 <code>98ca8b5a</code>（git push）</dd>
-    </dl>
-
-    <div class="warn">
-      完整 token 不写进这个页面。本页面是 GitHub Pages 公开页，任何贴上去的明文 token 会被
-      GitHub Secret Scanning 在几分钟内识别并自动吊销，推送链路会直接断掉。
-      需要取用时从上面那个本机路径读，或用 <code>gho_…</code> 首尾核对。
-    </div>
+<div id="gate" class="gate">
+  <div class="gate-card">
+    <h1>同步看板</h1>
+    <p class="gate-sub">内容已加密，请输入访问密码</p>
+    <input id="gatePw" type="password" placeholder="访问密码" autocomplete="current-password">
+    <button id="gateBtn" class="gate-btn">进入</button>
+    <div id="gateMsg" class="gate-msg"></div>
   </div>
-
-  <h2>全部账号</h2>
-  <div class="card">
-    <table>
-      <tr><th>平台</th><th>账号</th><th>用途</th><th>权限</th><th>状态</th><th>位置</th></tr>
-      <tr>
-        <td>GitHub</td>
-        <td>wangxsboss</td>
-        <td>看板推送</td>
-        <td class="mono">repo</td>
-        <td>有效</td>
-        <td class="mono">Desktop\github_token.txt</td>
-      </tr>
-      <tr>
-        <td>GitCode</td>
-        <td>chaoshen59</td>
-        <td>本页仓库卡片数据（pushed_at）</td>
-        <td class="mono">PRIVATE-TOKEN · 读</td>
-        <td>有效</td>
-        <td class="mono">Windows 凭据管理器 · git:https://gitcode.com</td>
-      </tr>
-    </table>
-    <p style="margin:12px 0 0;color:var(--ink3);font-size:12.5px">
-      以后每新增一个账号，就在上表加一行，并在上面按同样格式加一张卡片（平台 / 账号 / 类型 / 权限 / 状态 / 位置）。
-    </p>
-  </div>
-
-  <footer>
-    本页为静态公开页，<b>不含任何完整口令或 token</b>。凭据只在本机保存：
-    token 文件、Windows 凭据管理器、<code>D:\AccountVault\</code>（如存在）。
-  </footer>
 </div>
+<div id="app" class="hidden"></div>
+<script id="payload" type="application/json">{"v":1,"kdf":"PBKDF2-SHA256","iter":250000,"salt":"a9Cgdn00kLBYt2QkmvD8dg==","iv":"kimj6RvHC665U9F6","ct":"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"}</script>
+<script>
+(function () {
+  'use strict';
+  var blob = JSON.parse(document.getElementById('payload').textContent);
+  var SESSION_KEY = 'sd_unlock_key';
+  var enc = new TextEncoder();
+  function ub64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  function b64(buf) { var b = new Uint8Array(buf), s = ''; for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s); }
+  function derive(pw) {
+    return crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveKey']).then(function (base) {
+      return crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: ub64(blob.salt), iterations: blob.iter, hash: 'SHA-256' },
+        base, { name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']
+      );
+    });
+  }
+  function reveal(key) {
+    return crypto.subtle.decrypt({ name: 'AES-GCM', iv: ub64(blob.iv) }, key, ub64(blob.ct)).then(function (raw) {
+      var data = JSON.parse(new TextDecoder().decode(raw));
+      document.body.innerHTML = data.html;
+      (data.scripts || []).forEach(function (s) {
+        var el = document.createElement('script');
+        el.textContent = s;
+        document.body.appendChild(el);
+      });
+      return crypto.subtle.exportKey('raw', key).then(function (k) {
+        try { sessionStorage.setItem(SESSION_KEY, b64(k)); } catch (e) {}
+      });
+    });
+  }
+  function setMsg(t) { document.getElementById('gateMsg').textContent = t || ''; }
+  function tryUnlock() {
+    var pw = document.getElementById('gatePw').value;
+    if (!pw) { setMsg('请输入访问密码'); return; }
+    var btn = document.getElementById('gateBtn');
+    btn.disabled = true; setMsg('');
+    derive(pw).then(function (key) { return reveal(key); }).catch(function () {
+      btn.disabled = false; setMsg('密码不对');
+    });
+  }
+  var btn = document.getElementById('gateBtn');
+  if (btn) btn.addEventListener('click', tryUnlock);
+  var pwInput = document.getElementById('gatePw');
+  if (pwInput) pwInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') tryUnlock(); });
+  // Auto-unlock within the same tab after one successful login.
+  try {
+    var cached = sessionStorage.getItem(SESSION_KEY);
+    if (cached) {
+      crypto.subtle.importKey('raw', ub64(cached), 'AES-GCM', false, ['decrypt']).then(function (k) {
+        return reveal(k);
+      }).catch(function () { try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {} });
+    }
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
