@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="color-scheme" content="light">
-<title>Codex 官方汉化 · 完整原理</title>
+<title>Codex 官方汉化 · 完整原理 · 登录</title>
 <style>
   :root{
     --bg:#eef1f6; --card:#fff; --line:#e2e7ef; --ink:#111721; --ink2:#414b5a;
@@ -57,194 +57,90 @@
     text-decoration:none;background:var(--blue-bg);padding:4px 12px;border-radius:8px}
   .back:hover{background:#d3e2fb}
   @media(max-width:760px){ .wrap{padding:22px 14px 40px} table{font-size:12.5px} }
+
+  .gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+  .gate-card{background:#fff;border:1px solid #e2e7ef;border-radius:14px;padding:28px 30px;
+    width:min(400px,100%);box-shadow:0 10px 30px rgba(15,23,42,.06)}
+  .gate-card h1{margin:0 0 4px;font-size:21px}
+  .gate-sub{margin:0 0 18px;color:#6a7686;font-size:12.5px}
+  .gate-card input{width:100%;border:1px solid #e2e7ef;border-radius:8px;padding:10px 12px;
+    font:inherit;font-size:14px;outline:none;box-sizing:border-box}
+  .gate-card input:focus{border-color:#9bbcf0;box-shadow:0 0 0 3px rgba(18,87,201,.12)}
+  .gate-btn{appearance:none;border:0;background:#1257c9;color:#fff;border-radius:8px;
+    padding:10px 18px;font:inherit;font-size:14px;cursor:pointer;margin-top:12px;width:100%}
+  .gate-btn:hover{background:#0f4bb0}
+  .gate-btn:disabled{opacity:.6;cursor:default}
+  .gate-msg{min-height:18px;font-size:12.5px;color:#b42318;margin-top:10px}
+  .hidden{display:none!important}
+
 </style>
 </head>
 <body>
-<div class="wrap">
-  <a class="back" href="./">← 返回同步看板</a>
-  <header class="top">
-    <h1>Codex 官方汉化 · 完整原理</h1>
-    <p class="sub">版本 26.1209.5187.0 · 一行配置 · 不用脚本 / 插件 / 副本 / 代理 · 核对 2026-12-14</p>
-    <div class="stats">
-      <span class="stat"><b>1</b>行配置生效</span>
-      <span class="stat"><b>3</b>层语言包</span>
-      <span class="stat"><b>0</b>个第三方插件</span>
-      <span class="stat"><b>30</b>秒可复现</span>
-    </div>
-  </header>
-
-  <div class="callout">
-    <b>结论：官方版本本身自带简体中文，只差一个开关。</b>
-    <p>在 <code>%USERPROFILE%\.codex\config.toml</code> 顶层加一行 <code>localeOverride = "zh-CN"</code>，重启 Codex，
-    界面就是简体中文。不需要汉化包、不需要把安装包做成副本、不需要代理、不需要改 asar。</p>
+<div id="gate" class="gate">
+  <div class="gate-card">
+    <h1>同步看板</h1>
+    <p class="gate-sub">内容已加密，请输入访问密码</p>
+    <input id="gatePw" type="password" placeholder="访问密码" autocomplete="current-password">
+    <button id="gateBtn" class="gate-btn">进入</button>
+    <div id="gateMsg" class="gate-msg"></div>
   </div>
-
-  <h2>一、三步落地</h2>
-  <div class="card">
-    <ol class="steps">
-      <li><b>装官方 MSIX。</b>应用商店 / 官方安装包均可，当前核对版本 <code>26.1209.5187.0</code>，
-      包名 <code>OpenAI.Codex_26.1209.5187.0_x64__2p2nqsd0c76g0</code>，签名 <code>CN="OpenAI OpCo, LLC"</code>，状态 Valid。</li>
-      <li><b>写一行配置。</b>打开 <code>%USERPROFILE%\.codex\config.toml</code>，在最后一个 <code>[分区]</code> 之前
-      （也就是文件顶层键区）加一行：
-<pre><span class="c"># 127 行附近，与其它顶层键同级</span>
-<span class="k">localeOverride</span> = <span class="s">"zh-CN"</span></pre></li>
-      <li><b>重启 Codex。</b>彻底退出托盘再启动。界面、侧栏、按钮、原生菜单、右键菜单全部简体中文。</li>
-    </ol>
-    <p class="note">成功后新版启动时会自己补写 <code>enable_i18n = true</code> 与 <code>locale_source = "IDE"</code>，
-    这两行是结果不是前提，不用手写。</p>
-  </div>
-
-  <h2>二、版本与文件对照表（本机实测）</h2>
-  <div class="card">
-    <table>
-      <tr><th>层</th><th>文件（绝对路径）</th><th class="mono">大小</th><th>作用</th></tr>
-      <tr>
-        <td>包根</td>
-        <td class="mono">C:\Program Files\WindowsApps\OpenAI.Codex_26.1209.5187.0_x64__2p2nqsd0c76g0\app</td>
-        <td class="mono">—</td>
-        <td>MSIX 只读目录，220 个语言 pak 全在里面，官方自带</td>
-      </tr>
-      <tr>
-        <td>Chromium 语言包</td>
-        <td class="mono">app\locales\zh-CN.pak</td>
-        <td class="mono">543,686 B</td>
-        <td>右键菜单、对话框、DevTools 等 Chromium 自带界面</td>
-      </tr>
-      <tr>
-        <td>原生菜单</td>
-        <td class="mono">app\resources\app.asar → native-menu-locales\zh-CN.json</td>
-        <td class="mono">18,893 B</td>
-        <td>窗口菜单、更新弹窗、系统托盘菜单</td>
-      </tr>
-      <tr>
-        <td>前端 UI</td>
-        <td class="mono">app\resources\webview.asar → webview\assets\locales\zh-CN.keys.b37e71ccc17e4b44.8e7a5dbe763daefe.json.codex-gzip</td>
-        <td class="mono">595,126 B</td>
-        <td>侧栏、按钮、提示、设置页所有词条（gzip 打包在 asar 内）</td>
-      </tr>
-      <tr>
-        <td>用户配置</td>
-        <td class="mono">C:\Users\Administrator\.codex\config.toml 第 127 行</td>
-        <td class="mono">—</td>
-        <td><b>localeOverride = "zh-CN"</b> ← 唯一开关</td>
-      </tr>
-      <tr>
-        <td>Chromium 偏好</td>
-        <td class="mono">%APPDATA%\Codex\web\Codex\Default\Preferences</td>
-        <td class="mono">—</td>
-        <td><code>intl.selected_languages = "zh-CN,zh"</code>（附带项，不是必需）</td>
-      </tr>
-    </table>
-    <p class="note">三层语言包都在签名包内，任何一处都不是"汉化补丁"，改配置只是告诉程序"用哪一份"。</p>
-  </div>
-
-  <h2>三、判定逻辑（从两个 asar 里抽的原码）</h2>
-  <div class="card">
-    <p><b>主进程 app.asar</b>：设置项定义 + 最终取值</p>
-<pre><span class="c">// 设置项定义（可写、默认 null）</span>
-<span class="k">localeOverride</span>: { agentAccess:<span class="s">"read-write"</span>, default:<span class="s">null</span>,
-  description:<span class="s">"Explicit locale override"</span>, key:<span class="s">"localeOverride"</span> }
-
-<span class="c">// 最终语言 = 配置值 ?? 系统语言 ?? "en"</span>
-let n = op(settings.getEffective(<span class="k">localeOverride</span>.key)) ?? op(systemLocale) ?? <span class="s">"en"</span>;</pre>
-    <p style="margin-top:16px"><b>webview.asar（前端）</b>：命中即短路，直接赢过灰度开关</p>
-<pre><span class="c">// 72216192 = Statsig 远程灰度实验</span>
-M = statsig.gate(<span class="s">"72216192"</span>);
-t = M?.get(<span class="s">"enable_i18n"</span>, <span class="s">false</span>);      <span class="c">// 灰度开关</span>
-U = M?.get(<span class="s">"locale_source"</span>, <span class="s">"IDE"</span>); <span class="c">// 语言来源</span>
-N = normalize(localeOverride);              <span class="c">// 本地配置</span>
-
-e: {
-  if (N) { n = N; break e }                  <span class="c">// ① 配置非空 → 直接胜出</span>
-  if (U === <span class="s">"SYSTEM"</span>) { n = systemLocale; break e }
-  if (U === <span class="s">"FIRST_AVAILABLE"</span>) { ... }
-}</pre>
-    <p class="note">关键点：<b>localeOverride 在灰度判断之前就 break 了</b>。所以本地写死 zh-CN 时，
-    服务器下发的灰度开关无论开还是关，都不影响结果。这也解释了"不开代理照样中文"。</p>
-  </div>
-
-  <h2>四、为什么以前改十几遍没用，现在一行就好</h2>
-  <div class="card">
-    <table>
-      <tr><th>时间</th><th>事件</th><th>结果</th></tr>
-      <tr>
-        <td class="mono">2026-12-12 12:15</td>
-        <td>当时版本不支持该键，配置里本来就只有 127 行一条 <code>localeOverride</code></td>
-        <td><span class="tag warn">无效</span> 旧版根本不读这个键</td>
-      </tr>
-      <tr>
-        <td class="mono">2026-12-13 16:49</td>
-        <td>装上新 MSIX <code>26.1209.5187.0</code>，这个版本才实现 localeOverride 分支</td>
-        <td><span class="tag ok">生效</span> 旧键被新版本读到</td>
-      </tr>
-      <tr>
-        <td class="mono">2026-12-14 09:56</td>
-        <td>首次启动读到 127 行旧键，直接中文；同时补写 128/129 行</td>
-        <td><span class="tag ok">稳定</span> 无代理、无插件也是中文</td>
-      </tr>
-    </table>
-    <p class="note">以前的失败不是"方法不对"，是"版本没有这条代码路径"。
-    开代理改的是网络出口，改变不了客户端有没有这个分支——这就是为什么开代理也救不回来。</p>
-  </div>
-
-  <h2>五、三种失效情况与自查命令</h2>
-  <div class="card">
-    <table>
-      <tr><th>现象</th><th>原因</th><th>处置</th></tr>
-      <tr>
-        <td>加了配置还是英文</td>
-        <td>版本太老，asar 里没有 localeOverride 分支</td>
-        <td>查命中数，0 就升级到 26.1209 以上</td>
-      </tr>
-      <tr>
-        <td>升级后某天又变英文</td>
-        <td>官方改名（例如改成 uiLocale）或配置被重置</td>
-        <td>重新搜键名，或把这一行写回 config.toml</td>
-      </tr>
-      <tr>
-        <td>清了 <code>~\.codex</code> 之后变英文</td>
-        <td>配置被一起删掉</td>
-        <td>重新加回 <code>localeOverride = "zh-CN"</code></td>
-      </tr>
-    </table>
-    <p style="margin-top:14px"><b>自查 1 · 版本是否支持：</b></p>
-<pre>rg -a -c <span class="s">'localeOverride'</span> <span class="s">"C:\Program Files\WindowsApps\OpenAI.Codex_*\app\resources\app.asar"</span>
-<span class="c"># 返回 0 = 这版没有该分支，必须升级；返回 12 左右 = 支持</span></pre>
-    <p style="margin-top:12px"><b>自查 2 · 前端是否也会短路：</b></p>
-<pre>rg -a -c <span class="s">'enable_i18n'</span>   <span class="s">"...\app\resources\webview.asar"</span>   <span class="c"># 4</span>
-rg -a -c <span class="s">'locale_source'</span> <span class="s">"...\app\resources\webview.asar"</span>   <span class="c"># 1</span></pre>
-    <p style="margin-top:12px"><b>自查 3 · 配置是否在：</b></p>
-<pre>Select-String -Path <span class="s">"$env:USERPROFILE\.codex\config.toml"</span> -Pattern <span class="s">'localeOverride'</span></pre>
-  </div>
-
-  <h2>六、系统层事实（排除干扰项）</h2>
-  <div class="card">
-    <table>
-      <tr><th>检查项</th><th>实测值</th></tr>
-      <tr><td>Get-Culture / Get-UICulture / Get-WinSystemLocale</td><td class="mono">zh-CN / zh-CN / zh-CN（LCID 2052）</td></tr>
-      <tr><td>ChatGPT.exe 子进程命令行</td><td class="mono">均带 --lang=zh-CN</td></tr>
-      <tr><td>主进程启动方式</td><td>纯双击，命令行无参数</td></tr>
-      <tr><td>计划任务 / 注入脚本</td><td>无</td></tr>
-      <tr><td>旧汉化目录 D:\CodexZh</td><td>已删除（D 盘当前不存在）</td></tr>
-    </table>
-    <p class="note">换句话说：现在的中文不来自任何外部脚本、环境变量或系统区域设置，只来自配置文件那一行。</p>
-  </div>
-
-  <h2>七、换机 / 重装的最小流程</h2>
-  <div class="card">
-<pre><span class="c"># 1) 装官方新版 MSIX（26.1209 及以上）</span>
-<span class="c"># 2) 写配置</span>
-Add-Content -Path <span class="s">"$env:USERPROFILE\.codex\config.toml"</span> -Value <span class="s">'localeOverride = "zh-CN"'</span> -Encoding utf8
-<span class="c"># 3) 重启 Codex，完成</span></pre>
-    <p class="note">注意：<code>Add-Content</code> 会把行加在文件末尾；如果末尾正好在某个 <code>[分区]</code> 内，
-    请手动把这一行挪到分区之前，保持它在顶层键区。整行只允许小写键名 + 双引号值。</p>
-  </div>
-
-  <footer>
-    本页为静态公开页，<b>不含任何账号、口令或 token</b>。<br>
-    数据来源：本机 <code>C:\Program Files\WindowsApps\OpenAI.Codex_26.1209.5187.0_x64__2p2nqsd0c76g0</code>
-    的 asar 原文与 <code>%USERPROFILE%\.codex\config.toml</code> 实测，核对时间 2026-12-14。
-  </footer>
 </div>
+<div id="app" class="hidden"></div>
+<script id="payload" type="application/json">{"v":1,"kdf":"PBKDF2-SHA256","iter":250000,"salt":"a9Cgdn00kLBYt2QkmvD8dg==","iv":"6MdzmcK3oMAB7CKM","ct":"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"}</script>
+<script>
+(function () {
+  'use strict';
+  var blob = JSON.parse(document.getElementById('payload').textContent);
+  var SESSION_KEY = 'sd_unlock_key';
+  var enc = new TextEncoder();
+  function ub64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  function b64(buf) { var b = new Uint8Array(buf), s = ''; for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s); }
+  function derive(pw) {
+    return crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveKey']).then(function (base) {
+      return crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: ub64(blob.salt), iterations: blob.iter, hash: 'SHA-256' },
+        base, { name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']
+      );
+    });
+  }
+  function reveal(key) {
+    return crypto.subtle.decrypt({ name: 'AES-GCM', iv: ub64(blob.iv) }, key, ub64(blob.ct)).then(function (raw) {
+      var data = JSON.parse(new TextDecoder().decode(raw));
+      document.body.innerHTML = data.html;
+      (data.scripts || []).forEach(function (s) {
+        var el = document.createElement('script');
+        el.textContent = s;
+        document.body.appendChild(el);
+      });
+      return crypto.subtle.exportKey('raw', key).then(function (k) {
+        try { sessionStorage.setItem(SESSION_KEY, b64(k)); } catch (e) {}
+      });
+    });
+  }
+  function setMsg(t) { document.getElementById('gateMsg').textContent = t || ''; }
+  function tryUnlock() {
+    var pw = document.getElementById('gatePw').value;
+    if (!pw) { setMsg('请输入访问密码'); return; }
+    var btn = document.getElementById('gateBtn');
+    btn.disabled = true; setMsg('');
+    derive(pw).then(function (key) { return reveal(key); }).catch(function () {
+      btn.disabled = false; setMsg('密码不对');
+    });
+  }
+  var btn = document.getElementById('gateBtn');
+  if (btn) btn.addEventListener('click', tryUnlock);
+  var pwInput = document.getElementById('gatePw');
+  if (pwInput) pwInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') tryUnlock(); });
+  // Auto-unlock within the same tab after one successful login.
+  try {
+    var cached = sessionStorage.getItem(SESSION_KEY);
+    if (cached) {
+      crypto.subtle.importKey('raw', ub64(cached), 'AES-GCM', false, ['decrypt']).then(function (k) {
+        return reveal(k);
+      }).catch(function () { try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {} });
+    }
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
