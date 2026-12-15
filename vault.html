@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="color-scheme" content="light">
+<title>密码库 · Vault</title>
+<style>
+  :root{
+    --bg:#eef1f6; --card:#fff; --line:#e2e7ef; --ink:#111721; --ink2:#414b5a;
+    --ink3:#6a7686; --blue:#1257c9; --blue-bg:#e4edfb; --green:#0f7b4a;
+    --green-bg:#e3f5ea; --amber:#8a5a00; --amber-bg:#fdf1da; --gray-bg:#eef0f4;
+    --red:#b42318; --red-bg:#fdecea;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:14px/1.7 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:1040px;margin:0 auto;padding:32px 20px 56px}
+  .back{display:inline-block;margin-bottom:14px;font-size:12.5px;color:var(--blue);
+    text-decoration:none;background:var(--blue-bg);padding:4px 12px;border-radius:8px}
+  .back:hover{background:#d3e2fb}
+  h1{margin:0 0 6px;font-size:24px;letter-spacing:.3px}
+  .sub{margin:0;color:var(--ink3);font-size:13px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+  .lock-card{max-width:440px;margin:28px auto 0}
+  label{display:block;font-size:12.5px;color:var(--ink3);margin:14px 0 6px}
+  input[type=text],input[type=password],input[type=url],textarea{
+    width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 12px;
+    font:inherit;font-size:13.5px;color:var(--ink);background:#fff;outline:none}
+  input:focus,textarea:focus{border-color:#9bbcf0;box-shadow:0 0 0 3px rgba(18,87,201,.12)}
+  textarea{resize:vertical;min-height:70px}
+  .btn{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink2);
+    border-radius:8px;padding:8px 14px;font:inherit;font-size:13px;cursor:pointer}
+  .btn:hover{border-color:#c9d4e6}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn.primary:hover{background:#0f4bb0}
+  .btn.danger{color:var(--red);border-color:#f3c7c3}
+  .btn.danger:hover{background:var(--red-bg)}
+  .btn.sm{padding:5px 10px;font-size:12px}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .msg{margin-top:12px;font-size:12.5px;min-height:20px}
+  .msg.err{color:var(--red)}
+  .msg.ok{color:var(--green)}
+  .warn{background:var(--amber-bg);border:1px solid #f0dfb8;border-radius:10px;
+    padding:12px 16px;color:#7a5100;font-size:12.5px;margin-top:14px}
+  .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0 12px}
+  .toolbar .search{flex:1;min-width:180px}
+  .list{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:12px 16px;display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+  .item-main{flex:1;min-width:240px;min-width:0}
+  .item-main h3{margin:0 0 2px;font-size:14.5px;word-break:break-all}
+  .item-main .meta{color:var(--ink3);font-size:12.5px;word-break:break-all}
+  .item-main .meta code{background:var(--gray-bg);border-radius:5px;padding:1px 6px;
+    font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--ink2)}
+  .item-acts{display:flex;gap:6px;flex-wrap:wrap}
+  .pw{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;letter-spacing:.5px}
+  .empty{color:var(--ink3);font-size:13px;text-align:center;padding:28px 0}
+  dialog{border:1px solid var(--line);border-radius:14px;padding:0;width:min(520px,92vw);
+    box-shadow:0 20px 50px rgba(15,23,42,.18)}
+  dialog::backdrop{background:rgba(15,23,42,.35)}
+  .dlg-hd{display:flex;justify-content:space-between;align-items:center;
+    padding:14px 18px;border-bottom:1px solid var(--line);font-weight:600}
+  .dlg-bd{padding:6px 18px 16px}
+  .dlg-ft{padding:12px 18px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}
+  .x{background:none;border:0;font-size:18px;color:var(--ink3);cursor:pointer;line-height:1}
+  footer{margin-top:28px;color:#8b95a4;font-size:12px;line-height:1.8}
+  .hidden{display:none!important}
+  @media(max-width:760px){ .wrap{padding:22px 14px 40px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← 返回同步看板</a>
+  <h1>密码库</h1>
+  <p class="sub">浏览器端 AES-256-GCM 加密 · 主密码只在本地派生密钥 · 密文保存在本机 localStorage</p>
+
+  <!-- 未初始化：设置主密码 -->
+  <div id="setupView" class="card lock-card hidden">
+    <h2 style="margin:0 0 4px;font-size:16px">设置主密码</h2>
+    <p class="sub">第一次使用。主密码用来加密整个密码库，忘记后无法恢复，请记牢。</p>
+    <label for="setupPw">主密码（至少 8 位）</label>
+    <input id="setupPw" type="password" autocomplete="new-password" placeholder="输入主密码">
+    <label for="setupPw2">再输一次</label>
+    <input id="setupPw2" type="password" autocomplete="new-password" placeholder="确认主密码">
+    <div class="row" style="margin-top:16px">
+      <button id="setupBtn" class="btn primary">创建密码库</button>
+    </div>
+    <div id="setupMsg" class="msg"></div>
+    <div class="warn">加密后只保存密文，页面公开也解不开。没有主密码谁都无法恢复内容。</div>
+  </div>
+
+  <!-- 锁定态：输入主密码 -->
+  <div id="lockView" class="card lock-card hidden">
+    <h2 style="margin:0 0 4px;font-size:16px">解锁密码库</h2>
+    <p class="sub">输入主密码解密本机保存的密文。</p>
+    <label for="lockPw">主密码</label>
+    <input id="lockPw" type="password" autocomplete="current-password" placeholder="输入主密码">
+    <div class="row" style="margin-top:16px">
+      <button id="unlockBtn" class="btn primary">解锁</button>
+      <button id="resetBtn" class="btn danger sm">忘记主密码，清空本机密码库</button>
+    </div>
+    <div id="lockMsg" class="msg"></div>
+  </div>
+
+  <!-- 已解锁 -->
+  <div id="vaultView" class="hidden">
+    <div class="toolbar">
+      <input id="search" class="search" type="text" placeholder="搜索名称 / 网址 / 用户名">
+      <button id="addBtn" class="btn primary">＋ 添加条目</button>
+      <button id="exportBtn" class="btn">导出加密备份</button>
+      <button id="importBtn" class="btn">导入备份</button>
+      <input id="importFile" type="file" accept="application/json,.json" class="hidden">
+      <button id="changePwBtn" class="btn">修改主密码</button>
+      <button id="lockBtn" class="btn">锁定</button>
+    </div>
+    <div id="vaultMsg" class="msg"></div>
+    <div id="list" class="list"></div>
+    <div id="empty" class="empty hidden">还没有条目，点「添加条目」开始记录。</div>
+  </div>
+
+  <footer>
+    本页为纯前端工具：主密码、明文密码都不会离开当前浏览器，也不会写入仓库。
+    清空浏览器数据会丢失本机密码库，请用「导出加密备份」留一份。
+  </footer>
+</div>
+
+<!-- 新增/编辑条目 -->
+<dialog id="editDlg">
+  <div class="dlg-hd"><span id="editTitle">添加条目</span><button class="x" data-close="editDlg">×</button></div>
+  <div class="dlg-bd">
+    <label for="fName">名称 *</label>
+    <input id="fName" type="text" placeholder="例如 GitHub">
+    <label for="fUrl">网址</label>
+    <input id="fUrl" type="url" placeholder="https://github.com">
+    <label for="fUser">用户名 / 账号</label>
+    <input id="fUser" type="text" placeholder="wangxsboss">
+    <label for="fPass">密码 / Token</label>
+    <div class="row"><input id="fPass" type="password" style="flex:1" placeholder="密码或 token">
+      <button id="fPassToggle" class="btn sm" type="button">显示</button></div>
+    <label for="fNote">备注</label>
+    <textarea id="fNote" placeholder="可选"></textarea>
+    <div id="editMsg" class="msg err"></div>
+  </div>
+  <div class="dlg-ft">
+    <button class="btn" data-close="editDlg">取消</button>
+    <button id="editSave" class="btn primary">保存</button>
+  </div>
+</dialog>
+
+<!-- 修改主密码 -->
+<dialog id="pwDlg">
+  <div class="dlg-hd"><span>修改主密码</span><button class="x" data-close="pwDlg">×</button></div>
+  <div class="dlg-bd">
+    <label for="oldPw">当前主密码</label>
+    <input id="oldPw" type="password" autocomplete="current-password">
+    <label for="newPw">新主密码（至少 8 位）</label>
+    <input id="newPw" type="password" autocomplete="new-password">
+    <label for="newPw2">确认新主密码</label>
+    <input id="newPw2" type="password" autocomplete="new-password">
+    <div id="pwMsg" class="msg err"></div>
+  </div>
+  <div class="dlg-ft">
+    <button class="btn" data-close="pwDlg">取消</button>
+    <button id="pwSave" class="btn primary">保存</button>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+  var STORE_KEY = ['sd', 'vault', 'v1'].join('_');
+  var KDF_ITER = 250000;
+  var AUTO_LOCK_MS = 5 * 60 * 1000;
+
+  var state = { key: null, entries: [], blob: null, editingId: null, timer: null };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var enc = new TextEncoder();
+  var dec = new TextDecoder();
+
+  function b64(buf) {
+    var b = new Uint8Array(buf), s = '';
+    for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+    return btoa(s);
+  }
+  function ub64(str) {
+    var s = atob(str), b = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
+    return b;
+  }
+  function rand(n) {
+    var b = new Uint8Array(n);
+    crypto.getRandomValues(b);
+    return b;
+  }
+  function deriveKey(master, salt) {
+    return crypto.subtle.importKey('raw', enc.encode(master), 'PBKDF2', false, ['deriveKey'])
+      .then(function (base) {
+        return crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: salt, iterations: KDF_ITER, hash: 'SHA-256' },
+          base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']
+        );
+      });
+  }
+  function encryptEntries(key, entries) {
+    var iv = rand(12);
+    return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, enc.encode(JSON.stringify(entries)))
+      .then(function (ct) { return { iv: iv, ct: new Uint8Array(ct) }; });
+  }
+  function decryptBlob(blob, key) {
+    return crypto.subtle.decrypt({ name: 'AES-GCM', iv: ub64(blob.iv) }, key, ub64(blob.ct))
+      .then(function (pt) { return JSON.parse(dec.decode(pt)); });
+  }
+  function saveBlob(blob) {
+    localStorage.setItem(STORE_KEY, JSON.stringify(blob));
+    state.blob = blob;
+  }
+  function getBlob() {
+    try { return JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); }
+    catch (e) { return null; }
+  }
+  function uid() {
+    return (crypto.randomUUID ? crypto.randomUUID() : 'e' + Date.now() + Math.random().toString(36).slice(2, 8));
+  }
+  function msg(el, text, cls) {
+    el.textContent = text || '';
+    el.className = 'msg' + (cls ? ' ' + cls : '');
+  }
+  function touch() {
+    if (!state.key) return;
+    clearTimeout(state.timer);
+    state.timer = setTimeout(function () { lock(); }, AUTO_LOCK_MS);
+  }
+
+  // ---------- 视图切换 ----------
+  function show(view) {
+    $('setupView').classList.toggle('hidden', view !== 'setup');
+    $('lockView').classList.toggle('hidden', view !== 'lock');
+    $('vaultView').classList.toggle('hidden', view !== 'vault');
+  }
+
+  // ---------- 初始化 ----------
+  var blob0 = getBlob();
+  if (!blob0) show('setup');
+  else show('lock');
+
+  // ---------- 设置主密码 ----------
+  $('setupBtn').addEventListener('click', function () {
+    var p1 = $('setupPw').value, p2 = $('setupPw2').value;
+    if (p1.length < 8) return msg($('setupMsg'), '主密码至少 8 位', 'err');
+    if (p1 !== p2) return msg($('setupMsg'), '两次输入不一致', 'err');
+    var salt = rand(16);
+    deriveKey(p1, salt).then(function (key) {
+      return encryptEntries(key, []).then(function (r) {
+        saveBlob({ v: 1, kdf: 'PBKDF2-SHA256', iter: KDF_ITER, salt: b64(salt), iv: b64(r.iv), ct: b64(r.ct) });
+        state.key = key; state.entries = [];
+        $('setupPw').value = ''; $('setupPw2').value = '';
+        show('vault'); render(); touch();
+      });
+    }).catch(function () { msg($('setupMsg'), '创建失败：浏览器不支持 WebCrypto', 'err'); });
+  });
+
+  // ---------- 解锁 ----------
+  function doUnlock() {
+    var pw = $('lockPw').value;
+    var blob = getBlob();
+    if (!blob) { show('setup'); return; }
+    deriveKey(pw, ub64(blob.salt)).then(function (key) {
+      return decryptBlob(blob, key).then(function (entries) {
+        state.key = key; state.entries = entries;
+        $('lockPw').value = ''; msg($('lockMsg'), '');
+        show('vault'); render(); touch();
+      });
+    }).catch(function () { msg($('lockMsg'), '主密码不对', 'err'); });
+  }
+  $('unlockBtn').addEventListener('click', doUnlock);
+  $('lockPw').addEventListener('keydown', function (e) { if (e.key === 'Enter') doUnlock(); });
+
+  $('resetBtn').addEventListener('click', function () {
+    if (!confirm('确定清空本机密码库？没有主密码时数据无法恢复。')) return;
+    localStorage.removeItem(STORE_KEY);
+    show('setup');
+  });
+
+  // ---------- 锁定 ----------
+  function lock() {
+    state.key = null; state.entries = [];
+    clearTimeout(state.timer);
+    show('lock');
+    msg($('lockMsg'), '已自动锁定');
+  }
+  $('lockBtn').addEventListener('click', lock);
+
+  // ---------- 渲染 ----------
+  function render() {
+    var q = ($('search').value || '').trim().toLowerCase();
+    var list = $('list');
+    list.innerHTML = '';
+    var shown = state.entries.filter(function (e) {
+      if (!q) return true;
+      return ((e.name || '') + ' ' + (e.url || '') + ' ' + (e.user || '')).toLowerCase().indexOf(q) !== -1;
+    });
+    $('empty').classList.toggle('hidden', state.entries.length > 0);
+    shown.forEach(function (e) {
+      var item = document.createElement('div');
+      item.className = 'item';
+
+      var main = document.createElement('div');
+      main.className = 'item-main';
+      var h = document.createElement('h3');
+      h.textContent = e.name || '(未命名)';
+      main.appendChild(h);
+
+      var meta = document.createElement('div');
+      meta.className = 'meta';
+      if (e.user) {
+        var s1 = document.createElement('div');
+        s1.appendChild(document.createTextNode('账号：'));
+        var c1 = document.createElement('code');
+        c1.textContent = e.user;
+        s1.appendChild(c1);
+        meta.appendChild(s1);
+      }
+      if (e.url) {
+        var s2 = document.createElement('div');
+        s2.appendChild(document.createTextNode('网址：'));
+        var a = document.createElement('a');
+        a.href = /^https?:\/\//i.test(e.url) ? e.url : 'https://' + e.url;
+        a.target = '_blank'; a.rel = 'noopener noreferrer';
+        a.textContent = e.url;
+        a.style.color = 'var(--blue)';
+        s2.appendChild(a);
+        meta.appendChild(s2);
+      }
+      if (e.pass) {
+        var s3 = document.createElement('div');
+        s3.appendChild(document.createTextNode('密码：'));
+        var sp = document.createElement('code');
+        sp.className = 'pw';
+        sp.dataset.id = e.id;
+        sp.textContent = '••••••••';
+        s3.appendChild(sp);
+        var tg = document.createElement('button');
+        tg.className = 'btn sm';
+        tg.textContent = '显示';
+        tg.style.marginLeft = '6px';
+        tg.addEventListener('click', function () {
+          if (sp.textContent === '••••••••') { sp.textContent = e.pass; tg.textContent = '隐藏'; }
+          else { sp.textContent = '••••••••'; tg.textContent = '显示'; }
+        });
+        s3.appendChild(tg);
+        meta.appendChild(s3);
+      }
+      if (e.note) {
+        var s4 = document.createElement('div');
+        s4.textContent = '备注：' + e.note;
+        meta.appendChild(s4);
+      }
+      main.appendChild(meta);
+      item.appendChild(main);
+
+      var acts = document.createElement('div');
+      acts.className = 'item-acts';
+      if (e.user) acts.appendChild(mkBtn('复制账号', function () { copy(e.user, '已复制账号'); }));
+      if (e.pass) acts.appendChild(mkBtn('复制密码', function () { copy(e.pass, '已复制密码'); }));
+      acts.appendChild(mkBtn('编辑', function () { openEdit(e); }));
+      var del = mkBtn('删除', function () {
+        if (!confirm('删除「' + (e.name || '') + '」？')) return;
+        state.entries = state.entries.filter(function (x) { return x.id !== e.id; });
+        persist().then(render);
+      });
+      del.classList.add('danger');
+      acts.appendChild(del);
+      item.appendChild(acts);
+
+      list.appendChild(item);
+    });
+  }
+  function mkBtn(text, fn) {
+    var b = document.createElement('button');
+    b.className = 'btn sm';
+    b.textContent = text;
+    b.addEventListener('click', fn);
+    return b;
+  }
+  function copy(text, okText) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { msg($('vaultMsg'), okText, 'ok'); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); ta.remove();
+      msg($('vaultMsg'), okText, 'ok');
+    }
+  }
+
+  // ---------- 持久化 ----------
+  function persist() {
+    return encryptEntries(state.key, state.entries).then(function (r) {
+      var b = getBlob() || {};
+      b.v = 1; b.kdf = 'PBKDF2-SHA256'; b.iter = KDF_ITER;
+      b.iv = b64(r.iv); b.ct = b64(r.ct);
+      saveBlob(b);
+    });
+  }
+
+  // ---------- 新增 / 编辑 ----------
+  function openEdit(entry) {
+    state.editingId = entry ? entry.id : null;
+    $('editTitle').textContent = entry ? '编辑条目' : '添加条目';
+    $('fName').value = entry ? (entry.name || '') : '';
+    $('fUrl').value = entry ? (entry.url || '') : '';
+    $('fUser').value = entry ? (entry.user || '') : '';
+    $('fPass').value = entry ? (entry.pass || '') : '';
+    $('fPass').type = 'password';
+    $('fPassToggle').textContent = '显示';
+    $('fNote').value = entry ? (entry.note || '') : '';
+    msg($('editMsg'), '');
+    $('editDlg').showModal();
+    $('fName').focus();
+  }
+  $('addBtn').addEventListener('click', function () { openEdit(null); });
+  $('fPassToggle').addEventListener('click', function () {
+    var f = $('fPass');
+    f.type = f.type === 'password' ? 'text' : 'password';
+    $('fPassToggle').textContent = f.type === 'password' ? '显示' : '隐藏';
+  });
+  $('editSave').addEventListener('click', function () {
+    var name = $('fName').value.trim();
+    if (!name) return msg($('editMsg'), '名称必填', 'err');
+    var data = {
+      id: state.editingId || uid(),
+      name: name,
+      url: $('fUrl').value.trim(),
+      user: $('fUser').value.trim(),
+      pass: $('fPass').value,
+      note: $('fNote').value.trim(),
+      updatedAt: new Date().toISOString()
+    };
+    if (state.editingId) {
+      state.entries = state.entries.map(function (e) { return e.id === state.editingId ? data : e; });
+    } else {
+      state.entries.unshift(data);
+    }
+    persist().then(function () {
+      $('editDlg').close();
+      render();
+      msg($('vaultMsg'), '已保存', 'ok');
+      touch();
+    });
+  });
+
+  // ---------- 修改主密码 ----------
+  $('changePwBtn').addEventListener('click', function () {
+    $('oldPw').value = ''; $('newPw').value = ''; $('newPw2').value = '';
+    msg($('pwMsg'), '');
+    $('pwDlg').showModal();
+  });
+  $('pwSave').addEventListener('click', function () {
+    var oldPw = $('oldPw').value, n1 = $('newPw').value, n2 = $('newPw2').value;
+    if (n1.length < 8) return msg($('pwMsg'), '新主密码至少 8 位', 'err');
+    if (n1 !== n2) return msg($('pwMsg'), '两次输入不一致', 'err');
+    var blob = getBlob();
+    deriveKey(oldPw, ub64(blob.salt)).then(function (oldKey) {
+      return decryptBlob(blob, oldKey);
+    }).then(function () {
+      var salt = rand(16);
+      return deriveKey(n1, salt).then(function (newKey) {
+        return encryptEntries(newKey, state.entries).then(function (r) {
+          saveBlob({ v: 1, kdf: 'PBKDF2-SHA256', iter: KDF_ITER, salt: b64(salt), iv: b64(r.iv), ct: b64(r.ct) });
+          state.key = newKey;
+          $('pwDlg').close();
+          msg($('vaultMsg'), '主密码已修改', 'ok');
+          touch();
+        });
+      });
+    }).catch(function () { msg($('pwMsg'), '当前主密码不对', 'err'); });
+  });
+
+  // ---------- 导出 / 导入 ----------
+  $('exportBtn').addEventListener('click', function () {
+    var blob = getBlob();
+    if (!blob) return;
+    var out = { type: 'sd-vault-backup', v: 1, exportedAt: new Date().toISOString(), blob: blob };
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' }));
+    a.download = 'vault-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+  $('importBtn').addEventListener('click', function () { $('importFile').click(); });
+  $('importFile').addEventListener('change', function (e) {
+    var f = e.target.files[0];
+    if (!f) return;
+    var fr = new FileReader();
+    fr.onload = function () {
+      try {
+        var data = JSON.parse(fr.result);
+        var blob = data.blob || data;
+        if (!blob || !blob.salt || !blob.ct || !blob.iv) throw new Error('bad');
+        if (!confirm('导入会覆盖当前本机密码库（需用备份的主密码解锁）。继续？')) return;
+        saveBlob(blob);
+        state.key = null; state.entries = [];
+        show('lock');
+        msg($('lockMsg'), '已导入备份，请输入备份的主密码解锁', 'ok');
+      } catch (err) {
+        msg($('vaultMsg'), '备份文件格式不对', 'err');
+      }
+    };
+    fr.readAsText(f);
+    e.target.value = '';
+  });
+
+  // ---------- 事件 ----------
+  $('search').addEventListener('input', render);
+  document.addEventListener('mousemove', touch);
+  document.addEventListener('keydown', touch);
+  document.querySelectorAll('[data-close]').forEach(function (b) {
+    b.addEventListener('click', function () { $(b.dataset.close).close(); });
+  });
+})();
+</script>
+</body>
+</html>
