@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="color-scheme" content="light">
-<title>同步看板 · Sync Dashboard</title>
+<title>同步看板 · Sync Dashboard · 登录</title>
 <style>
   :root{
     --bg:#eef1f6; --card:#fff; --line:#e2e7ef; --ink:#111721; --ink2:#414b5a;
@@ -126,358 +126,90 @@
   .note-ft{display:flex;align-items:center;gap:6px;margin-top:auto}
   .note-go{margin-left:auto;font-size:12.5px;color:var(--blue)}
 
+
+  .gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+  .gate-card{background:#fff;border:1px solid #e2e7ef;border-radius:14px;padding:28px 30px;
+    width:min(400px,100%);box-shadow:0 10px 30px rgba(15,23,42,.06)}
+  .gate-card h1{margin:0 0 4px;font-size:21px}
+  .gate-sub{margin:0 0 18px;color:#6a7686;font-size:12.5px}
+  .gate-card input{width:100%;border:1px solid #e2e7ef;border-radius:8px;padding:10px 12px;
+    font:inherit;font-size:14px;outline:none;box-sizing:border-box}
+  .gate-card input:focus{border-color:#9bbcf0;box-shadow:0 0 0 3px rgba(18,87,201,.12)}
+  .gate-btn{appearance:none;border:0;background:#1257c9;color:#fff;border-radius:8px;
+    padding:10px 18px;font:inherit;font-size:14px;cursor:pointer;margin-top:12px;width:100%}
+  .gate-btn:hover{background:#0f4bb0}
+  .gate-btn:disabled{opacity:.6;cursor:default}
+  .gate-msg{min-height:18px;font-size:12.5px;color:#b42318;margin-top:10px}
+  .hidden{display:none!important}
+
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <div class="top-main">
+<div id="gate" class="gate">
+  <div class="gate-card">
     <h1>同步看板</h1>
-    <p class="sub">服务器 · 站点 · 代码仓库 · 最后检查 2026-12-13 16:30</p>
-    <div class="stats">
-      <span class="stat"><b>8</b>在线服务</span>
-      <span class="stat"><b>1</b>台服务器</span>
-      <span class="stat"><b>16</b>个仓库</span>
-      <span class="stat"><b>0</b>项待确认</span>
-    </div>
-      </div>
-    <div class="top-srv">
-      <article class="srv">
-              <div class="srv-hd"><h3>服务器 S</h3><span class="badge"><i class="dot on"></i>运行中</span></div>
-              <p class="srv-ip">39.106.132.161</p>
-              <p class="srv-spec">2 核 1.6G · Ubuntu 24.04 · 40G</p>
-              <p class="srv-role">OpenList · 客户端镜像 · 多站点托管</p>
-            </article>
-    </div>
-  </header>
-
-    <div class="tabs" id="topTabs">
-    <button class="tab active" data-top="all">全部</button>
-    <button class="tab" data-top="svc">在线服务 <b>8</b></button>
-    <button class="tab" data-top="repo">代码仓库 <b>17</b></button>
-    <button class="tab" data-top="notes">经验 <b>1</b></button>
-    <button class="tab" data-top="acc">账号 <b>2</b></button>
+    <p class="gate-sub">内容已加密，请输入访问密码</p>
+    <input id="gatePw" type="password" placeholder="访问密码" autocomplete="current-password">
+    <button id="gateBtn" class="gate-btn">进入</button>
+    <div id="gateMsg" class="gate-msg"></div>
   </div>
-
-
-<section class="sec" id="sec-svc">
-<h2>在线服务</h2>
-  <div class="grid">
-
-      <article class="svc">
-        <div class="svc-hd">
-          <h3>全知资源库 · 客户端下载</h3>
-          <span class="badge"><i class="dot on"></i>在线</span>
-        </div>
-        <p class="svc-desc">Windows x64 · 解压即用 · 105.7 MB · 20261213 版</p>
-        <div class="svc-ft">
-          <code>S:5244</code>
-          <span class="acts"><a class="open" href="http://39.106.132.161:5244/shelf/dl/" target="_blank" rel="noopener">打开</a><a class="open alt" href="http://39.106.132.161:5244/shelf/dl/quanzhi-ziku-20261213.zip" target="_blank" rel="noopener">直链下载</a></span>
-        </div>
-      </article>
-
-<article class="svc">
-        <div class="svc-hd">
-          <h3>全知资源管理系统</h3>
-          <span class="badge"><i class="dot on"></i>在线</span>
-        </div>
-        <p class="svc-desc">网盘聚合 · 百度/夸克/115/123 · 在线播放</p>
-        <div class="svc-ft">
-          <code>S:28180</code>
-          <a class="open" href="http://39.106.132.161:28180" target="_blank" rel="noopener">打开</a>
-        </div>
-      </article>
-
-<article class="svc">
-        <div class="svc-hd">
-          <h3>易撰 · 公众号内容库</h3>
-          <span class="badge"><i class="dot on"></i>在线</span>
-        </div>
-        <p class="svc-desc">公众号月库 · 资源页 · 全文检索</p>
-        <div class="svc-ft">
-          <code>S:80</code>
-          <a class="open" href="http://39.106.132.161/" target="_blank" rel="noopener">打开</a>
-        </div>
-      </article>
-
-<article class="svc">
-        <div class="svc-hd">
-          <h3>闲鱼自动回复 · 后台</h3>
-          <span class="badge"><i class="dot on"></i>在线</span>
-        </div>
-        <p class="svc-desc">订单中枢 · 自动回复 · 商品管理</p>
-        <div class="svc-ft">
-          <code>S:20790</code>
-          <a class="open" href="http://39.106.132.161:20790" target="_blank" rel="noopener">打开</a>
-        </div>
-      </article>
-
-<article class="svc">
-        <div class="svc-hd">
-          <h3>AIWriteX 智能创作</h3>
-          <span class="badge"><i class="dot on"></i>在线</span>
-        </div>
-        <p class="svc-desc">选题 → 成稿 → 去 AI 味 → 发布流水线</p>
-        <div class="svc-ft">
-          <code>S:28097</code>
-          <a class="open" href="http://39.106.132.161:28097" target="_blank" rel="noopener">打开</a>
-        </div>
-      </article>
-
-<article class="svc">
-        <div class="svc-hd">
-          <h3>WorkBuddy2API</h3>
-          <span class="badge"><i class="dot on"></i>在线</span>
-        </div>
-        <p class="svc-desc">账号池调度 · OpenAI 兼容网关 · 用量统计</p>
-        <div class="svc-ft">
-          <code>S:28098</code>
-          <a class="open" href="http://39.106.132.161:28098" target="_blank" rel="noopener">打开</a>
-        </div>
-      </article>
-
-<article class="svc">
-        <div class="svc-hd">
-          <h3>0168 站点</h3>
-          <span class="badge"><i class="dot on"></i>在线</span>
-        </div>
-        <p class="svc-desc">香港机 · Cloudflare 代理回源</p>
-        <div class="svc-ft">
-          <code>C:443</code>
-          <a class="open" href="https://www.0168.cn" target="_blank" rel="noopener">打开</a>
-        </div>
-      </article>
-
-      <article class="svc">
-        <div class="svc-hd">
-          <h3>梦奈主站</h3>
-          <span class="badge"><i class="dot on"></i>在线</span>
-        </div>
-        <p class="svc-desc">虚拟主机 · JustNews 主题</p>
-        <div class="svc-ft">
-          <code>D:80</code>
-          <a class="open" href="http://hk.pk526.com" target="_blank" rel="noopener">打开</a>
-        </div>
-      </article>
-  </div>
-
-  </section>
-
-<section class="sec" id="sec-repo">
-  <h2>代码仓库</h2>
-  <p class="secnote">GitCode 15 个 · GitHub 2 个 · 推送时间与仓库大小为 2026-12-14 12:50 实测</p>
-  <div class="tabs" id="repoTabs">
-    <button class="tab active" data-cat="all">全部 <b>17</b></button>
-    <button class="tab" data-cat="server">服务端 <b>7</b></button>
-    <button class="tab" data-cat="data">数据与备份 <b>5</b></button>
-    <button class="tab" data-cat="tool">工具脚本 <b>2</b></button>
-    <button class="tab" data-cat="code">源码与文档 <b>3</b></button>
-  </div>
-  <div class="grid repos-grid">
-
-    <article class="repo" data-cat="data">
-      <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/workbuddy-archiveworkbuddy-archive" target="_blank" rel="noopener">对话归档</a></h3><em class="vis priv">私有</em></div>
-      <p class="repo-desc">WorkBuddy 全部历史对话</p>
-      <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">11-01 22:56</span><span class="chip">76.2 MB</span></div>
-    </article>
-
-    <article class="repo" data-cat="data">
-      <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/obsidian-notes" target="_blank" rel="noopener">笔记镜像</a></h3><em class="vis priv">私有</em></div>
-      <p class="repo-desc">Obsidian 核心笔记备份</p>
-      <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">11-03 19:04</span><span class="chip">5.4 MB</span></div>
-    </article>
-
-    <article class="repo" data-cat="code">
-      <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/sync-dashboard" target="_blank" rel="noopener">看板源码</a></h3><em class="vis priv">私有</em></div>
-      <p class="repo-desc">本页面自身的源码</p>
-      <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">12-08 12:50</span><span class="chip">12.7 MB</span></div>
-    </article>
-
-    <article class="repo" data-cat="server">
-      <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/server-deploy" target="_blank" rel="noopener">一键部署总控</a></h3><em class="vis priv">私有</em></div>
-      <p class="repo-desc">一条命令拉起全部站点</p>
-      <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">11-01 23:05</span><span class="chip">33 KB</span></div>
-    </article>
-
-    <article class="repo" data-cat="server">
-      <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/xianyu-system" target="_blank" rel="noopener">闲鱼自动回复系统</a></h3><em class="vis priv">私有</em></div>
-      <p class="repo-desc">订单中枢 + 管家 · 73 张表</p>
-      <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">12-08 12:50</span><span class="chip">2.31 GB</span></div>
-    </article>
-
-    <article class="repo" data-cat="server">
-      <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/mediacrawler" target="_blank" rel="noopener">采集中心</a></h3><em class="vis priv">私有</em></div>
-      <p class="repo-desc">多平台内容采集 + WebUI</p>
-      <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">11-21 16:40</span><span class="chip">1.2 MB</span></div>
-    </article>
-
-    <article class="repo" data-cat="server">
-      <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/wb2api" target="_blank" rel="noopener">模型接口站</a></h3><em class="vis priv">私有</em></div>
-      <p class="repo-desc">账号池调度 + OpenAI 兼容网关</p>
-      <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">12-12 22:43</span><span class="chip">78.9 MB</span></div>
-    </article>
-
-    <article class="repo" data-cat="server">
-      <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/openlist" target="_blank" rel="noopener">网络文件柜</a></h3><em class="vis priv">私有</em></div>
-      <p class="repo-desc">配置 + SQLite 数据</p>
-      <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">12-08 12:50</span><span class="chip">62.6 MB</span></div>
-    </article>
-
-    <article class="repo" data-cat="server">
-      <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/wb-switch" target="_blank" rel="noopener">账号切换台</a></h3><em class="vis priv">私有</em></div>
-      <p class="repo-desc">多账号切换 WebUI</p>
-      <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">12-06 16:30</span><span class="chip">156 KB</span></div>
-    </article>
-
-    <article class="repo" data-cat="server">
-      <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/dsh-our-free-model" target="_blank" rel="noopener">免费模型网关</a></h3><em class="vis priv">私有</em></div>
-      <p class="repo-desc">模型聚合与请求转发</p>
-      <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">11-01 23:37</span><span class="chip">12.5 MB</span></div>
-    </article>
-
-    <article class="repo" data-cat="tool">
-      <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/shitou-bot" target="_blank" rel="noopener">自动下注器</a></h3><em class="vis priv">私有</em></div>
-      <p class="repo-desc">石头岛下注脚本 · 无网页</p>
-      <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">11-01 23:37</span><span class="chip">46 KB</span></div>
-    </article>
-
-    <article class="repo" data-cat="tool">
-      <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/odds" target="_blank" rel="noopener">赔率统计</a></h3><em class="vis priv">私有</em></div>
-      <p class="repo-desc">从进程内存完整还原</p>
-      <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">11-01 23:04</span><span class="chip">31 KB</span></div>
-    </article>
-
-    <article class="repo" data-cat="data">
-      <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/server-a-code" target="_blank" rel="noopener">A 机整体备份</a></h3><em class="vis priv">私有</em></div>
-      <p class="repo-desc">旧版：服务器 A 全站打包</p>
-      <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">11-03 12:30</span><span class="chip">24.0 MB</span></div>
-    </article>
-
-    <article class="repo" data-cat="data">
-      <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/server-b-code" target="_blank" rel="noopener">B 机整体备份</a></h3><em class="vis priv">私有</em></div>
-      <p class="repo-desc">旧版：服务器 B 全站打包</p>
-      <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">11-01 20:43</span><span class="chip">12.4 MB</span></div>
-    </article>
-
-    <article class="repo" data-cat="code">
-      <div class="repo-hd"><h3><a href="https://gitcode.com/chaoshen59/qwq-skills" target="_blank" rel="noopener">技能库镜像</a></h3><em class="vis priv">私有</em></div>
-      <p class="repo-desc">1163 个技能目录 · 1203 个 SKILL.md</p>
-      <div class="repo-meta"><span class="chip plat">GitCode</span><span class="chip">12-10 12:31</span><span class="chip">55.6 MB</span></div>
-    </article>
-
-    <article class="repo" data-cat="code">
-      <div class="repo-hd"><h3><a href="https://github.com/wangxsboss/sync-dashboard" target="_blank" rel="noopener">看板源码</a></h3><em class="vis pub">公开</em></div>
-      <p class="repo-desc">本页面的 GitHub Pages 源</p>
-      <div class="repo-meta"><span class="chip plat gh">GitHub</span><span class="chip">12-14 12:49</span><span class="chip">227 KB</span></div>
-    </article>
-
-    <article class="repo" data-cat="data">
-      <div class="repo-hd"><h3><a href="https://github.com/wangxsboss/workbuddy-archive" target="_blank" rel="noopener">对话归档</a></h3><em class="vis priv">私有</em></div>
-      <p class="repo-desc">WorkBuddy 全部历史对话</p>
-      <div class="repo-meta"><span class="chip plat gh">GitHub</span><span class="chip">11-27 16:02</span><span class="chip">54.5 MB</span></div>
-    </article>
-
-  </div>
-
-  <p class="repo-note">Pages 站点：
-    <a href="https://wangxsboss.github.io/sync-dashboard/" target="_blank" rel="noopener">
-      wangxsboss.github.io/sync-dashboard</a>
-  </p>
-
-</section>
-
-<section class="sec" id="sec-notes">
-<h2>经验</h2>
-  <p class="secnote">踩过的坑、验证过的方法 · 点卡片直接打开</p>
-  <div class="grid">
-
-    <a class="note-card" href="codex-zh.html">
-      <div class="note-hd">
-        <h3>Codex 官方汉化 · 一行配置</h3>
-        <span class="badge"><i class="dot on"></i>已核对</span>
-      </div>
-      <p class="note-desc">26.1209.5187.0 · localeOverride 判定逻辑 · 版本/文件对照 · 三种失效自查</p>
-      <div class="note-ft">
-        <span class="chip">汉化</span>
-        <span class="chip">2026-12-14</span>
-        <span class="note-go">打开 →</span>
-      </div>
-    </a>
-
-  </div>
-</section>
-
-<section class="sec" id="sec-acc">
-<h2>账号</h2>
-  <p class="secnote">推送 / 接口账号集中记录 · 点卡片查看</p>
-  <div class="grid">
-
-    <a class="note-card" href="accounts.html">
-      <div class="note-hd">
-        <h3>账号备份 · GitHub / GitCode</h3>
-        <span class="badge"><i class="dot on"></i>已核对</span>
-      </div>
-      <p class="note-desc">推送账号 wangxsboss · 权限、状态、存放位置 · 完整 token 不入库</p>
-      <div class="note-ft">
-        <span class="chip">账号</span>
-        <span class="chip">2026-12-14</span>
-        <span class="note-go">打开 →</span>
-      </div>
-    </a>
-
-    <a class="note-card" href="vault.html">
-      <div class="note-hd">
-        <h3>密码库 · 本地加密</h3>
-        <span class="badge"><i class="dot on"></i>可用</span>
-      </div>
-      <p class="note-desc">主密码解锁 · AES-256-GCM 浏览器内加密 · 密码 / token 存本机 localStorage · 支持加密备份导出</p>
-      <div class="note-ft">
-        <span class="chip">密码</span>
-        <span class="chip">2026-12-15</span>
-        <span class="note-go">打开 →</span>
-      </div>
-    </a>
-
-  </div>
-</section>
-
-<footer>
-    本页面为静态公开页，<b>不含任何账号、口令或 token</b>。凭据保存在本机
-    <code>D:\AccountVault\</code>，不入库、不上传。<br>
-    2026-12-03 已移除历史版本中内嵌的全部凭据并重写提交历史；如发现异常入口请以本页为准。
-  </footer>
 </div>
+<div id="app" class="hidden"></div>
+<script id="payload" type="application/json">{"v":1,"kdf":"PBKDF2-SHA256","iter":250000,"salt":"a9Cgdn00kLBYt2QkmvD8dg==","iv":"rwyCi8L93Knnqxtg","ct":"2xSV8Y/82BXBiMX5kLz51KSlJ99o9cyoUpwu1pNz9qyv94MgzHWoLxsGUD9O9Qd99fgM8XYyWXXmVtoSST3+o98fnNIgUJZ9FbOGeNjqEPp8vwipg3REwGb+wgdCXQ1porxbPk60B+l3kR2b/HS7TPvDguUQW75QfkaAxXYcqpSMdV87OUIbRJufhtID1lWbhyisbV8gJ4LFYVn9Afgqcg9mtA2l3RBJ6KQyFDWgAm2QM0iHrTo8tGk5B+0OffzoNQc3wtULeOKwO0Fe5mrYHkGlS90p7Ehi2e78oA9TT3rh6S+NSl/gSwoFnF2SveRNZ8+sp7N4tTixJZzrlyk+pA3L44skSYNqsr0Unygq17wX9a51Y66kCG+iMKQscjBxIbtv62qGhVFA0TSv30QR0FqsTdG0ZoO6+2KSk54P7Ivzw/IFyBpowWn6y0E0XqZzAV3D7k1BQ4CQBBZoUoYU/23ejrvQrI+xFLuFnMoIXpVZbFMalLYpjxCuw4M85abhgFVVskbH3ri4rgKKssvMLN1EPz3RTEuNEv/U98JEXfiHqHeu/bLxqg8ergpdFlgOZbMik0cHHcjh5GAgZJt+4NFAH59pKmBvtN2co2FoKpflWZjphdS2qC1i1qvWUmM0ILR3UvML9+vMcYv/CSxRH+Z9V1XdbL1UivyXC3DDP0UEKLhLNiMS3wEjVbwgVBDONCNMg1sBuLPOhXHESUIAuNF6dQi3ycY6R2VDNEZZK+XNUaI74BinYWYofp+X9TNDcjWmt6dU5FULrJBOS0U503pCsDINA74LSJuaHUTlIqV0qaHS4HQSF8XRyzHnDuxFueDviFu91xdwryuYJb7OEtnBDADjeTM8G3mit6UJe58QLgiADMThCNza+DqEMfjhpiyUB0AgKxqx0CEPP/7ckf/nYXyhj5lKf7MovOF4Zyv7kH7tNMQ5Q2pnsTlYY5QHjm4j0iBdviFohaG+06JMFzeabX8mR5VXgZW0ONnMBFFdG+c+htjGQLE1DWMFcJYvMpVntEsI+dWfQY7xtydBkslwAp+42BpOF+yU+r7nyHTgN3ivst3EoF06yuPRzxvYKFxeXi7VMFELOW1o6vtj9NycTvqko2SJWbDR+3IK2n3UzP33MFylmrJl6v5rPwAidBHR1KmT+lbJj3foNG5VdWnmciTyc31Qyc1dnnioOT6qb4vZ/tMr27xuexmmt7EkgvcbLHSB+tjKXQlH0hO1/EUZ+D3v9PSowYXFL+laXJjZFb7dwxOUeiJDCHBXOx+R9bQ4iaZfd12OpvjY+zoZe6zojmeLiY2Qif895KruZ4IIBvufmFP6U+PnYNVlWKjtNyEQnPkoeGAK9m5Gipe0fssExYWbdoH5Qx5FvivQsqYYP0W/NqzLcXi/pYvqznjG1dafUXO+0TuDAnJ57AqoTGKY8Vp0WJE6cAHDwtjCWWq0UgjGYE6XDNR0hh7jhixJQ5Iagf8YnWEpLkNgrkfn8zV8Yl83Q4I87cLzXTKknbHSHJ0X0Ijq5Sog72owbqQidpNtukYlpHjJnYC2DY7Zzk8hH0CWwPBBpIc10QVRLg2FwY65LKKZrQjy2Jvo0GQkaSYQoZidzIGUZ7Ov915cWpUK0LADwf4HaNsRcmooj1/9Kn2TyPZbLIM4OW3cU/2sPAdEP0Tcuujte4AWCgpfk4N0SeLUoNxueV9C5dNI+xT2v4TCxbdWKyK2XYnbwCyA29CQcZINOpjooTyoty0J9mM/pKssCSFUU2sCJbrVT/b/f227EoFcssWTV+5KUUzoaDRjM5AV64fmcpHzKUiHfUsu6hRJyBer4dDpPmw+iDQMst9coEHIm2F51YQIq+AqS44+kSoZyC4RgJ2/PTqTIot9SmtRjtacO8BuiVobr7LFfWr75U11RIej2bBMBL1MdNOrJNxJmCEtuz+VqQtdDYzRAPEK1ToKG2qJRRtqty72Dtj1+c8clLgsbeEFQGXAO9cAa4e3uQ0EH2DYfvBIt49OTTakcyv1balTrWPfDgevPj16lzy/ptBiekjITefsVn+3X2gD17afStv4KWRgVo0+LC4RezUotLncnALiYPbMcV0td2o91ee3J+EZTWsR2fkGQrtV/UtE7vheXm8vQMGRGOYKMlKfimuAa9F5XYwAU4VAd+sWUXrSEXz3Dr+OhT25hf+hyi7wU0Oy6OzFgnLOYSkQmmDYp5tUjipKqglf0sydZM67GOzK2LZ4hXbxnFguFlHPnBrutVk6bV0+vl7a2yFrCEBDFEkZrZdWScRCRBKJzYtSOdCbexKuHvcTOXT/MT4wMi7AuVY4w+/wD0GntUvi66GNtpu/ctBfCyb4o7gaWUbBq1Z91wI1Ky+Ig1YddCj+HN2bHTAVTHBQS12L2Slr/rVvS7QHLAmmb2FqNpHevAKkbj7GjrfHC7DZ7hr9Rjz2B8juDzZBDfFaqIhpq4dKozCNu2GV8K9GVC6qJggtaXVWBiI+2ARhKKHc4Zuhxc3ygNp8LjBcZtbLmgaICKSq2SZKfnLhZ+13p4NpbJkgicIHrwtllBs2VR7ysFktCmXRrMvycnaJt1Raf+BBli3q1ulGauYmxzq8jqFXALKskf5h4+ZDSabqlr2GDVZs3tWpldap/85M2tpNTY0N0sksnfhyYT6L47L3GbLeXGrHLjaovTZJAgSfBgMSLfh6BCj/sETHiY3LUilO3A/H/yEYBYrpZkuEezv9APBKXGLnKBuG/pr2BHdWI2oseQjBcRllsjwj7YCRnHxF7UC4cP6U1FXjA8uiEzTSHPcStuamtnh24EKPjvGk9qQjQPm2yDoJQG0nhmLt0RFWJWM5fWSR20MYVmM1k1QCamaA3bLgEQ7H822GKCvUw1W9W4LHxjqL6HHJ292KaIVGcxxS1bseC8Gtp0+faXLas7dfVFb2B6spMDNdyM51ZLyjkjwD+4J5iUCHTDc1y98JkZixvc92CMLWQ/NAMxbxFA4XToiBO/rCLi8V2A/TVQ4iuc2yFebqk9BDl86YLi9t7jnu0xp6y2CWMwO2KE9CFHWHPXocQtzPS8HOo28GTfIkrD8mep4GkNE7cty5gpklBy5HMInZV8E0YTXohTl9dPVH6wGkVkNNjNhuctxLdt6LeRmv05xMBM0/mNx5ZC+fKsZXm3vMWGaREUFd8U6mWgHmKiR9oyKAJ86Q9ZMdjPaADI8/gpuMv+Zh+q2fBmNtskXUbRNuSZsgUMxMOwSCYSAMVdCFl3LDk3QFPRs8U4G7KO2S5UQqhfQ2mNTWgzZebGgUAIW4t5xuutzlku3GLe1AzOGLrIadkC1xlnyN4/u4spB53LNtY3Oy8cCDedNYa6hCJBeNK6sNosIgg9ryaMtWghg5qycfJ7ReugF5yiACV2N7or1kElZIyZ3M9+7IugwtV2PCYUgbviFjY0RcXcC6wYB/EK9Mp1utXwkC1SM231q41IXeTKQcwA3XCAc4746+0z4Uf28nz3IHEKeboJ7+j16vtFwVYC7k5XgK3UHT83vT6amLMaZFFZFF3DPY2Mv8y+LypQGx9y3cu0HEHnoILgm5eIAgUHtZxw9YjA6aeMxDQmxo9hhrP/VjVj94PsFXY+EXYY7LWcoGQSdyjIMtYcQWyi5e99r+XCn1KGuTCEw0X3JxNuw4w8D+7Xu0BT2OXktXSJlmLQyD3S4ixVr1txMiKdill/YNBr3W6GP3rEhNU43nHVE5VAEPtdpgU9QxiGPTc/0azWSP+FVFvqllE3nbuDJyNftPIrXVkB4dTaSXwOy9Hy19OUhvBzNAV4IvTPC3qf+uoabNuEYt5ohv5XdkNgcTOnCzBcgv7ZRsrvbyUB0LELorN1y76EL1yDVsULLuOTH0SdKU9rpEiRgormGP7azrvL6gfmGF9SW7KU8KYyWakMQaKfdOU2IOW/GCNVWrPubKBWWBdBjQlHpgU1eBtCE1NSb48jiadG/V0L3JIAX1i852dOXq2MaWrdIECYW+DdjsewaAPWNJa4IjhotBqQMDQ+yc9cVOZf6mmcfrLlT9mnoiect35yWl3Mv7f1AO2Ymr3ZHqBsEfQfzzcfRFnvBm5AGwtsB4//hFj91zz/nEzSPcP5Yc/mUw48srk2K9opvDb7YEJACBj3L5/cCIyH2yHborYkiV7AjuQH1Tk/MheboFBS4OwiwAW1zyjYCNjO6dy70DGwNYgBpDbO0iFHPn4FkdKl4tKUmerTlKMLLYpmALMDy0zFdVYwv79WqFSiVYVnP3eYSni30Qb+st6KFMKOCL2VmxanvtK68WtDu8zJvRK1sHQQxsVIgjRsc8mfXP7zBU+B9vluHxIgXllqm2vC6DOvq+RS2SRyccKcHadw6OXw6pBlUGsk8w/j2bVJJvigdEb3465hsl/8vS91iqCY2U2qOhYEFnYa1LrLAhRgsFJax/jH5YkWNhmBsyx8CFJNsWk4jfCnpMt0vx1qLmq6PjqODT7eQ6POUPTVjRBWKr8qdlFvvOdLr/akz7exPD/O3guu7s3nDpOG2pU1Yy/aZ+acxEwB1ElESRJK7L4R2IYmnJdM51Z4wQOolk2bbnXJm/7jfc0ZGKCsLeR0lU+C0Ky8Hvu/NOnughJQ02ZMA6vwsvsYaQg/AU1Zi/GBIdxrXOZeLt+RpALwpovmvi3yaFwtmwYXYWO9sgexT4utmc9uYvJQ5+oy0VxS979gyiQbo6X5ZMczNb6pF77s+oBWDNHftgM3GSoE85pwuuLqBEeILkHw1Ewhcn/xaNT5L5854o8b+xOVg8yTwRZlnozACGPXituhdyqSFDgpvQguZci0ULxdRICWDjViys7suJYy1fLw4Mo12I44cQd3NAqwD5A7RHaSnH0VZugkqoliM4bpnykB78DQjmvoKwNHPTFB8CRCwKcSFJ4OzUWIglqqXdwIOsz64UGIY2yx+InpDNW07cLAe5aynvTGJ/5hBtfMgEAX83sOY2W2JuL+jtyRDnVsRAv1nj6LJ8unFnJGI0Pyb5JxlbrXw5Mpw5L3pfzcmdwhQMN1tSdQZ6uu8W1m89t7kgvdMtH7G8NvxGihA0bh6yj5w8vHBV/t0LSQwP1ZDQTAxNYYuPx/wqCkU3vckkt2KJAY8Ab9crjPSI4/IxC+/BqqO/oqsFl7h18gHFUlOjMYXxw4Hy6TJ6OTMLuVoat9icS+MKne6mJrEsL3MTPmHlbUGkLS02W0eU9b0Jw/8uKW1l6ivrleRZQvn325NV0pc6Sht9SOz4E+/pWlY5z7UK5v5+0zwoeWJnjf7Do+AgZovTruHUyhA0eitZ99SyAF51S0G+KN1TuKSph5LSosz1rxZbfWRXRx2lrJsRWCAdB/0T10FWmZeR+SrWqrlwp3Gwjq0A9cVt5RwbXb4ENzk9xOVfYicr1ubqxt07GHWWZOwgASIipLp1rDaqsnPbzOj54aztK0bGX5WYCXoZ0jhLs+JQ7qY6YBN0QucLN58v+vgyG35p1YlkOp0or0qtEMNVHzWLb7g68YOsz8z7ALpTP4idIk5DTjJy3U5GxBCpSRQdShmrkhiuSWvbuMY0Bkdd5uGzmroblOVLxwy8y7Vpgst9XhJP2yZtdrygmyHfkcx6tMY//yN+HzNJrYijm9yh42yxXiyjWn7BH84TzCBUOL1V1ABV5WfDq8h/0wrzDTVAh+HBZjtQOHt7Jd0RWRCvHWpzeaDdGd4QmIHZnrAYIyrXV+HfOy1aSuccA/VGoUwP1HGlVUA6rC3XTaQdC1eRitSEpV1Mi6EXgHHyvseZIXt9WW+kFcEiaBilO+JjBU/2pC8dTYJcXV6QyC+2jhUMyvPBh/a8/0rnzzMzEnq35KNKO9IupZ9zbWzmolR6b0Zt8RPl+dVq7IJpAey8FgxeQV0PSHqZRfL7faWTcea/9hwi6BuV6nE8PP5dq5Thn+njy2AHF6//erMPXw19QYN1+cBk4Zvhig/ejAUMGkGOJhXIsb0jzSsKbmRZlweF8QWoZMaJjQEHasqGK28qs2g8g2svBNPnJWfoDO5Y5UXo1piSprR6Z4saw8tKxVz8Yt0xIfp9bzcqGP0uXebNIcum960pz2kUBSJx0pvLk8HvOx4T9iYvsk6RgPgqZv74ATSUdxcCL8AxrIgU92MlEWnXzf/WqtHf26txBzVZEuRevI9hNy12AOL5j6Tb3y7Um0x92ktlp7i07DeNHWkLa9rEa3gActcGHpyfdafFh7vt/IiL0CTcAM24Vi1rMModUMxZ6SqKym5qJvNV7LeKzF/MrKiLUgzh69ULMK/xN35qx5nauPr6bbm8LFHAe3zWyTmXRj9kEi3K3+fHQbonUUA9PusYu7ue/tYL9aU4DWh3Ajp5WWrWNApqL630cRgaFhwE6nemptn/e2EhsL2JIPEdyHP8nEZT1KNduCyRTZ9TDm0eGPtV10tI0Jmu429CjzkJqPFO4UnsIMjxIEpEj8K8+WDq7F1qUgj2GjGxp5t98WpuxQPnei1IHkACg+3d65kXQAOXmq7I0T64CPPDpqICFcJtPHZUDHBSqBFN+ZDFf/wne6EdXMnb3hDnwpKMQhf/qrSqFLOkx6ykBrda6Yzgzk4E84DAElH6pr510f25obloaBku97NPKqXxHLHduZi+mNZaBnbuD1ZnBW48u6JHOOKiiRp2q2hOabK+8Y3koGxGgEydyIj6r0x9X1aiAdt80hFA2LKCH6vSVVww3nxcehifJRVqXXF6wxlP3gj5bJAus6tsNLyFVq3hELSMBXaNGONRoqZ1XhPw0f8m9eEi5lfJ+3AtdRtrpeNLnVF8yHDllgVVAL0b/mGCaSTP1t4ryDCoP2cg9uWNYuc0ehSlF/CbT0M5D4htnLHR261aSghGCFntSZYEv7BW70WyaypurA924GzV24MGBBzeKeRN4bs+1gpmNIE/yiT6mn0gL1dIF/uuqQZFp/3yzvFJck5BH6wsue9aTm1Cyhc/DNWdt9WukF0mzxcXQFpaFjnP+ukwEO5DIT3MG+nGK6oCOHhBjiqDEEcKCvM6F73fkTjn5FOELfKr5GNCUjocEM0a5Br5yIITaX8E5kg3hHz7RLE/OvOg86aU0AgCV+EUGuh4LcJlU8B7sfpcp22XE7PM/hWVzHKMXorWaUNgcxoRaePu8MLaJUoZ3BpPjfCo4icWAqBRV3+xnuZz7js0IMp5dSbM5N/nwQinKQH5j7HKFnT0yyxwOcMWkXkz5bwqGVgFRWaZpif18y7nnXYNgb0Qz/GSupaZ2j7HH9B/6Xkm5YraVohNr9FeSEzJKMDnsvedvH6QOBRtpauX4qYxQMBNR+SK3QaaIsPyTG4g0x17L1H13zgbajc9njeGMrdtZmz5vv9ZjSbkn9r4r2qbiyDBuK5aNXfURNZl6R9JKwuJlIpbmJoUNkAHeFM2KORAHzIPPmEtLIUBqDHTK0FRPiJIaf8gIhYon9a6vpivxvVD8m/OeQvXIHldKOPMCHmgftbPMzjOJqGqGheqXBXB0ZzES9MnuQ93swUHDgNkXCjFA3ke9/DXGNj2Nl+miaxbztHIcb0eZHT61LUVydpqp0ZMpJJxjoQrLzyLIeYgquAvAB6VuVg/+JX+3CDLLkzsfopBYtD9gdTuo55o54OVyEq5uK/uEhIqCP76/ynqWGbgjvghekpJbJQKv77GFSeRBNV+ZX/YTtWu6VBdhT5Z4o7iMmzdY9dwHSl3etUD7rh1i0A0mNBJ8V9BT/LxvFhFUb9z0p8oZRV0r1atk7YlCq1PAj1r7qC9+LEk7oWicgNk4jFvZB5n/EecghTfKawgDNGFif5aK1MqvQAprRtbM6gv/AVSwq1nlm3JGTltkrtsVFS7EfuHRjmchKELiA1LoE7UOTHcrBDShnFkhMCvgdVP+7FIBmEDiuWFrVF0ZvN+2BfQscg/2EPrnBqDuo/ERf6AB096V/6eXfxSIOaoJSot4kjudLgEvC68gQoVZpHdRob4Dl8li8rM3vuSWbFcSEB9dmgLHFZpZ2h+OlPAn1p33g7JIl0mV8XuTnrfAqio5sshwPurfWF5d87acpX3GNGw6evtVWAQLXRWCfyQ6eDGdkWk6jJVZiVLC1Qoy8NQ72brgs855UAtX3ovAVcfI0WJDtYg3iRq9PrV0YZ/XOqb7T2hngIn8RZW2vqk9ngFFaEBql8qCrkYFMM0SEu7OgvxgFl9akgSb+QGVmzhI6Av4yzhuVXMQa7P58KBKRgywvbMJS6DPSA0rbwZ5yjgF2oZBakW1fR4Q3BbsllA7673ZMZ0YfrGQYapQf+lhrs2Zi4OLYwxn6MoUubfqS0mgx3xz/KhVvN3u9fu0n0OivOyjeGHhIbO9sZ1rYqK02HnpZJN9B00IM6Eu1mVGgcYnpBgftGhF3jGUVWZuC1vM58zgqtZDuGGcfDLZ2vcqkPXK/bDpNU91rPz4V4S4dt/jjsW0T9cF0+Lgcm+9gpE6W+QxSe7bagStg4R/QXLSrRAxU4hWyiycf0expeg6tvqkPN204vvo4eGUjFPrx9lxVjAWyiq4vgXyI+6kawoW3GcbB6l+QtlHy8H0YXDjSWvxiqKE3vfbkY64K+BmxIt1e2Uxqgwrwufwv6FTGi+WXyD0MJwr8db9MD/qUJOVa0K4fBU37A/xtjclFvoVKAYB6atYvVmstxP2j+naQi4q13HiZpQdIXOqG625VbMtcTexnuHEmxTv0aO0ZxfU6C90K5kb/dTeGIfjnM1KzoEMIRFpDASJyI6eKJVO9jduJTcir88cCfL58JcgH42jwIYHnN8vPfPaaJoNYmnjC3Y0sCAV+Auwaw5jpewujBUjLcGw4RE0aVvnDbS3ciQqoBhBzFxNjEOwnP057Srre8tCiZz490DyayqOorexeCDgbkIWAWgVEcTQa7WSjq9CEv+G8jcpwnxfOr+UDfeN3rntRPzGeGeKDjr255/c73LSYE8MG4b+Uy8tNyC0c/ytzuMUu/4GkACDi9c2Jwbu8j4+Il5ia0kX6kSXo25Ig+kG2R33hktNfSwbRK1w84WLT2GPcU6LA4lYaErt1+FvgQejW1jHP9OJ4UjHcR0oOdf/9o41+RaxJQgE9cOSCl08d+lFH4e4QFY+iwH4rBbq8iuombVVNZ68esv4VboNqUNTnpNStH/Qoyeox46of41J/Kb+hBTuzsUuiICphQXVxPYhnSALsiXBEhT/wLMTbq52Wt4U+OB4K8Zhqv0551vcjeMA6M9Hna3OPXxlkGmOvyJVGryJC8axxvzMjM/TZDuZp+q3CxGFB7PE+gI85bGI483f6SIN3jqf/wHD/PtKMrrBOiE8frxuW5Rs5xivq35cyTa2W2Ntt4wZDDvQQeY5dyenoPn8lGtSTkZIjPcE3z3BseIynJ6+VE0cLrWDZI410WsIeB5qvQCKSaZPgMhJxKevwv7zlM/efsXPkhHnl79EJ7viVx/XJhsJIh15A6v48tJPzyCGRqnrnXzua9m4L67eihfY7ozK6bitWPmgzt3kqDVAnmvZgGqUXC1Gb24fTg4t5SLGwmKxl+IYd2iRwTQkhP0ahYkiVOTRoEazOHglEHuHTXeYqeYXy87yTUwpa6s5ewqayxhel96sfo+rbxmsY6TpUeqNN01Ky8E/uC9qGQJA6YCeB13d0hr1iDs1YXlC4XLXJ18UoXXjI9ywSMZTY+R8Hcum0sjYREg8QoAdMHR+AW+7R3ZTVY4zWhfaGlYdkb/v3zfLfqXKRiEWiKF5WmmOZ5XIrilcTArgf/0cQRB7ZVqxvsOgQ67y/lOSeY4pYgSSQv3jaqS6gVyFERJnljwRV0a+RQOMS3YfYHLmsYcwdPv9EhFf343KclCOncI6qd/MLYtd34PXUknJOYtcReoZjwGuJfSkyNkm5+w7IHSPJ2H10v4hha3ydb5FxbRk/p4hPqD1f9GP6aJGxoYH+RX0TI3SVC1VfuqD5H60hTgecYFYiqP5oQQetsWK0tqPaJBZtBn70dAIoPuKR4fsJkE/acbkFVpKbZPe5AmruWzshWvT8sTI1196HXY/DLxssdzUDlj3MEoGDogvP0QB8EI3AC0lCgqPowGPjyQ2YBBdcNPLzeHRGVA8Jphl6Kz0VdoRxiVRBtTQx5AQys0UYlz2d744feESgeukNXfgFH/vpLNY4cXEYEVSEgSv4CUkoUv5TG14Qt+P5hcNN8OceycpuXf6p/o1Ba2xnT36CLrnr3LxPxcEYDEU7zYtli+8jvlQLYrs62CdGktcaHCpg/Ne6kdTaWfE+0tjyaZKCkOZufk7WYD6RB4Kiu7mAKKh8+OzvpGK7Wr9EBvLRSMiX8TLcJ5PzxFqr+vUlE41G41t5OQN2lvL/spDre8gbYTIOaekjHm6Zb30SRtdMkLYOEy3D7QTSloPWk5c1TUMVC9as993nasTKhw5U39ra+EDAFfoNPIWwv0H4lNiMHNPPF/NWrt1c4TPOkTWevyKFLz3VC1AzTdQSEaUrnX8srQOjgETbJFicxkDgOMmhLJzabu5Yk4u4mgxl6cR3cV3dxEteJGHhyh7RtxUswBduYEyvkzCz84VreBkcBuf2gXd1fIBBUIDpVRdJt2LQYU41NxM4xgn5MZavu8qm4Pm7Nq/e7MNKTPLwcS1AZ5zCJcpywqcE/7IzwIVbPmbMwrz++1oKKCFGApT2tNoOnrBrzePU0Tj3byr26FnW5EsoYhp8UhnFDYxN1GpLiuv8Mv6mGH2jr+k4XJljT3IGu2GN6Hf/D4usH8Yv7SFjwtUt3YlnIRUcfzfKn0nHc+Cy4rnZ0zPncVAUgAeTxfwhUiu9em4p20O+yEv7WvdOiU3fPbPB1ZEzcmrpb5DF4tmhy23vrIkncG/WZyNenWTjlUc+Q2XnnjfUi8NiHEpwIk7Bmv25VvVNF6eQG2tml726ufFG6OEV9EDvw8KAcxbMzzkxiYPKC397ooG/Cg4l5YVgSK4ohpTDZOzbphttfKduywHapty9jCIaV8wirknAKNj91xDSM2wCBulBdSm0RNOSC2jO2usrjE23nWBbNGHvpnV0RywzqxXCWEqcPgtg5WtVWjlzGfDgd67y1fm+82yNhAJ789KhVSogmaLtIMJVh/vruCUJ62DeZB9HsrsJUzOCwYVo+JJ4Z59f5pxD2yngfmLf0nAWvondYV4UrWl+O5pRaJzcYeOg9Qy2w8rv5OY/a+R/oNJjrQ9zn8BUCifieGBfBkvnjkwQRMlmm4Udbe6NCFcCXhWfJnmCztBqHNL2uoLMD7JBB2oY4GAo+oMjEbn7P9CDv/2AX4UQ1eextFi+ao2NdA6jDrIKUQrz16EniLZiLSJV96TBRrr8aaIqc/ynTDTVTqOlzNHmXGS4jPAfY3j8pxPMRMJYzpplN2mN/qmXUSYBZP17raxDeC7xsPovsdYyK3v7qbeZvKKpCPaG7KejZO4xk727dFk0K22dr03fPMY9AKV6BXjX3R5j+CVEErMZLOLfxJhZEtYhG1ceBtbeRh2sZ/ryI2S4U8Mcm6EaMVXomyJs6WzFPyYXGpJMIoK7ORfWArEjddl5aAjTyTDjPfkzb4cC3sb1jWS26i0dhwtn2bDuHACgN8y0Ab7MtBsJeo/EUciZOITLI54KgZ7St1OZHKdpuvt8r11FoOnsT+/FZBCsoyS95q7OiJfHpTq8jSThNKZQRAwvx6mGqzzmku8fvikef2CTqT/RA65sgGki0vKxU5pVOZwSFlE85PP+VUvVMZX8xJx+ov2eQPSqLPRZ5SfjDIgfDWmLXkuDY7JwivJrvKcKb/fwVcomgnd94GNUOwktXDkgKD8nQ9S6D819mzzsgwTvvo15EQBB76UWutKRb6nUAZ2qvEaoBOKzyMGMgn9l7qly4uGXKSd21hGUzHn+r/OmwIPSCnp8vpK4iMT2iPETY6ruErTH0juvttkbaIgETx+XABjs5OPucBQ8UCREtU9B5LwBNIsZn3UlPI/N7161mLApBngfOYtMt9z54M10k5Zj6U6esGojzA4CcEokXYEHIyTu3gasFXW/fRb3VNzXeBAJuUw25IvzHSmewJ/XPEzcUQPg5HK7kcMPzYyLnFGLbCW0mtT+j3TAcsvcJreUYdLeN86OtjHaxWck9fnrU27n6+UQ457qU9R/dG0ZspM9pILJjRqglhKblN7S1Vui6q2QUEGYlygHAKgMbly6nfc5a88yRjGtETuqzCVCxeIhNYqPjRewCgfE0lW5GPIMtxTRALOuMpYqL+MMalSbySSzNuX1iXI94DclMItSCj61u0kzdkehXR1B3nhKA1gtF9tSqe1aJtQz8oZxeEIPVvmbk8/d8b3ckWf0ao/j3N5s/VwRKPDZjyJWezhwMYcOrAgSUsGUeceRrSb7vVnV+hqxJQHyX17JHcFXiF6Q0acOZJdshg2trF2uJkjGRll2Va+21jOwIiUcUF39hDJgUiAMtWnP9AjhqJjELagDwBBUgU2mFgvzpQnCWAxOy0isG/MXuQ+BtcNNYSjglaAZLm/I63XjMr8rh4Oqh+60F+4avOZuBefk+TP1DbIY2P5oBp+3ou9Na/K//103rLTRrh9SCQoQQ38htB1bvQSbh7dJ0teOy5orpdm7n3LwObszdaD90k3EDAjMK3sQfqm59MLnozf3RPPiC43fOkTXU5AewZrM/MxoK5WfC9B1HtuxM+9yB7zJUeRB2d4p9wN6kACCx+7o9+ecGuBuCAKE0+OmZzVhXqi0rNLkR/Po0M4r9QnZOfzrSGQBpxzJuZGnIVg6DAmyPYWwGKEtSgKZ1HouvvIHsmEA2oJQBSz97ByLZPD6w6DjPxnb9PvAWlmjdc+2kUfP4A9ljOFkz1jjKpgZ65RDOCoUYeLmnBdfQFu4i6iMh7JXhoS99tIoA1R2tM4I1vazXwfc8T/ax7yHYxi12O31/aEiPrje2Ie1R46tKjsfbHwaCtMUjBJbE4LW0FXt1fOoYiwSmrd/bv/u9AvCRi8Q7Z6lqJmdHlFypZohGTTD2+fjp2AqXunSSEio+2HSmwE7y60FaV2wFhCkjcYGIGHYr9VUeYTc3/j3RvTXRrb5tuPsME9ogFmFsbrUy5ru8xzmLM0r48scmVrqK9jMm+1of7SsK2Yopht4upwWllFbQb45ZVXTF8GlllxUBXg6c/isBhUzsodnTSUG7nUYAFoFcwi9tjcZTBlsp3nhqVAQ5k2kiT0QKirPaklWId5gzx5PlFIKBT6Wv6sxf+EoRgerLN03tJIMFVCeDUT4uLErksMPqmnYK+od0K6CLsP0/HGSIwDJVFVlnsotwa/yd20INNx3kvw+xp7NITQoFv+nULDJv84JIDvBPBj8kj5Qd0+7Kp0IhjyN70QOfpcuKlaP1GwdHeH/U8rsca8xzvJjlAja6ZMGJb3JLNQxttzdSDXRazZRb+dcb1qqlNFY7+P8o0cpZcDWhgtlVDx8Xlu+H0dVnJCRWh1lUaFX5ArFvx2lYLjTzkVXD2ktBx3k1TZdm6sc843L+DoZ8UMejgHbHs0o1Wsc7hdqcrTBWGbAiccJKtbMtAIFNtrvnUOPPbneTBm1OkjvJEymoUL8vEQDQULSLvfH88dnXcJSZbUWMrOtLIUx/XoxOWYyOQ7CVbnPWuVAhizoM9UgzrAptKbdk68Sd5EknVEbNIFjCBWBs5vVQ+3FungBbrSXrThyON1CSm6cdyFjZ5XUFEQSCXPpIIQTTw6U0mbAzKgJZQFkwmiZxxCBh9As1xWn0EJSOKvKSl6j7Ggy1U9JM6wBExqHMsPx2Z8uNr3NOrel2fjYA1gjbP3wYFLZScpnknlbNUsHWN5TH2wYs9QdVyD/tPFOjHflrF9If8SYrSKU1ehjiMeA3JpNehxdLhD0VboqmFyrN2S7sNuydUORbcDO/joPWnES9cJ6OV808banf8mYiS+lS6BR9a0FNeL0CdWcIOwnIxjl0Ljc6S7ht9V5nS13O+7LiUdpXdmnKe9lJJgOPox5qrUng88n4pj6qIXserTzX0N+EOtaEFXvdabv68xy/VKRMiehxsnPUpraNW0KsEy9LtcYoJqNrFZoLRGfop1rRa+ey+bu+c/o/KdsP3+CA64CZx7La09k/02NmicK1xxdeW2b8G6lw5+XJcjWXLN6u9p11T2+b/ge+jP8vofP0BwJ4/5E/m+HANu4a7UxbXVJCx4jkQ4CZEQlvxQwx39BOU2wz5Sf0TJxfv+7OlxAnyQTd2ghEGeUXGAMIXIo70yRS0rrcu4ys3msLorByVeSa0V7hHbWYc2bwFBzthsvL1k5Hw0PfYvnEO4gKo+XF3KDdViDW/LP9ib1kvQxF6t43jD+AgYyabzl2vSPJnOcW3hnSTlz1H81lSaTTHBy/Qdh7LXhIW94xOwtNXkJvMfubjUR/vf7extqzbUf+4lC6QO0+5iUuo7l/G+ilXm+JKK9Oq7p4vuUi5iQHeLP3Kpl2avvl7ad8ooCZHUrvOnCcgW6fuu8VeZemfBWYAIJ+3ff1soJknm2UPbTmNVUX7DHyvyyk3r8RnGZMI9DV922zVgz9lEpQyD6p5Yf/8wixdb6LWBEriBihKUdfrSJVrXv9Llk4NH6zQ1Y5buGdYSZEK83tuGAqYZ/gs8fBdvw3zAUd0i1VGUoLDDtZUGUoesWdDY3hptWh/IAQgcQGR28XYZG/WBSoYXoDMu2q9Vn8n7EEEftHYMShYwCeItcTKnsBQr2F273L+NR0bOa33P8cfxIaAT/XsgBYPuFXbD/t5AUYPahUbcuPxGubKHipghfH1Nn+yR5Mdij6F443lnc+KqNopAhLsRK2WOHXXFnElKZ9E8XwIIe/GZL88XOUL4O+dL4FyUc/My72CIjNjaOqQhKj8WV15U9+DeljObbvt1TdjLGJ3dAzGXh1KMz/C5VmoosyAxGh+SU2gZbqBskrJSsP/UHgLl6M4g3Cmh38ac2DmXV6U+eNRhXH3HdycniCxBQd5PnmKt8sZMskSGX5TtyLX3gk8AC37YBXqiyDztWroBOGY9Ig3v+GhNuQMSimoUJeVlHI9q1zaP7dgrIOfwCt4Xl/uQIoiN4/rGtjjtmYyOK6Np4yNs9RRHr6YxgmJGwljM4es4vsuSb2iunGOcUDAZvIhX/7/MzyJINcoI8RFB/Al/nAgbAqKL/MpPn1YMUfW2lpj8kUUEbW+9iB4/yRR0t36dnVqMe8YmzazEXhOkWc3hFx3yEa9SB8BC03B7FFfMguWKEa//uqVFfdH1QhBTuA3Nuebvmw3U1Er2g6mpewG0ut94NiaB4a4ZlyK93fOGsO8sJI/hDaXTIIQaqPWcf7idaDUNwjne/6a8t+PYMSL46JViJyOGkvBbY5VVsEPSqICVP7rVy6sEbO82ObgXN/DfJd+r7tq2t7QidN6sJeeHl0YOCfTdoAc0+spI7Is3le8FEgYAJrIvz91zT+DUKRO2oWy92VtewSF8sTV9T1WBTbHaq5qHzRcpjNaGk/mjnBw8bS1sg6ID5K6s8IaPwXVrNY1xvHiXj1vbVjPq4jI8Svhq8BlByQ7j9hnHwgN6pqAMM7CDjiM9qSGUHOYY9qR94GpIQyaebAEXcL3U6W3/BMm3ca/fpUitEkn9HHo8NCnujMWrV622lILvtLSgvogil2ls7BEIgE5cYUR3MrSzRCKgFEvRR+ioVVWTnjxcL+NG2ZoiagGe18s6wBDVKc0syGrs1GqbXDffY3P4gGmy1MEXRrMl26X7MulcA/Wa1CpCCVymR33FmXYyaXWVmFAEPMpR6TkV+NFnWNNwnP/5cl8LiZVx+krmXn4nWkRMsqM2+EFuIbvxaJSLlRMrPMXDjV2iTRLGIENXTqe+Xtqwu2EAsybBc1GcZguGgRcz2wXFatvoCM6FNvhWRMYHdcC0wgkpn/n4RTzq6gzxrvOLMcIHFmj59fq/VzJlV9xdqJnplHFSr5ADfrKNaA3baoKlTbZ5i77wBI4wns8vCl8Zrw/+JxQC0QBLdybqsfkXvA8Ns6VelMWITADbsyqhAkTUABMWVLEMHBjuVXnSQqKpRFZrXBRtoIN1YzFsV1uMcLxH3eAOXhr7IYtNayS8Tfipws2msrd1jZYOHnZzzHlR+BFkZCe1xt5uIjW+bxvQD8piXYqI0cxQEImdN7qzkcwogafsykcKGUQBU38gsaOfbJp78G/f0B9CAif3zF4+IHgoAC8WkMA6aVk8EYSk2E/qBE8JcwMPDAul1N0KMbGIwwuYZBrh2ZF4pKLegfxWwfH0iom0obWma3tIUqJ4hjBSVADkAoZ51rXpgtEIRAcapMpjAFSe+LXkiNda4Gw+tfeCoDOUZilePQalFfloH8znozgz0gEzPmiP6I2NH7BYKW71pXJ6AseQpxaGt0JVoRC4tlesXT4AyVRsJPZCUmItSOfwLPSVW9Uu7AeMiytqr1rnr/2EM3+wBvFXAwS65DpqJa+J5cEHUShcEgJabpyLWbLYpBeNl5XfFQOGI3mlmiXx/xeImkGIp4PfSRn5/ZOhc3BiRcb+et2ZqnBP010FdtqxAvS4ez9GPp32l3JeVBb8OSF+oKTS4dG4Bhxgj3Okl0z9Gvu39eAYPvBhlpAOr9/JMLxaJWivO6zxpJ4f3nqBV2ctqXQfJTAEu4UVxTd+j5XTFzJ8z7SdiANWK3wQyhFfxVBM7G1Ji+7L3XBkKGBq1YkprfQmGDPSMVCGtdpLkLcGisp5G0xXRKZfpg3MF6x6VaGsDs8kk0HbF6OdoPOWUjG3bU/V1Giev6cCFu/GcDZ1WREhbqeM6h82h0vpdigs/9rkhhfsQXXKfQdknXJx8vOHt5GUI/Fk9e/M6HsIyrlTk8udcmsgGKudFVKhdB2W1mLYXsxZ6R6BOiaMU2CuvDdA0nysvJgQm/9TESycJZ9CQi2l5XuBadBlKu3oCAsuyJNvWArtyed0x5OK27ZrT0CFSVgAR5p3WY5Opm4lld8fLjbmmD8jWMkcEnMzG6uAa9qdCnHE/9CKaMTrP8mhvTvFyd/JLoa97vjEg/uNIMPDdG2WOQ2BsuRjz3ql2HA3A35Z+K2Xo7y1JcjwPXno+zWVIyyNU31l4WMM01sVUS8LGXT4fyxqMSxM/TavZznJRs5GVh7kG4WBLqwgZiY+dzID+8PZnkpkvpzLbwSMPp/ofm93kCqMqO7axZDBPADyZWoADVzC0lW7TZGv7+KH2+wGDHuNBsTVYiI11SzKbG1goc3OzlX78mbEl/JS6Q7pI0waaELImDfpraf7GCEEHdZr9m4kIqmMECmn3mJr9TqbF4ssRZIN2fOWkhWV8BxI4v/Ixi5wfHIimw685Zsm3kQbHAk+xn1hg4ris1nizAed/id+g+bVk2PTsfaPrrHMXCVwaFlDBpFi0vucSYx0vn8ddm+Dt92pCCQQ4P4v3vqnZEzeSz8hfCAoiYZZ9OjTxQ7NqosB6QfuE5Td43Aehi7+oHW6tD9gURCYVPt7dLRVWdrO5uyosHpZD93EHSNbus5JyPqGhKQdHuainDJ7cFzgqCQvZpoQwB0X39mJ422icUpexq6ErzhGONQSoeX6Be/IJZzTEBWrLo1MP23JShjJkqFxdNd8ToyzTR9X2lnhhgBKP8L12iNJ3hm5sW983/dec6G2Ckq4K5xYWZUvqumdcQLb5j3KWXydAk9MMN5sMvyfuMDuBe/u0f0smXrdFaQkDy5U7PR5WqxSvbuFqsYen+W01SIWY+wBZK/PXfX0ulWChW/TBOD+1CAWx8Qssz0lHsx6E0Q9xGJ6ZRwDCgJNTDtHeERKf6IUB8i06S5Y0L6pO57kNSvnczJ6eFEb2Szsy3O97k4wY8P7Atcy1vixguUk3oSMhUlNjE+qPy2EWDH98o2u2J2rg/FiKxkzSZmkoPJGc9VwZDRHGnf0ywJsqO1D5GOhiF5Fu0EcJC27ngFwT5LMOnOu8o4IwHUsL9NYfS1YUXIM146r9g6AiBhUmkLFhnk9xBcsnxYzBE+GUjcN7nZRkqWlXqd25OLxqRi0vkRiyKb4dxpCk75eKZg8OdA7KTOKZUza1FFRFsDWyBYRhS4w4P9VqZvQjLeT2dAbGmbvAEzhVd5Bld1bIIV7RIFPky4azr44XuVTParSzOi5/AIKBz6Ut0dLBPaSj7vGFAtkW4S3KLTi5utD9JjFRhcT4TYQGiYS5q3HfipmM2CR+kj6GcE8ourYEpmxKe0icS1Xm94yw3bANsoMvypxPhSFwMoWcIkbcCAQtgguCAPBGiaiLJnJP5KPKyxYXUSuOw8yiOBPpuMbEQFYnvu5hHBylVL+h4J+n9Q/H1lbaBkE0BdJJ6zQesONzBZYDTDWgUhcQln5FHKzZS2uqV6ljtJW7PfsJ+EAyIjPArcPgKwgElsMP8fw9kuGPGtzeU51shKaMMq5FwMOSKsdQUE2cCbS22N4Vp0cAJ9NQ+VyqS1ZkSAaK0MtieKuuAr0eMq3UQtzm+pNb5hZGI2Oa/C9piAmrPNym5UGrJBW7KtcNLaqXrdDNo7m8GscoJ9XMx3EPhg+gLIe9T+9ZjHEbc+JHeRgpSr1veEPfLpf5Mm0iWy9MTPJDTglxWOc8V0NfYbNQOOeOoyKNuG3IQBwLR2QFy7/SCPynqsqorrf+mpgtudyBLuVX4ba5G9Zp1B5ns1Y5mu2nR+2oCuKP/GajLhVdc2fzSUxKY4S5D00iL0RYbLyUDzpcx/8J9xavQyMPcdnC1cwyAts4CC68dMxyjJvSVrXOzb3lgFyfF+vkmz8ZWaPaD23S009tTxiKx6SZCgRuTFZsZNjTDD/6YOXT+zknPQmhyLuiKzn9iXaBhfa35RgRrgIO75Ts/GtY7Ju3+T2Bz8vCN8LGdW759HWszX1sUutRo1GR5ocVcjYadUNlpZ7G29mJHFd5zVd/kGLitY8sTe/2uXHPhPZcY9673w3BoDcOEnL+zdlAhDNPv9WXlDKJfYNYFkZEm/n0In0ASZ9G0Qsi2ctM7IJuZ00vp+HCewpccmsckBeEfCAJzyYnI1swZnkG5jxa2vSavb7ZqgqyP36ilgs3Ee37dZoH8NGaOMYiCyp3DxUjiiggfzI6bJ7c3BaJu0h3bYDQKXPzh9tdO6eSf9JJROivM5iShPStzuz4jp2CfHD5fUWZbrqbc2GLM0vPp828QOqQFfOKLDv03XC76T/u22AWbgcJnp6ifugWKuoWs6E7YR1jiijEVaNKTLORKkE5FV6lDt1SJxlGDTuNe0ijNYUXGWuETL4dh2x54jxYzHs+NYAZf1Vf6sA6HP8+2Z2OEGo1RsXKBRIKzS5EBoRpB2KHThjxKYOjxFfDR/MC7Tr2molm+N/OI/0D9+M6jQW4q3DxkBGzT/9gZRhaJmB2n+L17vEzkEeiF0WmNtPGn5aOEM8z0BTlYnFNcum/IPYXYKVflP+8K9vjL5Q0pPJVx4dAp6iScL+oy6nSCUiOnQeKkG78ksruaeoHheOr3z/3G7stqLR0/aWVXelQTGE6iD1SsDuNKeZfSZ8pvTcbiFxRHU10ZUX8jkncDvNq82aFj6Q+karU0nZsXuiEXHxJPn5BURM5YE4y6QwEK9kcFNeb1akvrwWv1lbjf4BOVScOe992m1WEHXaSnxhJCyo0B6+1FwwiDxY3vlVn9Lxjb0ZjB9jTjq1t85FIm34cBlLy1+IWyFhv5+F/SDD8dmlcvfMMBMbhdhRxo0ID9L1z3JEi4COWu92kKPyEODb5LVSzx3zDPxd6ORe9JaFHN//sI06WZQRKOxPCTi+mIGQ8xZEXTrcGqkRkNakolt0llPLQYr90katNiRAYUR6HthuTtgU+edNQYTNkCKRLzrFi4iGitEAeF2+vKm6nQXc+i87P7Ha06zXN1sCuJKdaYVmtGFq6zL0xZQH2Tle8xK1m6v+9Uou06BEv+9GHIGe3EqjpjfrIt4ynotMlSYTnkTlJd/LBkPXJzcvChdOnjD0tYEonO5VWzApNBQhb0jMU7ttekTIN3qZnhON5yFv+YYTBZe87o5wevz2uLaLneeawu4YqdCD/8IAnRqEB4Vd3EHnswHdcKcBQkg6dhTbO1Xh3L6cs3olM7hbO42erFZ/Tef0TNSO5Oldci4mDmMaXBmrFZG8VXsW5iI8NSSSRoIOL8J2oPqVygXmNqWTxxTBUTlpeaGzsvIXZCOX0w/3+tVLp7gdzMxuZJ52OszGSe+8o/Op3ttImsI90FcUy6HSh10B9fvm+FoBI7oWhe4vqhXFoLRRrP7oGOPeEmD8CxWugeh7uu3rpuoHZ8mVY+1FQyFdI5mHMIQVDM/QQgcocHrHa0SUVociZE3lzyOL3qsgaV+3hCpUN+hCFljnaYcTxm0OIuwcZ2TAox1TFagnI5dF0oCFCGxzravIfM+WjREgA7TIc1ws192g7LzPDmVjfxF9wd325pMcUByuzRs6XdiTD+okMWtr4UBbJRlcF/qpwm6BOPJwe1TthM8pAvLOo8JJ0FDDGFwfDOf8NCZ1f75KHC+HoF3ViCLoEE1AWr/ts33JOOnWoXGZh7+mf8HQM7sDJyfofbCFdtN5302v1cVCQqU3mNeLuFyxWsMeqOS05EQOIn8ivc9/FrKf26UO6X69i+xE1Ldf3oDywF+qbTG5oPYsTrILb5jOU+p/CaClTXvSbTuT/1ujyJ/dhP802QucnI7UtSJz9EfjCizLiFmO6NSWvCOcGIg6YbK5hWOAsZhsDlcnc5r9kgvhwqdOVoDbOWrc2XtA4BsmXs9FdDnERhYN7gYbfMAy14q0JE3qW/nofYrNv+ne8hS3iVT3Z+ChnrbpcGLeuPji1vkmDAnRXSOFqR0RAnK/ylzviPBei6Ji6Dge37cu3B4K+rAh/wIPVyhMgYS7UND9OBjVY41GgEfyCALBv8s4VETmAZ7uSNA6nD5jYGjkf88qcDUs9EqsTNWKwWvYAZkYNtxJ9xAcn9V+Ec5XibIA7W+lqKr+bxzBbciOgO+WEEb+LomllmHZPkpoqtOJdpkwDWt/5x+2Hix1wD1HUCBodzSvWw/NB24DEqoue3jRTk5Hx+0omsA4c6oqDPe1YWbNkNfYXgKxk1cHdsK6QoPm5Abueyh0gdrGkM5zdLmrZ1rUh7nMC3k6WeOgaRqdaz7Uxz+N2Fx528pn8cybX7ZQPby8+GoapdoTlRoJMwcY+qUA9HzCr3lALygOG8Uu8xYRXciEdNxHDHP9IRSl3DQ0c/L3pX4MkDvsYF5nUGAH6GQCTY8lDP18wX0+OIY9vVkFX7enmhQ8/o2X5Y1FlurWEXiqNn03bopV91+lSfkcaiQAwJs92HNaVEj3j1/7CRi4PySCTuk3mJ4no23DdGQ04TDSZ95ihhxR+4O5APyikLPJFPWw7Q5LIuh4L6hHM9j7UxMIWJikEbkPIEMY3PGhDN2Bi9hczC4OcLqaqjSWdRtbtgDvaV4pe3PSNJx7W8W93bSH7mEQ4TJk8F24+j6l2ciSaMxaxHTWOuEVTJszwkbDl28XLOt3Z8Slm/6MxZYJ3ClNdBIUuszUYYebKWug8j/wWXuBD+bUSOaNmj/MirOvtpjvRnnkkkmoYdlVY+DQVszetavw+/SjWsIifT9Trf30LS8bfhBkjBlP+PUG2c37OPRlj9BXzP6hSF+jlLSR2cuIyk5u/xSPlz15rbDdearj+/Yxr0qd8i2yMYlycpP/n4sm4hNm2+QowKCROtxvW9B7QWR1ykZzp2+k/V6Zrou6xmL+acKD3vf8eeg1ymmKxndnByjyGQTpT0gPwm2ytIlpoc2O/izmdoE8gSB+WAPLdXLB11+yT/kuuMLJ/jmOaqp2XIgGAUbOCxt5Na+PLyXunlF1TVv5JsIUDPI2+VrgA3uwIaY1zCaI1AAWL0LY1Pat7fnSxv5thgttouPuMo8n0su257DOU8/BllYu0a8Em0cJ8FwHqodL1hQGjGvlMlaIDX74gf69vzHUlezRKMBYp6hVvjw1k598vkw6nEY0/qfkVxm9JrGIyL+oMZXKZjWY2Y5Iu0My1ojgfJpLRgnwHoduqM1mBBuDjwHHEYQI8FxgxgQXd1etkvSxyf0XPxflPa/lh32FVYElcK6oJHOLgZe35Cy1p2Z2QNKndzrApKwFK4DPVJDWwEgvSnR8qSuKYVDde2pG9C02Y1y7kZHZuoZrqn6cDGRUWN3a6fAT+fOUiIRzP9Bm5vkLbzaqfmTeE4gApnpR5bsrK0AsPRsEgQA6w2kgwcAfpIoGdfoqqaXjY3iGKZh+srVWn+JBDirt42QTruv14PKHtKMQzLG7PL3vx3oJn98ODA+xAKKQWw9bdK1t7NrnyDFZBjSo1RyeRx6dc1BOGw7ss77pGZ0rTWSQqpW6rfCALTiLV0IYvK+/6SD9abYGG5hQkyD3CWmpJv9omiaLQ4CLUCk0Fk4Tvo0UycKK4iyF9QPZD2lZtFwebO2Yo2pUzV3QF6ZDZ3LVcDKMfm2yeQicpRzcw/CyXqDPOKeMAppoYSHuhrIA/z998xz4F3WKkvhNvtGYrJ9x5ZHP4zQcfLd8hO+ZsfK2W/sV0mlfmEWnABu2op7owYtxYdwjCcV22k4dXIZdWunP+/jXnDyUfe23ThDvmMnIYh5sp20Lnne1lDhu6VkqpOBBobv7YQGQwZJssvCtUdGe/VJov4Hf3ANZ9retYAGxl4GFaL8QuT+phh79Noxb9lAMUici2OTvMt0D85eF/uiIPa83N63CtM0MX2+uee+vnILvXdtuKA3+a2kp3Q3IU/ezb6+gPuumcUfGjmB5rElQPpRC+boYvacpx32Csk5e0CHxnWIiFvl6GjV2BAB0EmVKL5/X6MGcisS1w1bHf395nhJuwDGna4ARK1RdxIVr1gBBPDTUoLE1uQIk+qvUMQee2gmv5nr83InzODJRpHwSqW8x2nGwuUzK0tQmUH5Cz0CqqOAQi4R03ggL5qZR6Xk/7VaeQZdiwFzVfmJfF9AMgML5eigt31cA/9VAvt8yYPLxbClVHfrXEsQllm1EnKlaNH/aKPpPzO61djgDud0bU1HkCmkRV3HNHEflMJas2yYxkK+t1IcOABvKfzZtWlL0zmwS1Jmctp9tmgVrxjvvHSodOTeRLymkLmgG+YgyG2cywSTdsoJ+yCtNgg5xZcWhNUIUTkpfa5ow0qdietpFOwDChPPdcPFmflBXyD9h7D9j86IjjKSEFgxqV2lWfk1R4SN9NpT6VRtdOOf3GQZ6+KIwDOeCkbEYqERcfYdGiZ7AVQlfH35VZFX1DbVh0kxYAdIDGabN3RsJxzSZ8plWZGo1Jm2WQEJoh31acveAX9o7wJpAAtg5Z7HQtRxPqQW5D12eqnibMfh1e3djc1Dc+rSBN3FKP0Kol7aFMydJwvurPtnrgqj1fPvobhwYdELcebqCvEz/ANrjZXmIFuqKhhww3Ko6P2F6Xim3/JMh2mcl0Os0yKGtu/I3NGmwLXKn6p0xXwMrfe5Eye76aKLH6S+49d4hwJPIlU53V1u4oicJC6g9CiZUltWYrKJDybvLyme7Rcq7F3FZLBzWA3ctpZBZtaA/Bc5OE+byu5Iewl6RAdr4w6UzruUXDZCf1l26y6C5nvwaUK3mfBwwf1vEUFESWGMTqRNOdYMUqS/tMvoHnKjCMldKNAbmOL0eJcWc5W5rN2D03RXc3mM25Vp0u2BKULiGugVvXCb5tA1kXrljdungtwvb+1ovLi+ExiZfdwxuJ+Is12zyifa23ADQB9YCXPXmWB6Bpj9pVkadBU/RhqLb82znWBD/uxrkNWWXh0azWuXvGSW068D26H2lbRFTQVs+W7NXxNNJI7XDX/t3dg1wUdkr362FvWZ2V6WVyZnESTiX1DrhS55vp/HstDwm9I7kxUPTzpRcmaglbh3BaeBuNzdSwEbW6LxcHCWjWobXromufn9pTYinF+nSHeq5qFnZoXR+YypvKchr44DI3VUGKI+0JtaiiL4pO21yX6UkBu+LloPYO6YxGTBb0fe4YjDcQPNPAA5iwM9EEzQKn1P0prH/kqjD3FTqECnGUOOi5TaBruDRb4aYR2XUIFChsNv1FtILUbPJNiA4QBZOLVQFLYG5teMTdANSEIl2T6wpKY="}</script>
 <script>
 (function () {
-  var topBtns = [].slice.call(document.querySelectorAll('#topTabs .tab'));
-  var ids = { all: null, svc: 'sec-svc', repo: 'sec-repo', notes: 'sec-notes', acc: 'sec-acc' };
-  topBtns.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var k = b.getAttribute('data-top');
-      topBtns.forEach(function (x) { x.classList.toggle('active', x === b); });
-      Object.keys(ids).forEach(function (key) {
-        var id = ids[key];
-        if (!id) return;
-        var el = document.getElementById(id);
-        if (el) el.style.display = (k === 'all' || k === key) ? '' : 'none';
+  'use strict';
+  var blob = JSON.parse(document.getElementById('payload').textContent);
+  var SESSION_KEY = 'sd_unlock_key';
+  var enc = new TextEncoder();
+  function ub64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  function b64(buf) { var b = new Uint8Array(buf), s = ''; for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s); }
+  function derive(pw) {
+    return crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveKey']).then(function (base) {
+      return crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: ub64(blob.salt), iterations: blob.iter, hash: 'SHA-256' },
+        base, { name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']
+      );
+    });
+  }
+  function reveal(key) {
+    return crypto.subtle.decrypt({ name: 'AES-GCM', iv: ub64(blob.iv) }, key, ub64(blob.ct)).then(function (raw) {
+      var data = JSON.parse(new TextDecoder().decode(raw));
+      document.body.innerHTML = data.html;
+      (data.scripts || []).forEach(function (s) {
+        var el = document.createElement('script');
+        el.textContent = s;
+        document.body.appendChild(el);
+      });
+      return crypto.subtle.exportKey('raw', key).then(function (k) {
+        try { sessionStorage.setItem(SESSION_KEY, b64(k)); } catch (e) {}
       });
     });
-  });
-
-  var catBtns = [].slice.call(document.querySelectorAll('#repoTabs .tab'));
-  var cards = [].slice.call(document.querySelectorAll('article.repo'));
-  catBtns.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var c = b.getAttribute('data-cat');
-      catBtns.forEach(function (x) { x.classList.toggle('active', x === b); });
-      cards.forEach(function (el) {
-        var ok = (c === 'all' || el.getAttribute('data-cat') === c);
-        el.style.display = ok ? '' : 'none';
-      });
+  }
+  function setMsg(t) { document.getElementById('gateMsg').textContent = t || ''; }
+  function tryUnlock() {
+    var pw = document.getElementById('gatePw').value;
+    if (!pw) { setMsg('请输入访问密码'); return; }
+    var btn = document.getElementById('gateBtn');
+    btn.disabled = true; setMsg('');
+    derive(pw).then(function (key) { return reveal(key); }).catch(function () {
+      btn.disabled = false; setMsg('密码不对');
     });
-  });
+  }
+  var btn = document.getElementById('gateBtn');
+  if (btn) btn.addEventListener('click', tryUnlock);
+  var pwInput = document.getElementById('gatePw');
+  if (pwInput) pwInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') tryUnlock(); });
+  // Auto-unlock within the same tab after one successful login.
+  try {
+    var cached = sessionStorage.getItem(SESSION_KEY);
+    if (cached) {
+      crypto.subtle.importKey('raw', ub64(cached), 'AES-GCM', false, ['decrypt']).then(function (k) {
+        return reveal(k);
+      }).catch(function () { try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {} });
+    }
+  } catch (e) {}
 })();
-
 </script>
 </body>
 </html>
